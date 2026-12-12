@@ -3,17 +3,40 @@
 .still[data-photo="thecha"]{position:relative}
 .ingredient-label{position:absolute;bottom:6px;left:5px;padding:2px 5px;border-radius:4px;background:var(--paper);color:var(--green);font:500 12px/1.4 var(--sans)}
 .ingredient-label:lang(mr){font-size:14px}
-.still[data-photo="pandhra-rassa"] img{object-position:50% 4%}
-.still[data-photo="tambda-rassa"] img{object-position:50% 40%}
-.still[data-photo="misal-pav"] img{object-position:33% center}
-.still[data-photo="karanji"] img{object-position:17% center}
-.still[data-photo="bharit"] img{object-position:18% 65%}
-.still[data-photo="matki-usal"] img{object-position:26% 26%}
-.still[data-photo="solkadhi"] img{object-position:center 88%}
-.still[data-photo="pithla"] img{object-position:80% 68%}
-.still[data-photo="bhel-puri"] img{object-position:center 78%}
-.still[data-photo="kothimbir-vadi"] img{object-position:65% center}
-.still[data-photo="malvani-fish-curry"] img{object-position:12% 65%}
+/* Focus on the serving inside the thali. The photo viewer keeps the full frame.
+   Individual scale leaves the small hover movement independent of the crop. */
+.still[data-photo] img{
+  object-position:var(--focus,center);
+  transform-origin:var(--anchor,var(--focus,center));
+  scale:var(--zoom,1);
+}
+[data-photo="pandhra-rassa"]{--focus:50% 39%;--anchor:0% 50%;--zoom:2.05}
+[data-photo="tambda-rassa"]{--focus:30% 80%;--anchor:19% 100%;--zoom:1.58}
+[data-photo="misal-pav"]{--focus:44% 52%;--zoom:1.15}
+[data-photo="karanji"]{--focus:20% 46%;--anchor:0% 46%;--zoom:1.25}
+[data-photo="bharit"]{--focus:47% 15%;--anchor:47% 17%;--zoom:1.55}
+[data-photo="matki-usal"]{--focus:26% 18%;--anchor:3% 8%;--zoom:1.77}
+[data-photo="solkadhi"]{--focus:50% 54%;--zoom:1.38}
+[data-photo="pithla"]{--focus:86% 70%;--anchor:100% 77%;--zoom:1.55}
+[data-photo="bhel-puri"]{--focus:47% 52%;--zoom:1.38}
+[data-photo="kothimbir-vadi"]{--focus:65% 55%;--zoom:1.12}
+[data-photo="malvani-fish-curry"]{--focus:10% 62%;--anchor:0% 65%;--zoom:1.85}
+[data-photo="bhakri"]{--focus:63% 90%}
+[data-photo="batata-vada"]{--focus:40% 70%;--zoom:1.18}
+[data-photo="kanda-pohe"]{--focus:43% 55%}
+[data-photo="pav-bhaji"]{--focus:67% 56%}
+[data-photo="pav-bhaji"] img{filter:brightness(1.12)}
+[data-photo="matki-usal"] img{filter:brightness(1.09)}
+[data-photo="sabudana-khichdi"]{--focus:75% 55%;--zoom:1.12}
+[data-photo="sabudana-vada"]{--focus:69% 48%;--zoom:1.29}
+[data-photo="thalipeeth"]{--focus:41% 61%;--zoom:1.1}
+[data-photo="varan-bhaat"]{--focus:50% 82%;--zoom:1.68}
+[data-photo="shrikhand"]{--zoom:1.16}
+[data-photo="puran-poli"]{--focus:62% 52%}
+[data-photo="zunka"]{--zoom:1.25}
+[data-photo="ukadiche-modak"]{--focus:68% 55%}
+[data-photo="shev-bhaji"]{--focus:63% 70%;--zoom:1.25}
+[data-photo="vada-pav"]{--focus:64% 54%}
 .illustration{width:100%;height:100%;background:var(--paper) url(/mark.svg) center / 30% no-repeat}
 .illustration[data-art="kat-vada"]{background:#f4ded2 url(/illustrations/kat-vada.svg) center/contain no-repeat}
 .illustration[data-art="dhapate"]{background:#eadfc6 url(/illustrations/dhapate.svg) center/contain no-repeat}
@@ -74,6 +97,14 @@
  .filters select:lang(mr),.match-count:lang(mr){font-size:17px}
 }
 @media(max-width:580px){
+ .dish-grid [data-photo="tambda-rassa"]{--zoom:1.25}
+ .dish-grid [data-photo="bharit"]{--zoom:1.38}
+ .dish-grid [data-photo="bhel-puri"]{--zoom:1.07}
+ .dish-grid [data-photo="pithla"]{--zoom:1.16}
+ .dish-grid [data-photo="malvani-fish-curry"]{--zoom:1.36}
+ .dish-grid [data-photo="matki-usal"]{--zoom:1.32}
+ .dish-grid [data-photo="solkadhi"]{--zoom:1.12}
+ .dish-grid [data-photo="ukadiche-modak"]{--focus:64% 56%;--zoom:1.42}
  .dish-grid{grid-template-columns:minmax(0,1fr);gap:0}
  .dish-grid article{border-top:1px solid var(--edge);padding-block:20px}
  .dish-grid article>a{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:16px}

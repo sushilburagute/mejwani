@@ -13,11 +13,13 @@ export function getStaticPaths(){return locales}
 const {lang}=Astro.props
 const {t,url,i}=local(lang)
 const dishes=await catalog()
+const cover=summary(dishes.find(d=>d.id==='misal-pav')!)
+const coverAlt=t('Misal pav with farsan, red kat and lassi in Pune','पुण्यातली मिसळ पाव, फरसाण, लाल कट आणि लस्सी')
 const [lead,...picks]=['kanda-bhaji','karanji','saoji-chicken','amrakhand'].map(id=>summary(dishes.find(d=>d.id===id)!))
 const other=i?'en':'mr'
 const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes.find(d=>d.id===id)!))
 ---
-<Shell lang={lang} title={t('Maharashtrian recipes & food traditions','महाराष्ट्राची खाद्यसंस्कृती आणि पाककृती')}
+<Shell lang={lang} cover={cover.image} {coverAlt} title={t('Maharashtrian recipes & food traditions','महाराष्ट्राची खाद्यसंस्कृती आणि पाककृती')}
   description={t('Explore Maharashtrian cooking in English and Marathi. Follow recipes, trace their history and discover the crops and communities of each region.','महाराष्ट्रातील पारंपरिक पदार्थ, त्यांच्या पाककृती आणि त्यामागच्या गोष्टी मराठी व इंग्रजीत वाचा. नकाशावरून प्रत्येक प्रदेशाची पिके आणि खाद्यसंस्कृती जाणून घ्या.')}>
 <section class="hero">
   <div class="wrap spread">
@@ -31,7 +33,9 @@ const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes
         {suggestions.map(d=><a href={url('dishes/'+d.id)}>{d.name[i]}</a>)}
       </div>
     </div>
-    <Arch/>
+    <a class="arch" href={url('dishes/'+cover.id)} aria-label={cover.name[i]+t(' recipe',' पाककृती')}>
+      <Arch image={cover.image!} alt={coverAlt}/>
+    </a>
   </div>
 </section>
 <section class="menu-strip" aria-label={t('Browse by category','प्रकारानुसार शोधा')}>

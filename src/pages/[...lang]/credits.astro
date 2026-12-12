@@ -8,9 +8,9 @@ const {lang}=Astro.props
 const {t}=local(lang)
 const title=t('Photography & sources','छायाचित्रे व संदर्भ')
 ---
-<Shell lang={lang} title={title} description={t('Find the photographers, original Wikimedia Commons files and licences behind Mejwani’s food and regional photography.','मेजवानीतील पदार्थ व प्रदेशांची छायाचित्रे, छायाचित्रकारांची नावे, विकिमीडिया कॉमन्सवरील मूळ चित्रे आणि त्यांचे परवाने पाहा.')}>
+<Shell lang={lang} title={title} description={t('Find the photographers, original photographs and licences behind Mejwani’s food and regional photography.','मेजवानीतील पदार्थ व प्रदेशांची छायाचित्रे, छायाचित्रकारांची नावे, मूळ छायाचित्रे आणि त्यांचे परवाने पाहा.')}>
 <section class="wrap page prose"><h1>{title}</h1>
 <p>{t('Each dish and region lists its own references. The map uses a simplified','प्रत्येक पदार्थ व प्रदेशाच्या पानावर त्याचे संदर्भ दिले आहेत. नकाशाची मूळ रूपरेषा')} <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">Natural Earth</a> {t('outline.','येथून घेतली आहे.')}</p>
-<p>{t('Photographs from Wikimedia Commons have been resized, converted to WebP and cropped for display. Each adaptation retains the licence shown below.','विकिमीडिया कॉमन्सवरील छायाचित्रांचा आकार बदलून ती WebP स्वरूपात वापरली आहेत. मूळ परवाने कायम आहेत.')}</p>
+<p>{t('Photographs come from Wikimedia Commons, Unsplash, Pexels and Flickr. We resize them, convert them to WebP and frame the dish for each screen. Open a recipe photograph to see the full frame. Each photograph retains its own licence.','विकिमीडिया कॉमन्स, अनस्प्लॅश, पेक्सेल्स आणि फ्लिकरवरील छायाचित्रांचा आकार बदलून ती WebP स्वरूपात वापरली आहेत. पडद्याच्या आकारानुसार छायाचित्राचा काही भाग दिसतो. पूर्ण छायाचित्र पाहण्यासाठी पाककृतीच्या पानावरील फोटो उघडा. प्रत्येक छायाचित्राचा मूळ परवाना कायम आहे.')}</p>
 {Object.entries(credits).map(([id,c])=><div class="credit" id={id}><img src={thumbnail('/photos/'+id+'.webp',128)} alt="" width="86" loading="lazy"/><div><a href={c.source}>{c.title}</a><br/>{c.author} · <a href={c.link}>{c.license}</a></div></div>)}
 </section></Shell>

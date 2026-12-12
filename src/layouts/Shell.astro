@@ -21,7 +21,7 @@ const other = local(i?'en':'mr').url(route)
 <Seo {...Astro.props} route={route}/>
 <meta name="theme-color" content="#fcf8ef"/>
 <link rel="icon" href="/mark.svg"/>
-{!route&&<link rel="preload" as="image" href="/photos/hero.webp"/>}
+{!route&&Astro.props.cover&&<link rel="preload" as="image" href={Astro.props.cover} fetchpriority="high"/>}
 </head>
 <body>
 <a class="skip" href="#main">{t('Skip to content','मुख्य मजकूर')}</a>

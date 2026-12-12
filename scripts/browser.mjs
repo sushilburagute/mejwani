@@ -77,6 +77,13 @@ try {
   for(const prefix of ['/','/mr/']){
     await visit(prefix)
     assert.equal(await page.locator('.menu-items a').count(),8)
+    const featured=await page.locator('.arch image').getAttribute('href')
+    assert.equal(await page.locator('link[rel="preload"][as="image"]').getAttribute('href'),featured)
+    assert.equal(new URL(await page.locator('meta[property="og:image"]').getAttribute('content')).pathname,featured)
+    await page.locator('.arch').click()
+    await visible('.zoom')
+    assert.equal(await page.locator('.zoom img').getAttribute('src'),featured)
+    await visit(prefix)
     await page.locator('.lead-dish .still').click()
     await page.locator('.zoom').click()
     await visible('#photograph[open]')

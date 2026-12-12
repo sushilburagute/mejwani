@@ -8,6 +8,7 @@ const read=path=>readFileSync(path,'utf8')
 const graph=JSON.parse(read('dist/graph.json'))
 const pages=readdirSync('dist',{recursive:true}).filter(path=>path.endsWith('.html'))
 test('published bilingual recipes and graph edges',()=>{
+  const credits=JSON.parse(read('src/data/credits.json'))
   const names=new Set(graph.ingredients.map(row=>row.id))
   for(const ingredient of graph.ingredients){
     if(ingredient.derivedFrom)assert(names.has(ingredient.derivedFrom),ingredient.id)
@@ -25,6 +26,14 @@ test('published bilingual recipes and graph edges',()=>{
       const json=html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)
       assert(json,dish.id)
       const recipe=JSON.parse(json[1])
+      const photo=credits[dish.id]
+      if(photo){
+        assert.equal(recipe.image.creditText,photo.author,dish.id)
+        assert.equal(recipe.image.license,photo.link,dish.id)
+        assert.equal(recipe.image.acquireLicensePage,photo.source,dish.id)
+        assert.equal(new URL(recipe.image.contentUrl).pathname,'/photos/'+dish.id+'.webp')
+        assert(html.includes('href="/'+prefix+'credits/#'+dish.id+'"'),dish.id)
+      }
       assert.equal(recipe.name,dish.name[prefix?1:0])
       assert.equal(recipe.recipeIngredient.length,dish.ingredients.length)
       assert(recipe.recipeInstructions.length)

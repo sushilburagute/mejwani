@@ -2,9 +2,11 @@
 
 A Marathi and English reference for Maharashtrian cooking, built by [Sushil Buragute](https://sush.dev).
 
-![Mejwani’s bilingual masthead, thali and featured Kanda Bhaji story](docs/homepage.jpg)
+![Mejwani’s bilingual masthead, Pune misal pav and featured Kanda Bhaji story](docs/homepage.jpg)
 
 [Marathi on mobile](docs/marathi.jpg) · [Cook along](docs/cooking.jpg) · [Dish catalogue](docs/catalogue.jpg) · [Food map](docs/map.jpg) · [Photography credits and licences](src/data/credits.json)
+
+See [Misal Pav in Pune](docs/misal-pav.jpg) and [Batata Vada in Panvel](docs/batata-vada.jpg) for examples of restaurant photography on desktop and mobile.
 
 The collection covers 50 dishes, seven culinary regions and 98 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
 
@@ -71,4 +73,4 @@ For shared ratings, connect Upstash Redis and set the two server-only REST varia
 
 ## Credits
 
-Photographs are from Wikimedia Commons. The [credit register](src/data/credits.json) and the site’s `/credits/` page identify each photographer and licence. WebP versions and display crops retain their respective terms. Some images show other servings of the dish or a full thali. The map uses a simplified [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) state outline. Markers indicate representative locations. Individual recipes and region pages cite their historical and culinary sources.
+Photographs come from Wikimedia Commons, Unsplash, Pexels and Flickr. The [credit register](src/data/credits.json) and the site’s `/credits/` page identify each photographer and licence. WebP versions and display crops retain their respective terms. Some images show other servings of the dish or a full thali. The map uses a simplified [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) state outline. Markers indicate representative locations. Individual recipes and region pages cite their historical and culinary sources.

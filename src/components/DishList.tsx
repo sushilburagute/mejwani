@@ -108,7 +108,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
       <a href={root+d.id+'/'}>
         <div className="still" data-photo={d.id}>{d.image?<img src={thumbnail(d.image,320)}
           srcSet={thumbnail(d.image,320)+' 320w, '+thumbnail(d.image,640)+' 640w'}
-          sizes="auto, (max-width: 640px) 32vw, (max-width: 1024px) 40vw, 320px"
+          sizes="(max-width: 580px) 260px, (max-width: 870px) 60vw, 480px"
           alt="" width="500" height="380" loading="lazy"/>:<div className="illustration" data-art={d.id} aria-hidden="true"/>}
           {d.id==='thecha'&&<span className="ingredient-label">{i?'साहित्य':'Ingredients'}</span>}
         </div>

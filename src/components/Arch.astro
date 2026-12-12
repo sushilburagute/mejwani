@@ -1,7 +1,9 @@
 ---
+interface Props { image: string, alt: string }
+const {image,alt}=Astro.props
 const shape = 'M24 512V256Q24 242 38 241C-6 212 15 144 77 139C61 98 111 58 166 75C182 37 230 23 274 44Q309 30 330 9Q351 30 386 44C430 23 478 37 494 75C549 58 599 98 583 139C645 144 666 212 622 241Q636 242 636 256V512Z'
 ---
-<svg class="arch" viewBox="0 0 660 502" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="महाराष्ट्रीय थाळी · Maharashtrian thali">
+<svg viewBox="0 0 660 502" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={alt}>
   <defs>
     <clipPath id="wada"><path d={shape}/></clipPath>
     <g id="column" stroke="currentColor" fill="none">
@@ -24,7 +26,7 @@ const shape = 'M24 512V256Q24 242 38 241C-6 212 15 144 77 139C61 98 111 58 166 7
     <use href="#sprig" transform="translate(650 2) scale(-1 1)"/>
   </g>
   <path d={shape} transform="translate(330 502) scale(1.024 1.015) translate(-330 -502)" fill="none" stroke="currentColor"/>
-  <image href="/photos/hero.webp" width="660" height="508" preserveAspectRatio="xMidYMid slice" clip-path="url(#wada)"/>
+  <image href={image} width="660" height="508" preserveAspectRatio="xMidYMid slice" clip-path="url(#wada)"/>
   <path d={shape} fill="none" stroke="currentColor" stroke-width="2.5"/>
   <use href="#column"/><use href="#column" transform="translate(660 0) scale(-1 1)"/>
 </svg>
