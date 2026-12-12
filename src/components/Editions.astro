@@ -18,16 +18,16 @@ const {url,i,t,num}=local(lang)
   </a>)}
 </div>
 <style>
-.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2.4%}
-.editions span{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red);font-weight:600;margin:19px 0 9px}
+.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 3%}
+.editions span{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red);font-weight:600;margin:24px 0 14px}
 .editions span:lang(mr){font-size:17px}
 .editions b{color:#aa7639;font-size:12px}
 .editions h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-wrap:pretty}
-.editions p{margin-top:10px;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.editions p{margin-top:14px;color:var(--muted);line-height:var(--reading-leading);text-wrap:pretty}
 .editions a:hover h3{color:var(--red)}
 @media(max-width:780px){
- .editions{grid-template-columns:1fr;gap:25px}
- .editions a{display:grid;grid-template-columns:34% 1fr;gap:3px 5%;align-items:center}
+ .editions{grid-template-columns:1fr;gap:32px}
+ .editions a{display:grid;grid-template-columns:34% 1fr;gap:6px 5%;align-items:center}
  .editions .still{grid-row:1/4;width:100%;height:100%;min-height:116px;max-height:188px;aspect-ratio:auto}
  .editions span,.editions p{margin:0}
  .editions h3{margin-block:6px}

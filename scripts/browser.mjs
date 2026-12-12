@@ -76,6 +76,20 @@ try {
   console.log('Map label spacing, pin targets, region selector, history and mobile recipe facts passed')
   for(const prefix of ['/','/mr/']){
     await visit(prefix)
+    for(const width of [1440,1381,1200,721,375,320]){
+      await page.setViewportSize({width,height:840})
+      const fits=await page.evaluate(async()=>{
+        await document.fonts.ready
+        const brand=document.querySelector('.mast .brand')
+        const search=document.querySelector('.search-trigger')
+        const label=Array.from(search.childNodes).find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim())
+        const range=document.createRange()
+        range.selectNodeContents(label)
+        return {brand:brand.scrollWidth<=brand.clientWidth,search:range.getClientRects().length===1}
+      })
+      assert(fits.brand,prefix+'masthead wordmark overflows at '+width)
+      assert(fits.search,prefix+'search label wraps at '+width)
+    }
     assert.equal(await page.locator('.menu-items a').count(),8)
     const featured=await page.locator('.arch image').getAttribute('href')
     assert.equal(await page.locator('link[rel="preload"][as="image"]').getAttribute('href'),featured)
