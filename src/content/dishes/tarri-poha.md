@@ -8,7 +8,7 @@ servings: 3
 spice: 4
 ease: 3
 ingredients:
-  - ["rice","2 cups thick poha (flattened rice)","२ कप जाड पोहे"]
+  - ["flattened-rice","2 cups thick poha (flattened rice)","२ कप जाड पोहे"]
   - ["chickpea","1 cup cooked black chickpeas","१ कप शिजवलेले काळे चणे"]
   - ["onion","2 onions, finely chopped","२ बारीक चिरलेले कांदे"]
   - ["tomato","1 tomato, chopped","१ चिरलेला टोमॅटो"]

@@ -1,9 +1,17 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
 import Regions from '../../../components/Regions.astro'
-import { locales, local } from '../../../lib/catalog'
+import { locales, local, catalog } from '../../../lib/catalog'
+import { communities } from '../../../lib/communities'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
-const {t}=local(lang)
+const {t,url,i}=local(lang)
+const groups=communities(await catalog())
 ---
-<Shell lang={lang} title={t('Regions','प्रदेश')}><Regions lang={lang} full/></Shell>
+<Shell lang={lang} title={t('Regions','प्रदेश')}>
+<Regions lang={lang} full/>
+<section class="wrap collection">
+  <h2>{t('Community traditions','समुदायांच्या खाद्यपरंपरा')}</h2>
+  <div class="tags">{groups.map(c=><a class="chip" href={url('communities/'+c.id)}>{c.name[i]} →</a>)}</div>
+</section>
+</Shell>

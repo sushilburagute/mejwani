@@ -81,11 +81,17 @@ kbd{margin-left:auto;border:1px solid var(--edge);border-radius:6px;padding:2px 
 .meta{justify-content:space-between;color:var(--red);font-size:14px;font-weight:550;margin:14px 0 8px}
 .meta span{gap:6px}
 .dish-grid p{font-size:18px;margin-top:5px;color:#786357}
+.origins{font-size:14px;color:#674d39;margin:8px 0}
+.scores,.scores span{display:flex;align-items:center;gap:5px}
+.scores{font-size:13px;gap:6px 14px;flex-wrap:wrap;color:var(--red);margin-top:8px}
+.dish-grid article>a{height:100%;display:flex;flex-direction:column}
+.dish-grid .origins{margin-bottom:auto;padding-bottom:5px}
 .page,.full{padding-block:55px 82px}
 .page h1{margin-bottom:30px}
 .filters{margin:26px 0 32px}
 select,.chip{padding:9px 16px;border:1px solid #cfbca0;border-radius:30px;background:var(--paper)}
 .filters span{margin-left:auto;color:#785f51}
+.rating-help{margin:-14px 0 26px;color:#654536;max-width:65ch}
 footer{padding-block:36px;font-size:15px;border-top:1px solid var(--edge)}
 footer .brand{font-size:30px}
 footer a:not(.brand),.prose a,.empty a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
@@ -94,6 +100,9 @@ dialog::backdrop{background:#1f1011ad}
 .finder{padding:20px}
 .finder input{font-size:18px;min-width:0;width:100%;padding:8px}
 .results{margin-top:12px;max-height:56vh;overflow:auto}
+.results h3{font:600 15px/1.4 var(--sans);color:var(--red);margin:18px 12px 8px;letter-spacing:0}
+.results small{font-size:15px;color:#674d39}
+.results a:focus-visible{outline-offset:-3px}
 .results a{display:flex;align-items:center;justify-content:space-between;padding:12px;border-top:1px solid var(--edge);gap:8px}
 .results a:hover,.chip:hover{background:#efdfc6}
 .prose{max-width:860px;line-height:1.7}
@@ -139,7 +148,8 @@ figcaption a{text-decoration:underline}
  .full .land{width:auto}.collection{padding:26px 0 44px}
  .page{padding-block:34px 50px}.dish-grid h3{font-size:23px}.dish-grid p{font-size:16px}
  .meta{font-size:12px;flex-wrap:wrap;gap:3px}.save{right:6px;top:6px;width:31px;height:31px}
- .filters{gap:6px;font-size:14px}.filters select{padding:8px}.filters svg{display:none}
+ .filters{gap:8px;font-size:14px}.filters select{padding:8px;max-width:100%}.filters svg{display:none}
+ .scores{gap:4px 9px;font-size:12px}.scores span{gap:3px}.origins{font-size:13px}
  footer .brand{width:100%}
 }
 @media(max-width:420px){

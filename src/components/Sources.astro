@@ -4,7 +4,7 @@ interface Props {lang:Lang, sources:[string,string][]}
 const {lang,sources}=Astro.props
 const {t}=local(lang)
 ---
-<details class="sources">
-<summary>{t('Sources & further reading','संदर्भ आणि अधिक वाचन')}</summary>
+<details class="sources" data-pagefind-ignore>
+<summary>{t('Sources & further reading','संदर्भ आणि अधिक वाचन')} ({sources.length.toLocaleString(lang)})</summary>
 {sources.map(([label,href])=><a href={href}>{label} ↗</a>)}
 </details>

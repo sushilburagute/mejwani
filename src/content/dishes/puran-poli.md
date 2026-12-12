@@ -11,7 +11,7 @@ ease: 2
 ingredients:
   - ["chana-dal","1 cup chana dal (split Bengal gram)","१ कप हरभरा डाळ"]
   - ["jaggery","1 cup grated jaggery","१ कप किसलेला गूळ"]
-  - ["wheat","1½ cups atta, plus 2 tbsp to dust","दीड कप गव्हाची कणीक व लाटायला २ मोठे चमचे कणीक"]
+  - ["wheat-flour","1½ cups atta, plus 2 tbsp to dust","दीड कप गव्हाची कणीक व लाटायला २ मोठे चमचे कणीक"]
   - ["salt","¼ tsp salt","पाव लहान चमचा मीठ"]
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["cardamom","½ tsp ground cardamom","अर्धा लहान चमचा वेलची पूड"]

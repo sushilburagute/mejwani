@@ -8,8 +8,8 @@ servings: 2
 spice: 2
 ease: 3
 ingredients:
-  - ["sorghum","1 cup jowar flour, plus 1 tbsp for dusting","१ कप ज्वारीचे पीठ व थापायला १ मोठा चमचा पीठ"]
-  - ["wheat","⅓ cup whole wheat flour","एक तृतीयांश कप कणीक"]
+  - ["sorghum-flour","1 cup jowar flour, plus 1 tbsp for dusting","१ कप ज्वारीचे पीठ व थापायला १ मोठा चमचा पीठ"]
+  - ["wheat-flour","⅓ cup whole wheat flour","एक तृतीयांश कप कणीक"]
   - ["chickpea-flour","3 tbsp besan","३ मोठे चमचे बेसन"]
   - ["curd","¾ cup sour curd, whisked","पाऊण कप फेटलेले आंबट दही"]
   - ["cumin","½ tsp cumin seeds","अर्धा लहान चमचा जिरे"]

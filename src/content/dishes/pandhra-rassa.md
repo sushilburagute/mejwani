@@ -10,7 +10,7 @@ ease: 3
 ingredients:
   - ["mutton-stock","750 ml unsalted mutton stock","७५० मिली मीठ न घातलेले मटणाचे पाणी"]
   - ["melon-seeds","1 tbsp hulled melon seeds","१ मोठा चमचा मगजाच्या बिया"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["sesame","2 tsp white sesame seeds","२ लहान चमचे पांढरे तीळ"]
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["bay-leaf","1 bay leaf","१ तमालपत्र"]

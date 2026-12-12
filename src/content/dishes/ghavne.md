@@ -9,7 +9,7 @@ servings: 2
 spice: 1
 ease: 4
 ingredients:
-  - ["rice","1 cup fine rice flour","१ कप बारीक तांदळाची पिठी"]
+  - ["rice-flour","1 cup fine rice flour","१ कप बारीक तांदळाची पिठी"]
   - ["water","2–2½ cups water","२ ते अडीच कप पाणी"]
   - ["salt","½ tsp salt","अर्धा लहान चमचा मीठ"]
   - ["oil","2 tsp oil","२ लहान चमचे तेल"]

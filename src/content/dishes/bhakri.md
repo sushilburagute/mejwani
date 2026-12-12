@@ -9,7 +9,7 @@ servings: 2
 spice: 1
 ease: 3
 ingredients:
-  - ["sorghum","1 cup fine jowar flour, plus 2 tbsp for dusting","१ कप बारीक ज्वारीचे पीठ व थापायला २ मोठे चमचे पीठ"]
+  - ["sorghum-flour","1 cup fine jowar flour, plus 2 tbsp for dusting","१ कप बारीक ज्वारीचे पीठ व थापायला २ मोठे चमचे पीठ"]
   - ["water","½–¾ cup hot water, plus a little for brushing","अर्धा ते पाऊण कप गरम पाणी व वरून लावायला थोडे पाणी"]
   - ["salt","¼ tsp salt","पाव लहान चमचा मीठ"]
 steps:

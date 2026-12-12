@@ -31,12 +31,35 @@ test('published bilingual recipes and graph edges',()=>{
   }
   assert.equal(graph.ingredients.find(x=>x.id==='chilli-powder').derivedFrom,'red-chilli')
 })
+test('ingredient forms, community links and search records match both languages',()=>{
+  const index=JSON.parse(read('dist/search-index.json'))
+  const targets=new Set(index.map(row=>row.path))
+  assert.equal(index.length,targets.size)
+  for(const item of index){
+    for(const prefix of ['','mr/'])assert(existsSync('dist/'+prefix+item.path+'/index.html'),item.path)
+    for(const id of item.dishes??[])assert(targets.has('dishes/'+id),id)
+  }
+  for(const group of graph.communities){
+    assert(targets.has('communities/'+group.id))
+    const dishes=graph.dishes.filter(d=>d.communityIds.includes(group.id)).map(d=>d.id)
+    assert.deepEqual(group.dishes,dishes)
+  }
+  for(const [id,form,parent] of [['tarri-poha','flattened-rice','rice'],['ukadiche-modak','rice-flour','rice'],['solkadhi','coconut-milk','coconut']]){
+    const dish=graph.dishes.find(d=>d.id===id)
+    assert(dish.ingredients.includes(form))
+    assert.equal(graph.ingredients.find(c=>c.id===form).derivedFrom,parent)
+    assert(index.find(c=>c.path==='ingredients/'+parent).dishes.includes(id))
+  }
+})
 test('built links, local assets, developer backlink and language counterparts',()=>{
   assert(pages.length>0)
   assert(existsSync('dist/pagefind/pagefind.js'))
   for(const page of pages){
     const html=read('dist/'+page)
     assert(html.includes('https://sush.dev'),page)
+    const route=page.replaceAll('\\','/').replace(/index\.html$/,'')
+    const other=route.startsWith('mr/')?route.slice(3):'mr/'+route
+    assert(html.includes('href="/'+other+'" id="locale"'),page)
     for(const [,href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
       const path=href.split(/[?#]/)[0]
       assert(existsSync('dist'+path+(path.endsWith('/')?'index.html':'')),page+' → '+href)

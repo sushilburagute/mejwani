@@ -12,7 +12,7 @@ ingredients:
   - ["moth-bean","2 cups sprouted moth beans (matki)","२ कप मोड आलेली मटकी"]
   - ["turmeric","¼ tsp turmeric","पाव लहान चमचा हळद"]
   - ["salt","1 tsp salt","१ लहान चमचा मीठ"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["onion","2 chopped onions","२ चिरलेले कांदे"]
   - ["garlic","4 garlic cloves","४ लसूण पाकळ्या"]
   - ["tomato","1 chopped tomato","१ चिरलेला टोमॅटो"]

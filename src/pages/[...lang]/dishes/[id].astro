@@ -4,6 +4,8 @@ import Shell from '../../../layouts/Shell.astro'
 import DishList, { Save } from '../../../components/DishList'
 import Sources from '../../../components/Sources.astro'
 import Ratings from '../../../components/Ratings'
+import { communityId } from '../../../lib/communities'
+import { photoCaptions } from '../../../lib/photoCaptions'
 import { locales, local, catalog, summary, region, photo, related } from '../../../lib/catalog'
 export async function getStaticPaths(){
  const dishes=await catalog()
@@ -14,6 +16,7 @@ const {i,t,url,num}=local(lang)
 const {id,data:d}=dish
 const story=dish.body!.split('<!-- mr -->')[i].trim()
 const image=photo(id)
+const caption=photoCaptions[id]?.[i]
 const more=related(dish,await catalog()).map(summary)
 const recipe={
   '@context':'https://schema.org','@type':'Recipe',name:d.name[i],alternateName:d.name[1-i],
@@ -40,14 +43,15 @@ const recipe={
       <div class="controls"><a href="#method" class="primary">{t('Jump to recipe','पाककृती पाहा')} ↓</a><Save client:load id={id} name={d.name[i]} lang={lang}/></div>
     </div>
     {image&&<figure>
-      <div class="still"><img src={image} alt={d.name[i]} fetchpriority="high"/></div>
-      <figcaption class="note mt-2"><a href={url('credits')+'#'+id}>{t('Photo credit','छायाचित्राचे श्रेय')}</a> · {t('Serving styles vary by kitchen.','प्रत्येक घरात वाढण्याची पद्धत वेगळी असते.')}</figcaption>
+      <div class="still"><img src={image} alt={caption?'':d.name[i]} fetchpriority="high"/></div>
+      <figcaption class="note mt-2" data-pagefind-ignore>{caption} <a href={url('credits')+'#'+id}>{t('Photo credit','छायाचित्राचे श्रेय')}</a></figcaption>
     </figure>}
   </div>
   <div class="story">
     <h2>{t('History & origins','इतिहास व परंपरा')}</h2>
     {story.split(/\r?\n\r?\n/).map(p=><p>{p.split('*').map((part,j)=>j%2?<em>{part}</em>:part)}</p>)}
-    {d.communities.map(c=><span class="text-link">{t('Community','समुदाय')} · {c[i]}</span>)}
+    {d.communities.map(c=><a class="text-link" href={url('communities/'+communityId(c[0]))}>{t('Community','समुदाय')} · {c[i]} →</a>)}
+    <Sources sources={d.sources} lang={lang}/>
   </div>
   <div class="method" id="method">
     <aside>
@@ -58,7 +62,6 @@ const recipe={
       <h2>{t('Method','कृती')}</h2>
       <ol>{d.steps.map((s,n)=><li><span>{num(n+1)}</span>{s[i]}</li>)}</ol>
       <p class="note">{t('Time, ease and heat are editorial estimates. This version has not been kitchen-tested by Mejwani.','वेळ, सोपेपणा आणि तिखटपणा यांचे अंदाज दिले आहेत. मेजवानीने ही कृती प्रत्यक्ष करून पाहिलेली नाही.')}</p>
-      <Sources sources={d.sources} lang={lang}/>
     </div>
   </div>
   <div data-pagefind-ignore><Ratings client:visible id={id} lang={lang}/></div>

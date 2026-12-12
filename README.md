@@ -6,7 +6,7 @@ A Marathi and English reference for Maharashtrian cooking, built by [Sushil Bura
 
 [Photograph credits and licences for the homepage](src/data/credits.json)
 
-The first collection covers 25 dishes, seven culinary regions and 70 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
+The first collection covers 25 dishes, seven culinary regions and 76 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
 
 ## Run locally
 
@@ -23,10 +23,13 @@ For the full bilingual Pagefind index, run a production build.
 npm run check
 npm run build
 npm test
+npm run test:browser
 npm run preview
 ```
 
-English starts at `/`, Marathi at `/mr/`. Press `/` to search. Development mode supports direct title matches. Production builds also search recipe text, ingredients, history and regional descriptions.
+The browser tests use a local Chrome installation and run against the production files without starting a server.
+
+English starts at `/`, Marathi at `/mr/`. Press `/` to search. Names, [aliases](src/data/aliases.json) and related dishes are available in both languages. Production builds also search full recipe text, history and regional descriptions. Try `तांदूळ` on the English site or `jowar` in Marathi. Language switching preserves map selections and dish filters.
 
 ## How the archive fits together
 

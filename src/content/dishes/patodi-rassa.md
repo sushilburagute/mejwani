@@ -15,7 +15,7 @@ ingredients:
   - ["green-chilli","2 green chillies","२ हिरव्या मिरच्या"]
   - ["cumin","½ tsp cumin seeds","अर्धा लहान चमचा जिरे"]
   - ["turmeric","¼ tsp turmeric","पाव लहान चमचा हळद"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["coriander-seeds","1 tsp coriander seeds","१ लहान चमचा धणे"]
   - ["red-chilli","3 dried red chillies","३ सुक्या लाल मिरच्या"]
   - ["clove","3 cloves","३ लवंगा"]

@@ -28,8 +28,9 @@ export function summary({id,data:d}: Dish) {
 }
 export type Summary = ReturnType<typeof summary>
 export const cropOf: Record<string,string> = {
-  'chickpea-flour':'chickpea','chana-dal':'chickpea','jaggery':'sugarcane','sugar':'sugarcane',
-  'rice-flour':'rice','wheat-flour':'wheat','chilli-powder':'red-chilli','coconut-milk':'coconut'
+  'chickpea-flour':'chickpea','chana-dal':'chickpea','jaggery':'sugarcane',
+  'rice-flour':'rice','flattened-rice':'rice','sorghum-flour':'sorghum','wheat-flour':'wheat',
+  'chilli-powder':'red-chilli','coconut-milk':'coconut','dry-coconut':'coconut'
 }
 export const crop = (key:string) => cropOf[key] ?? key
 export function related(dish:Dish, all:Dish[]) {

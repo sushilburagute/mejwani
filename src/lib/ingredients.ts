@@ -2,6 +2,9 @@ import { regions } from './schema'
 import { crop, type Dish } from './catalog'
 
 const pantry: Record<string,[string,string]> = {
+  'rice-flour':['Rice flour','तांदळाचे पीठ'], 'flattened-rice':['Flattened rice','पोहे'],
+  'sorghum-flour':['Jowar flour','ज्वारीचे पीठ'], 'wheat-flour':['Whole wheat flour','कणीक'],
+  'coconut-milk':['Coconut milk','नारळाचे दूध'], 'dry-coconut':['Dried coconut','सुके खोबरे'],
   asafoetida:['Asafoetida','हिंग'], 'bay-leaf':['Bay leaf','तमालपत्र'], bhajani:['Bhajani','भाजणी'],
   'black-pepper':['Black pepper','काळी मिरी'], brinjal:['Brinjal','वांगी'], butter:['Butter','लोणी'],
   capsicum:['Capsicum','ढोबळी मिरची'], cardamom:['Cardamom','वेलची'], cauliflower:['Cauliflower','फुलकोबी'],
@@ -23,12 +26,13 @@ const pantry: Record<string,[string,string]> = {
 }
 for(const r of regions)for(const [id,en,mr] of r.crops)pantry[id]=[en,mr]
 export function ingredients(dishes:Dish[]){
-  const keys=new Set([...regions.flatMap(r=>r.crops.map(c=>c[0])),...dishes.flatMap(d=>d.data.ingredients.map(c=>c[0]))])
+  const keys=new Set([...regions.flatMap(r=>r.crops.map(c=>c[0])),...dishes.flatMap(d=>d.data.ingredients.flatMap(([id])=>[id,crop(id)]))])
   return Array.from(keys).map(id=>{
     if(!Object.hasOwn(pantry,id))throw Error('Missing ingredient name for '+id)
     return {
       id,name:pantry[id],
       places:regions.filter(r=>r.crops.some(c=>c[0]===crop(id))),
+      forms:[...keys].filter(key=>key!==id&&crop(key)===id),
       dishes:dishes.filter(d=>d.data.ingredients.some(c=>c[0]===id||crop(c[0])===id))
     }
   }).sort((a,b)=>a.name[0].localeCompare(b.name[0]))

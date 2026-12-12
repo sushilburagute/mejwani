@@ -10,7 +10,7 @@ ease: 3
 ingredients:
   - ["brinjal","6 small tender brinjals","६ लहान कोवळी वांगी"]
   - ["peanut","3 tbsp coarsely ground roasted peanuts","३ मोठे चमचे शेंगदाण्याचे भरड कूट"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["garlic","4 garlic cloves","लसणाच्या ४ पाकळ्या"]
   - ["coriander","2 tbsp chopped coriander leaves","२ मोठे चमचे चिरलेली कोथिंबीर"]
   - ["onion","1 large onion, finely chopped","१ मोठा कांदा, बारीक चिरून"]

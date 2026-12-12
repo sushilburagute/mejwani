@@ -10,7 +10,7 @@ ease: 4
 ingredients:
   - ["shev","100 g thick red shev for curry","१०० ग्रॅम भाजीची जाड लाल शेव"]
   - ["onion","2 medium onions, sliced","२ मध्यम कांदे, उभे चिरून"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["garlic","4 garlic cloves","लसणाच्या ४ पाकळ्या"]
   - ["ginger","2 cm piece of ginger","आल्याचा २ सेंमी तुकडा"]
   - ["kala-masala","2 tsp Khandeshi kala masala","२ लहान चमचे खानदेशी काळा मसाला"]

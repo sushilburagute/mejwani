@@ -12,7 +12,7 @@ ingredients:
   - ["onion","2 medium onions, sliced","२ मध्यम कांदे, उभे चिरून"]
   - ["garlic","4 garlic cloves","लसणाच्या ४ पाकळ्या"]
   - ["ginger","2 cm piece of ginger","आल्याचा २ सेंमी तुकडा"]
-  - ["coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
+  - ["dry-coconut","¼ cup grated dry coconut","पाव कप किसलेले सुके खोबरे"]
   - ["sesame","2 tsp white sesame seeds","२ लहान चमचे पांढरे तीळ"]
   - ["chana-dal","1 tbsp roasted chana dal","१ मोठा चमचा भाजलेली चण्याची डाळ"]
   - ["kanda-lasun-masala","2 tsp kanda lasun masala","२ लहान चमचे कांदा लसूण मसाला"]

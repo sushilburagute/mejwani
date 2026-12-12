@@ -11,7 +11,8 @@
     "check": "astro check",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "test": "node --test scripts/verify.mjs"
+    "test": "node --test scripts/verify.mjs",
+    "test:browser": "node scripts/browser.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -34,5 +35,8 @@
   },
   "overrides": {
     "css-what": "8.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

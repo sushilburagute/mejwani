@@ -11,7 +11,7 @@ ease: 5
 ingredients:
   - ["kokum","8 dried kokum rinds","८ आमसुले"]
   - ["water","½ cup hot water","अर्धा कप गरम पाणी"]
-  - ["coconut","1½ cups fresh coconut milk","दीड कप नारळाचे दूध"]
+  - ["coconut-milk","1½ cups fresh coconut milk","दीड कप नारळाचे दूध"]
   - ["garlic","1 small garlic clove","१ लहान लसूण पाकळी"]
   - ["green-chilli","1 green chilli","१ हिरवी मिरची"]
   - ["cumin","¼ tsp roasted cumin, crushed","पाव लहान चमचा भाजलेले जिरे, कुटून"]

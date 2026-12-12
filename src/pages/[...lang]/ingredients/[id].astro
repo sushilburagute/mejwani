@@ -17,7 +17,8 @@ const parent=crop(item.id)
 <a class="text-link" href={url('ingredients')}>{t('Ingredients & crops','जिन्नस आणि पिके')}</a>
 <h1>{item.name[i]} <small>{item.name[1-i]}</small></h1>
 {parent!==item.id&&<p>{t('Made from','मुख्य पीक')} <a class="text-link" href={url('ingredients/'+parent)}>{ingredient(parent)[i]}</a></p>}
-{item.places.length>0&&<div class="tags">{t('Grown in','लागवड')} {item.places.map(r=><a class="chip" href={url('regions/'+r.id)}>{r.name[i]}{r.id==='mumbai'?t(' (historically)',' (पूर्वी)'):''}</a>)}</div>}
+{item.forms.length>0&&<div class="tags">{t('Kitchen forms','स्वयंपाकातील रूपे')} {item.forms.map(id=><a class="chip" href={url('ingredients/'+id)}>{ingredient(id)[i]}</a>)}</div>}
+{item.places.length>0&&<div class="tags">{parent===item.id?t('Grown in','लागवड'):t('Crop grown in','मूळ पिकाची लागवड')} {item.places.map(r=><a class="chip" href={url('regions/'+r.id)}>{r.name[i]}{r.id==='mumbai'?t(' (historically)',' (पूर्वी)'):''}</a>)}</div>}
 </div>
 {item.dishes.length>0?<DishList client:visible lang={lang} items={item.dishes.map(summary)}/>:<p>{t('Recipes for this crop are still being researched.','या पिकाच्या पाककृतींचा शोध सुरू आहे.')}</p>}
 </section></Shell>

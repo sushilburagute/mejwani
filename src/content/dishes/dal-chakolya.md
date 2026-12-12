@@ -9,7 +9,7 @@ spice: 2
 ease: 3
 ingredients:
   - ["pigeon-pea","2 cups cooked, whisked toor dal","२ कप शिजवलेली व घोटलेली तूरडाळ"]
-  - ["wheat","1 cup whole wheat flour","१ कप कणीक"]
+  - ["wheat-flour","1 cup whole wheat flour","१ कप कणीक"]
   - ["water","3 cups water, plus extra if needed","३ कप पाणी व गरजेनुसार थोडे अधिक"]
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["mustard-seeds","½ tsp mustard seeds","अर्धा लहान चमचा मोहरी"]
