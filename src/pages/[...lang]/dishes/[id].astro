@@ -29,10 +29,10 @@ const recipe={
 <Shell lang={lang} title={d.name[i]} description={d.intro[i]} cover={image}>
 <script type="application/ld+json" set:html={JSON.stringify(recipe).replaceAll('<','\\u003c')}/>
 <article class="wrap page recipe" data-pagefind-body>
-  <div class:list={['feature',{plain:!image}]}>
+  <div class="feature">
     <div>
       <div class="places">{d.regions.map(key=><a class="text-link" href={url('regions/'+key)}>{region(key).name[i]}</a>)}</div>
-      <h1>{d.name[i]} <small>{d.name[1-i]}</small></h1>
+      <h1>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></h1>
       <p class="lead">{d.intro[i]}</p>
       <div class="facts">
         <span><Clock3/>{num(d.minutes)} {t('min','मि.')}</span>
@@ -42,9 +42,12 @@ const recipe={
       </div>
       <div class="controls"><a href="#method" class="primary">{t('Jump to recipe','पाककृती पाहा')} ↓</a><Save client:load id={id} name={d.name[i]} lang={lang}/></div>
     </div>
-    {image&&<figure>
-      <div class="still"><img src={image} alt={caption?'':d.name[i]} fetchpriority="high"/></div>
+    {image?<figure>
+      <div class="still" data-photo={id}><img src={image} alt={caption?'':d.name[i]} fetchpriority="high"/></div>
       <figcaption class="note mt-2" data-pagefind-ignore>{caption} <a href={url('credits')+'#'+id}>{t('Photo credit','छायाचित्राचे श्रेय')}</a></figcaption>
+    </figure>:<figure>
+      <div class="still"><div class="illustration" data-art={id} aria-hidden="true"></div></div>
+      <figcaption class="note mt-2" data-pagefind-ignore>{t('Illustration by Mejwani','चित्रांकन – मेजवानी')}</figcaption>
     </figure>}
   </div>
   <div class="story">

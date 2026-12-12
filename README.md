@@ -2,9 +2,9 @@
 
 A Marathi and English reference for Maharashtrian cooking, built by [Sushil Buragute](https://sush.dev).
 
-![Mejwani’s bilingual masthead, thali and regional food guide](docs/homepage.jpg)
+![Mejwani’s bilingual masthead, thali and featured Misal Pav story](docs/homepage.jpg)
 
-[Photograph credits and licences for the homepage](src/data/credits.json)
+[Marathi on mobile](docs/marathi.jpg) · [Dish catalogue](docs/catalogue.jpg) · [Food map](docs/map.jpg) · [Photography credits and licences](src/data/credits.json)
 
 The first collection covers 25 dishes, seven culinary regions and 76 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
 
@@ -44,7 +44,9 @@ graph LR
   R --> S
 ```
 
-Astro reads [Markdown recipes](src/content/dishes) and [regional records](src/data/regions.json). Zod validates the YAML frontmatter and regional keys. [The pantry](src/lib/ingredients.ts) supplies bilingual names. Each build publishes a machine-readable archive at `/graph.json` and Recipe JSON-LD on dish pages. React handles filtering, search, the map and personal collections. Tailwind and local fonts supply the presentation.
+Astro reads [Markdown recipes](src/content/dishes) and [regional records](src/data/regions.json). Zod validates the YAML frontmatter and regional keys. [The pantry](src/lib/ingredients.ts) supplies bilingual names. Each build publishes a machine-readable archive at `/graph.json` and Recipe JSON-LD on dish pages. React handles filtering, search, the map and personal collections.
+
+The site pairs Newsreader with Tiro Devanagari Marathi for headings and DM Sans with Mukta for body text. All four fonts are served locally. [Original illustrations](public/illustrations) accompany Dhapate, Kat Vada and Pej while we look for photographs with verified reuse rights.
 
 ### Add a dish
 

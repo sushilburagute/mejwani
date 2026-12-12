@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bookmark, Clock3, SlidersHorizontal, ChefHat, Flame, Heart } from 'lucide-react'
+import { Bookmark, Clock3, ChefHat, Flame, Heart, ChevronDown } from 'lucide-react'
 import type { Summary, Lang } from '../lib/catalog'
 import { readScores } from '../lib/scores'
 
@@ -74,43 +74,59 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
   const hasRatings=list.some(d=>love[d.id]>0)
   const num=(n:number)=>n.toLocaleString(i?'mr-IN':'en-IN')
   return <>
-    {filter&&<div className="filters flex flex-wrap items-center gap-3">
-      <SlidersHorizontal size={18}/>
-      <select aria-label={i?'प्रकार':'Category'} value={category} onChange={e=>apply({...filters,category:e.target.value})}>
-        <option value="">{i?'सर्व प्रकार':'All categories'}</option>
-        {Object.entries(cats).filter(([k])=>items.some(d=>d.category===k)).map(([k,v])=><option key={k} value={k}>{v[i]}</option>)}
-      </select>
+    {filter&&<div className="filters">
+      <label className="region-filter"><span>{i?'प्रदेश':'Region'}</span>
       <select aria-label={i?'प्रदेश':'Region'} value={region} onChange={e=>apply({...filters,region:e.target.value})}>
         <option value="">{i?'सर्व प्रदेश':'All regions'}</option>
         {places.map(p=><option key={p.id} value={p.id}>{p.name[i]}</option>)}
-      </select>
+      </select><ChevronDown size={16}/></label>
+      <label><span>{i?'प्रकार':'Category'}</span>
+      <select aria-label={i?'प्रकार':'Category'} value={category} onChange={e=>apply({...filters,category:e.target.value})}>
+        <option value="">{i?'सर्व प्रकार':'All types'}</option>
+        {Object.entries(cats).filter(([k])=>items.some(d=>d.category===k)).map(([k,v])=><option key={k} value={k}>{v[i]}</option>)}
+      </select><ChevronDown size={16}/></label>
+      <label><span>{i?'क्रम':'Sort by'}</span>
       <select aria-label={i?'क्रम':'Sort'} value={sort} onChange={e=>apply({...filters,sort:e.target.value})}>
         <option value="">{i?'नावानुसार':'By name'}</option>
         <option value="time">{i?'कमी वेळ':'Quickest'}</option>
         <option value="ease">{i?'सोपे':'Easiest'}</option>
         <option value="spice">{i?'जास्त तिखट':'Spiciest'}</option>
         <option value="love">{i?'माझी आवड':'My ratings'}</option>
-      </select>
-      {(category||region||sort)&&<button className="text-link" onClick={()=>apply(defaults)}>{i?'सर्व दाखवा':'Reset'}</button>}
-      <span aria-live="polite">{num(list.length)} {i?'पदार्थ':list.length===1?'dish':'dishes'}</span>
+      </select><ChevronDown size={16}/></label>
+      <div className="match-count">
+        {(category||region||sort)&&<button className="text-link" onClick={()=>apply(defaults)}>{i?'सर्व दाखवा':'Reset'}</button>}
+        <span aria-live="polite">{num(list.length)} {i?'पदार्थ':list.length===1?'dish':'dishes'}</span>
+      </div>
     </div>}
     {sort==='love'&&list.length>0&&<p className="rating-help" role="status">{hasRatings
       ?(i?'या उपकरणावर सर्वाधिक आवडलेले पदार्थ आधी दिसतात.':'Dishes you rated most highly on this device appear first.')
       :(i?'या यादीतील पदार्थांना तुम्ही अजून गुण दिलेले नाहीत. पदार्थ उघडून ‘तुमचे मत’ या भागात गुण द्या.':'You haven’t rated any dishes in this list yet. Open a recipe and choose “Rate this dish” to rank it here.')}</p>}
     {ready&&!list.length&&<p className="empty">{saved?(i?'अजून कोणताही पदार्थ जपलेला नाही.':'No dishes saved on this device yet.'):(i?'या निवडीत सध्या पदार्थ नाहीत.':'No dishes match these filters.')} <a href={root}>{i?'सर्व पदार्थ पाहा':'Browse all dishes'}</a></p>}
-    <div className="dish-grid">{list.map(d=><article key={d.id}>
+    <div className="dish-grid">{list.map(d=>{
+      const names=d.regions.map(id=>places.find(p=>p.id===id)?.name[i])
+      const selected=region?places.find(p=>p.id===region)?.name[i]:names[0]
+      return <article key={d.id}>
       <a href={root+d.id+'/'}>
-        <div className="still">{d.image?<img src={d.image} alt="" width="500" height="380" loading="lazy"/>:<span className="seal" aria-hidden="true" lang="mr">{d.name[1]}</span>}</div>
-        <div className="meta"><span>{cats[d.category][i]}</span><span><Clock3 size={14}/> {num(d.minutes)} {i?'मि.':'min'}</span></div>
-        <h3>{d.name[i]}</h3><p lang={i?'en':'mr'}>{d.name[1-i]}</p>
-        {filter&&<div className="origins">{d.regions.map(id=>places.find(p=>p.id===id)?.name[i]).join(' · ')}</div>}
-        {(filter||saved)&&<div className="scores">
-          <span><Flame size={15}/>{i?'तिखटपणा':'Heat'} {num(d.spice)}/{num(5)}</span>
-          <span><ChefHat size={15}/>{i?'सोपेपणा':'Ease'} {num(d.ease)}/{num(5)}</span>
-          {love[d.id]>0&&<span><Heart size={15}/>{i?'माझी आवड':'My rating'} {num(love[d.id])}/{num(5)}</span>}
-        </div>}
+        <div className="still" data-photo={d.id}>{d.image?<img src={d.image} alt="" width="500" height="380" loading="lazy"/>:<div className="illustration" data-art={d.id} aria-hidden="true"/>}</div>
+        <div className="dish-info">
+          <h3>{d.name[i]}</h3><p className="second-name" lang={i?'en':'mr'}>{d.name[1-i]}</p>
+          <div className="meta"><span>{cats[d.category][i]}</span>
+            {filter&&<span className="origin" title={names.join(', ')}>
+              <span aria-hidden="true">{selected}{names.length>1?' +'+num(names.length-1):''}</span>
+              <span className="sr-only">{names.join(', ')}</span>
+            </span>}
+          </div>
+          <div className="scores">
+            <span><Clock3 size={17}/>{num(d.minutes)} {i?'मि.':'min'}</span>
+            {(filter||saved)&&<>
+              <span title={i?'तिखटपणा':'Heat'}><Flame size={17}/><span className="score-label">{i?'तिखटपणा':'Heat'}</span>{num(d.spice)}/{num(5)}</span>
+              <span title={i?'सोपेपणा':'Ease'}><ChefHat size={17}/><span className="score-label">{i?'सोपेपणा':'Ease'}</span>{num(d.ease)}/{num(5)}</span>
+              {love[d.id]>0&&<span><Heart size={17}/><span className="score-label">{i?'माझी आवड':'My rating'}</span>{num(love[d.id])}/{num(5)}</span>}
+            </>}
+          </div>
+        </div>
       </a>
       <Save id={d.id} name={d.name[i]} lang={lang} onToggle={id=>setIds(old=>old.filter(x=>x!==id))}/>
-    </article>)}</div>
+    </article>})}</div>
   </>
 }

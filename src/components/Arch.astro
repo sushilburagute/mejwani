@@ -1,12 +1,30 @@
 ---
-const shape = 'M22 535V285Q22 274 40 272C-5 249 11 171 73 163C54 121 102 78 156 90C164 45 220 35 259 51Q307 29 330 10Q353 29 401 51C440 35 496 45 504 90C558 78 606 121 587 163C649 171 665 249 620 272Q638 274 638 285V535Z'
+const shape = 'M24 512V256Q24 242 38 241C-6 212 15 144 77 139C61 98 111 58 166 75C182 37 230 23 274 44Q309 30 330 9Q351 30 386 44C430 23 478 37 494 75C549 58 599 98 583 139C645 144 666 212 622 241Q636 242 636 256V512Z'
 ---
-<svg class="arch" viewBox="0 0 660 522" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="महाराष्ट्रीय थाळी · Maharashtrian thali">
+<svg class="arch" viewBox="0 0 660 502" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="महाराष्ट्रीय थाळी · Maharashtrian thali">
   <defs>
     <clipPath id="wada"><path d={shape}/></clipPath>
+    <g id="column" stroke="currentColor" fill="none">
+      <path d="M6 244h34m-31 5h27m-24 5h18M14 259v245m-5-245v245" />
+      <path d="M10 260h8l-4 10zm-2 218h12m-14 5h14m-16 5h16" stroke-width="2"/>
+    </g>
+    <g id="floret" fill="currentColor">
+      <path d="M0 0Q-7-7 0-15Q7-7 0 0M-2 1Q-12 2-13-9Q-4-8-2 1M2 1Q12 2 13-9Q4-8 2 1M0 4Q-10 9-15 0Q-5 0 0 4Q10 9 15 0Q5 0 0 4"/>
+    </g>
+    <g id="sprig" fill="none" stroke="currentColor" stroke-width="1.15">
+      <path d="M-1 161Q-4 58 85 27Q115 17 171 17M3 117Q16 87 5 50Q-4 13 28 9Q59 6 62 33Q65 51 47 55Q28 58 28 41Q29 29 41 33Q47 35 42 41M73 33Q109 39 136 21"/>
+      <path d="M5 90Q-8 82-6 65Q4 73 5 90M9 76Q28 64 23 51Q10 58 9 76M9 33Q25 9 41 21Q22 20 9 33M66 37Q61 15 75 6Q78 22 66 37M81 25Q94 4 112 8Q106 19 81 25M92 35Q109 34 119 46Q102 47 92 35M139 17Q154 6 172 17Q154 26 139 17M24 69Q44 60 61 65Q44 76 24 69M0 135Q7 117 22 111Q19 129 0 135" fill="currentColor" stroke="none"/>
+      <use href="#floret" transform="translate(4 44) rotate(-40) scale(.8)" stroke="none"/>
+      <use href="#floret" transform="translate(139 23) rotate(108) scale(.82)" stroke="none"/>
+      <circle cx="42" cy="41" r="2.5" fill="currentColor"/><circle cx="4" cy="13" r="2"/><circle cx="24" cy="91" r="2.5"/>
+    </g>
   </defs>
-  <path d={shape} transform="translate(330 522) scale(1.019 1.015) translate(-330 -522)" fill="none" stroke="currentColor" stroke-width="1"/>
-  <image href="/photos/hero.webp" width="660" height="526" preserveAspectRatio="xMidYMid slice" clip-path="url(#wada)"/>
-  <path d={shape} fill="none" stroke="currentColor" stroke-width="2"/>
-  <path d="M6 273h38m-36 5h28m580-5h38m-30 5h28M15 287v241m630 0V287" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g opacity=".65">
+    <use href="#sprig" x="10" y="2"/>
+    <use href="#sprig" transform="translate(650 2) scale(-1 1)"/>
+  </g>
+  <path d={shape} transform="translate(330 502) scale(1.024 1.015) translate(-330 -502)" fill="none" stroke="currentColor"/>
+  <image href="/photos/hero.webp" width="660" height="508" preserveAspectRatio="xMidYMid slice" clip-path="url(#wada)"/>
+  <path d={shape} fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <use href="#column"/><use href="#column" transform="translate(660 0) scale(-1 1)"/>
 </svg>

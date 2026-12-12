@@ -30,7 +30,10 @@ const other = local(i?'en':'mr').url(route)
 <a class="skip" href="#main">{t('Skip to content','मुख्य मजकूर')}</a>
 <header>
 <div class="wrap mast">
-  <a href={url()} class="brand"><img src="/mark.svg" width="50" height="50" alt=""/><span>Mejwani</span><b lang="mr">मेजवानी</b></a>
+  <a href={url()} class="brand"><img src="/mark.svg" width="46" height="46" alt=""/>
+    <span lang={lang}>{t('Mejwani','मेजवानी')}</span>
+    <b lang={i?'en':'mr'}>{t('मेजवानी','Mejwani')}</b>
+  </a>
   <nav id="nav">{links.map(([key,label])=><a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>{key==='map'&&<Map size={18}/>} {label}</a>)}</nav>
   <div class="actions">
     <a href={other} id="locale" lang={i?'en':'mr'}><Languages size={19}/>{t('मराठी','English')}</a>
@@ -43,7 +46,7 @@ const other = local(i?'en':'mr').url(route)
 <main id="main"><slot/></main>
 <footer>
   <div class="wrap flex flex-wrap items-center justify-between gap-5">
-    <a class="brand" href={url()}><img src="/mark.svg" width="38" height="38" alt=""/>Mejwani</a>
+    <a class="brand" href={url()}><img src="/mark.svg" width="38" height="38" alt=""/>{t('Mejwani','मेजवानी')}</a>
     <a href={url('credits')}>{t('Photography & sources','छायाचित्रे व संदर्भ')}</a>
     <span>{t('Made by','निर्मिती')} <a href="https://sush.dev">sush.dev</a></span>
   </div>

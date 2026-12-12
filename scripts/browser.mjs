@@ -22,6 +22,7 @@ try {
   async function visit(path){
     await page.goto(origin+path)
     await page.waitForSelector('astro-island[client="load"][ssr]',{state:'detached'})
+    await page.evaluate(()=>document.fonts.ready)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,path)
   }
   const focused=selector=>page.evaluate(sel=>document.activeElement.matches(sel),selector)
@@ -40,20 +41,67 @@ try {
   await visible('.map button[aria-pressed="true"]:has-text("मुंबई")')
   console.log('Mobile keyboard navigation and map language switch passed')
 
+  for(const prefix of ['/','/mr/']){
+    await visit(prefix+'map/')
+    for(const width of [320,375,768,1024,1440]){
+      await page.setViewportSize({width,height:840})
+      const buttons=await page.locator('.map button').evaluateAll(els=>els.map(el=>{
+        const {left,right,top,bottom,height,width}=el.getBoundingClientRect()
+        const {x,y}=el.querySelector('i').getBoundingClientRect()
+        return {left,right,top,bottom,height,width,name:el.textContent,
+          size:parseFloat(getComputedStyle(el).fontSize),ownsPin:el.contains(document.elementFromPoint(x+5,y+5))}
+      }))
+      assert.equal(buttons.length,7)
+      for(const [index,b] of buttons.entries()){
+        const context=prefix+'map/ '+width+' '+b.name
+        assert(b.size>=14&&b.height>=40&&b.width>=40&&b.left>=0&&b.right<=width,context)
+        assert(b.ownsPin,context+' marker unreachable')
+        for(const other of buttons.slice(index+1)){
+          assert(b.left>=other.right||other.left>=b.right||b.top>=other.bottom||other.top>=b.bottom,
+            context+' overlaps '+other.name)
+        }
+      }
+    }
+    await page.setViewportSize({width:320,height:840})
+    await page.locator('.cartography select').selectOption('kolhapur')
+    await visible('.atlas h2 a[href="'+prefix+'regions/kolhapur/"]')
+    assert.equal(new URL(page.url()).hash,'#kolhapur')
+    await page.goBack()
+    await page.waitForFunction(()=>document.querySelector('.cartography select').value==='konkan')
+    await visit(prefix+'dishes/pandhra-rassa/')
+    const facts=await page.locator('.facts span').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top))
+    assert.equal(facts.length,4)
+    assert(facts[0]===facts[1]&&facts[1]<facts[2]&&facts[2]===facts[3],prefix+'recipe facts')
+  }
+  console.log('Map label spacing, pin targets, region selector, history and mobile recipe facts passed')
+  await visit('/dishes/?region=western-maharashtra')
+  await page.waitForFunction(()=>document.querySelector('.region-filter select').value==='western-maharashtra')
+  for(const width of [320,375]){
+    await page.setViewportSize({width,height:840})
+    for(const field of await page.locator('.filters select').all()){
+      const fits=await field.evaluate(el=>{
+        const ctx=document.createElement('canvas').getContext('2d')
+        const style=getComputedStyle(el)
+        ctx.font=style.font
+        return ctx.measureText(el.selectedOptions[0].text).width<=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+      })
+      assert(fits,'Truncated filter at '+width)
+    }
+  }
   await visit('/mr/dishes/')
   const titles=await page.locator('.dish-grid h3').allTextContents()
   assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'mr')))
   await page.locator('select').nth(2).selectOption('love')
   await visible('.rating-help')
   assert.equal(await page.locator('.scores .lucide-heart').count(),0)
-  await page.locator('select').nth(1).selectOption('konkan')
-  await page.locator('select').first().selectOption('drink')
+  await page.getByRole('combobox',{name:'प्रदेश'}).selectOption('konkan')
+  await page.getByRole('combobox',{name:'प्रकार'}).selectOption('drink')
   await page.locator('select').nth(2).selectOption('spice')
   assert.equal(await page.locator('.dish-grid article').count(),2)
   await page.locator('#locale').click()
   await visible('.dish-grid a[href="/dishes/solkadhi/"]')
-  await page.waitForFunction(()=>document.querySelector('select')?.value==='drink')
-  assert.deepEqual(await page.locator('select').evaluateAll(els=>els.map(e=>e.value)),['drink','konkan','spice'])
+  await page.waitForFunction(()=>document.querySelector('select[aria-label="Category"]')?.value==='drink')
+  assert.deepEqual(await page.locator('select').evaluateAll(els=>els.map(e=>e.value)),['konkan','drink','spice'])
   assert.equal(await page.locator('.dish-grid .scores').count(),2)
   await page.locator('.dish-grid a').first().click()
   await page.goBack()

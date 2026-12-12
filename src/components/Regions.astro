@@ -1,7 +1,6 @@
 ---
-import { Map, ArrowUpRight } from 'lucide-react'
+import { Map } from 'lucide-react'
 import { local, photo, region, type Lang } from '../lib/catalog'
-import Ornament from './Ornament.astro'
 interface Props {lang:Lang, full?:boolean}
 const {lang,full}=Astro.props
 const {i,t,url}=local(lang)
@@ -9,13 +8,13 @@ const ordered=['konkan','western-maharashtra','marathwada','vidarbha','khandesh'
 ---
 <section class:list={['wrap regions',{full}]}>
 <div class="section-heading">
-  {full?<h1>{t('Regions','प्रदेश')}</h1>:<h2>{t('Explore by region','प्रदेशानुसार शोधा')} <Ornament/></h2>}
-  <a href={url('map')}><Map size={19}/>{t('View food map','खाद्य नकाशा')}<ArrowUpRight size={16}/></a>
+  {full?<h1>{t('Regions','प्रदेश')}</h1>:<h2>{t('Explore by region','प्रदेशानुसार शोधा')}</h2>}
+  <a href={url('map')}><Map size={19}/>{t('View food map','खाद्य नकाशा')}</a>
 </div>
 <div class="region-grid">
 {ordered.map(r=><a class="land" href={url('regions/'+r.id)}>
-  <img src={photo(r.id)!} alt="" width="500" height="440"/>
-  <div><h3>{r.name[i]}</h3><span>{r.name[1-i]}</span></div>
+  <img src={photo(r.id)!} alt="" width="500" height="440" loading={full?'eager':'lazy'}/>
+  <div><h3>{r.name[i]}</h3><span lang={i?'en':'mr'}>{r.name[1-i]}</span></div>
 </a>)}
 </div>
 </section>

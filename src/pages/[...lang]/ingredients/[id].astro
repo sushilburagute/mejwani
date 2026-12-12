@@ -8,17 +8,22 @@ export async function getStaticPaths(){
  return locales.flatMap(({params,props})=>entries.map(item=>({params:{...params,id:item.id},props:{...props,item}})))
 }
 const {lang,item}=Astro.props
-const {i,t,url}=local(lang)
+const {i,t,url,num}=local(lang)
 const parent=crop(item.id)
 ---
 <Shell lang={lang} title={item.name[i]}>
 <section class="wrap page">
-<div data-pagefind-body>
-<a class="text-link" href={url('ingredients')}>{t('Ingredients & crops','जिन्नस आणि पिके')}</a>
-<h1>{item.name[i]} <small>{item.name[1-i]}</small></h1>
-{parent!==item.id&&<p>{t('Made from','मुख्य पीक')} <a class="text-link" href={url('ingredients/'+parent)}>{ingredient(parent)[i]}</a></p>}
-{item.forms.length>0&&<div class="tags">{t('Kitchen forms','स्वयंपाकातील रूपे')} {item.forms.map(id=><a class="chip" href={url('ingredients/'+id)}>{ingredient(id)[i]}</a>)}</div>}
-{item.places.length>0&&<div class="tags">{parent===item.id?t('Grown in','लागवड'):t('Crop grown in','मूळ पिकाची लागवड')} {item.places.map(r=><a class="chip" href={url('regions/'+r.id)}>{r.name[i]}{r.id==='mumbai'?t(' (historically)',' (पूर्वी)'):''}</a>)}</div>}
+<div class="ingredient" data-pagefind-body>
+  <div>
+    <a class="text-link" href={url('ingredients')}>← {t('Ingredients & crops','जिन्नस आणि पिके')}</a>
+    <h1>{item.name[i]} <small lang={i?'en':'mr'}>{item.name[1-i]}</small></h1>
+  </div>
+  <dl>
+    {parent!==item.id&&<div><dt>{t('Made from','मुख्य पीक')}</dt><dd><a href={url('ingredients/'+parent)}>{ingredient(parent)[i]}</a></dd></div>}
+    {item.forms.length>0&&<div><dt>{t('In the kitchen','स्वयंपाकातील रूपे')}</dt><dd>{item.forms.map(id=><a href={url('ingredients/'+id)}>{ingredient(id)[i]}</a>)}</dd></div>}
+    {item.places.length>0&&<div><dt>{parent===item.id?t('Grown in','लागवड'):t('Crop grown in','मूळ पिकाची लागवड')}</dt><dd>{item.places.map(r=><a href={url('regions/'+r.id)}>{r.name[i]}{r.id==='mumbai'?t(' (historically)',' (पूर्वी)'):''}</a>)}</dd></div>}
+  </dl>
 </div>
+<h2 class="mb-6">{t('Recipes','पाककृती')} <span class="second-name inline">({num(item.dishes.length)})</span></h2>
 {item.dishes.length>0?<DishList client:visible lang={lang} items={item.dishes.map(summary)}/>:<p>{t('Recipes for this crop are still being researched.','या पिकाच्या पाककृतींचा शोध सुरू आहे.')}</p>}
 </section></Shell>

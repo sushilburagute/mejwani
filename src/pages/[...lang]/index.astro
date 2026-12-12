@@ -1,33 +1,56 @@
 ---
-import { ArrowRight, Search } from 'lucide-react'
+import { ArrowRight, Search, Clock3 } from 'lucide-react'
 import Shell from '../../layouts/Shell.astro'
 import Arch from '../../components/Arch.astro'
 import Regions from '../../components/Regions.astro'
-import DishList from '../../components/DishList'
 import Ornament from '../../components/Ornament.astro'
 import { locales, local, catalog, summary } from '../../lib/catalog'
+import { Save } from '../../components/DishList'
+import '../../home.css'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
-const {t,url}=local(lang)
+const {t,url,i,num}=local(lang)
 const dishes=await catalog()
-const featured=['ukadiche-modak','misal-pav','puran-poli','vada-pav'].map(id=>dishes.find(d=>d.id===id)!).map(summary)
+const [lead,...picks]=['misal-pav','ukadiche-modak','solkadhi','puran-poli'].map(id=>summary(dishes.find(d=>d.id===id)!))
+const other=i?'en':'mr'
 ---
 <Shell lang={lang} title={t('The flavours of Maharashtra','महाराष्ट्राची खाद्यसंस्कृती')}>
 <section class="hero">
   <div class="wrap spread">
     <div class="intro">
-      <div class="kicker"><Ornament/><span lang="mr">महाराष्ट्राची खाद्यसंस्कृती</span><Ornament/></div>
-      <h1>{t('The flavours of','चव आपल्या')}<br/>{t('Maharashtra','महाराष्ट्राची')}</h1>
-      <p>{t('Explore the dishes, stories and traditions of Maharashtra, from the Konkan coast to the plains of Vidarbha.','कोकणच्या किनाऱ्यापासून विदर्भाच्या पठारापर्यंतचे पदार्थ, त्यांच्या गोष्टी आणि परंपरा जाणून घ्या.')}</p>
+      <div class="kicker" lang="mr"><Ornament/>महाराष्ट्राची खाद्यसंस्कृती<Ornament/></div>
+      <h1><span>{t('The flavours of','चव आपल्या')}</span>{t('Maharashtra','महाराष्ट्राची')}</h1>
+      <p>{t('Recipes, stories and food traditions from the Konkan coast to the plains of Vidarbha.','कोकणच्या किनाऱ्यापासून विदर्भाच्या पठारापर्यंतच्या पाककृती, त्यांच्या गोष्टी आणि परंपरा.')}</p>
       <button data-search class="search-trigger"><Search size={22}/>{t('Search dishes, ingredients, regions…','पदार्थ, जिन्नस, प्रदेश शोधा…')}<kbd>/</kbd></button>
     </div>
     <Arch/>
   </div>
 </section>
-<Regions lang={lang}/>
-<section class="wrap collection">
-  <div class="section-heading"><h2>{t('From the kitchen','स्वयंपाकघरातून')} <Ornament/></h2>
-    <a href={url('dishes')}>{t('All dishes','सर्व पदार्थ')}<ArrowRight size={18}/></a></div>
-  <DishList client:visible items={featured} lang={lang}/>
+<section class="wrap kitchen">
+  <div class="section-heading">
+    <h2>{t('From the kitchen','स्वयंपाकघरातून')}</h2>
+    <a href={url('dishes')}>{t('All dishes','सर्व पदार्थ')}<ArrowRight size={19}/></a>
+  </div>
+  <div class="selection">
+    <article class="lead-dish">
+      <a class="still" href={url('dishes/'+lead.id)} aria-label={lead.name[i]}><img src={lead.image!} alt="" width="700" height="540"/></a>
+      <Save id={lead.id} name={lead.name[i]} lang={lang} client:visible/>
+      <div>
+        <h3><a href={url('dishes/'+lead.id)}>{lead.name[i]}</a></h3>
+        <span class="second-name" lang={other}>{lead.name[1-i]}</span>
+        <p>{t('Before the pav, there were puris. At Pune’s Vaidya Uphar Gruha, they came with every bowl of misal until 1943, when sliced bread took their place.','मिसळीसोबत आधी पुरी मिळायची. पुण्याच्या वैद्य उपाहारगृहात १९४३ पर्यंत ही जोडी होती. पुढे पुरीची जागा ब्रेडच्या स्लाइसने घेतली.')}</p>
+        <a href={url('dishes/'+lead.id)+'#method'} class="read-link">{t('View recipe','पाककृती पाहा')} <ArrowRight size={18}/></a>
+      </div>
+    </article>
+    <div class="picks">
+      {picks.map(d=><a href={url('dishes/'+d.id)}>
+        <div class="still"><img src={d.image!} alt="" width="220" height="180" loading="lazy"/></div>
+        <div><h3>{d.name[i]}</h3>
+        <span class="second-name" lang={other}>{d.name[1-i]}</span>
+        <span class="duration"><Clock3 size={15}/>{num(d.minutes)} {t('min','मि.')}</span></div>
+      </a>)}
+    </div>
+  </div>
 </section>
+<Regions lang={lang}/>
 </Shell>
