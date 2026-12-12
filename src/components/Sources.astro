@@ -1,0 +1,10 @@
+---
+import { local, type Lang } from '../lib/catalog'
+interface Props {lang:Lang, sources:[string,string][]}
+const {lang,sources}=Astro.props
+const {t}=local(lang)
+---
+<details class="sources">
+<summary>{t('Sources & further reading','संदर्भ आणि अधिक वाचन')}</summary>
+{sources.map(([label,href])=><a href={href}>{label} ↗</a>)}
+</details>

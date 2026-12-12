@@ -1,0 +1,17 @@
+---
+import Shell from '../../../layouts/Shell.astro'
+import { locales, local, catalog } from '../../../lib/catalog'
+import { ingredients } from '../../../lib/ingredients'
+export function getStaticPaths(){return locales}
+const {lang}=Astro.props
+const {i,t,url,num}=local(lang)
+const title=t('Ingredients & crops','जिन्नस आणि पिके')
+const all=ingredients(await catalog()).sort((a,b)=>a.name[i].localeCompare(b.name[i],lang))
+---
+<Shell lang={lang} title={title}>
+<section class="wrap page"><h1>{title}</h1>
+<div class="glossary">{all.map(item=><a href={url('ingredients/'+item.id)}>
+  <span>{item.name[i]}<small>{item.name[1-i]}</small></span>
+  <small>{item.dishes.length?num(item.dishes.length)+' '+t(item.dishes.length===1?'dish':'dishes','पदार्थ'):t('Crop','पीक')}</small>
+</a>)}</div>
+</section></Shell>

@@ -1,0 +1,23 @@
+---
+import Shell from '../../../layouts/Shell.astro'
+import DishList from '../../../components/DishList'
+import { locales, local, catalog, summary, crop } from '../../../lib/catalog'
+import { ingredient, ingredients } from '../../../lib/ingredients'
+export async function getStaticPaths(){
+ const entries=ingredients(await catalog())
+ return locales.flatMap(({params,props})=>entries.map(item=>({params:{...params,id:item.id},props:{...props,item}})))
+}
+const {lang,item}=Astro.props
+const {i,t,url}=local(lang)
+const parent=crop(item.id)
+---
+<Shell lang={lang} title={item.name[i]}>
+<section class="wrap page">
+<div data-pagefind-body>
+<a class="text-link" href={url('ingredients')}>{t('Ingredients & crops','जिन्नस आणि पिके')}</a>
+<h1>{item.name[i]} <small>{item.name[1-i]}</small></h1>
+{parent!==item.id&&<p>{t('Made from','मुख्य पीक')} <a class="text-link" href={url('ingredients/'+parent)}>{ingredient(parent)[i]}</a></p>}
+{item.places.length>0&&<div class="tags">{t('Grown in','लागवड')} {item.places.map(r=><a class="chip" href={url('regions/'+r.id)}>{r.name[i]}{r.id==='mumbai'?t(' (historically)',' (पूर्वी)'):''}</a>)}</div>}
+</div>
+{item.dishes.length>0?<DishList client:visible lang={lang} items={item.dishes.map(summary)}/>:<p>{t('Recipes for this crop are still being researched.','या पिकाच्या पाककृतींचा शोध सुरू आहे.')}</p>}
+</section></Shell>

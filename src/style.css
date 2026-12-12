@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "@fontsource-variable/eb-garamond";
+@import "@fontsource-variable/noto-serif-devanagari";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/600.css";
+
+:root {
+ --paper:#fcf8ef; --ink:#301e1a; --red:#862824; --wine:#571c1e; --gold:#d4a052; --edge:#dfd1bb;
+ --serif:"EB Garamond Variable","Noto Serif Devanagari Variable",serif;
+ --sans:"DM Sans Variable","Mukta",sans-serif;
+ color:var(--ink); background:var(--paper); font-family:var(--sans);
+}
+body{min-width:300px}
+main{min-height:73vh}
+.wrap{width:min(88%,1340px);margin-inline:auto}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #cc8128;outline-offset:4px}
+.skip{position:fixed;top:-100px;background:white;z-index:10;padding:10px}
+.skip:focus{top:0}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.032em}
+h1{font-size:clamp(48px,5vw,78px)}
+h2{font-size:clamp(36px,3.05vw,49px)}
+h3{font-size:clamp(25px,2vw,33px)}
+:lang(mr):is(h1,h2,h3,b){line-height:1.4;letter-spacing:0}
+html[lang=mr] :is(h1,h2,h3){font-size-adjust:none}
+svg.lucide{stroke-width:1.7;flex-shrink:0}
+header{border-bottom:1px solid var(--edge);position:relative;z-index:3}
+.mast,.brand,nav,.actions,.actions a,nav a,.section-heading,.section-heading a,.section-heading h2,.meta,.meta span,.save,.search-trigger,.kicker{display:flex;align-items:center}
+.mast{height:88px;justify-content:space-between;gap:20px}
+.brand{color:var(--red);font-size:40px;font-weight:600;gap:10px;letter-spacing:-.05em}
+.brand b{font:600 24px/1.4 "Noto Serif Devanagari Variable",serif;letter-spacing:0;border-left:1px solid #cbaf8e;padding:5px 0 0 16px;margin:4px 0 0 6px}
+nav{gap:clamp(22px,3vw,56px)}
+nav a,.actions a{gap:8px;font-size:16px;font-weight:550}
+nav a{padding:10px 0}
+nav a[aria-current],nav a:hover,.actions :is(a,button):hover,.section-heading a:hover,.dish-grid a:hover h3{color:var(--red);text-decoration:underline;text-underline-offset:6px}
+.actions{gap:22px}
+#locale{border-right:1px solid #dccbb3;padding-right:23px;font-size:18px}
+#locale:lang(en){font-size:15px}
+#menu,#menu svg+svg{display:none}
+.hero{background:radial-gradient(ellipse at 65% 55%,#792922,transparent 70%),linear-gradient(105deg,#481317,#69201d 60%,#511317);color:var(--paper);position:relative;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(/block.svg);opacity:.11;mask-image:linear-gradient(90deg,#0008,transparent 36%,black 70%)}
+.hero:after{top:auto;height:5px;background:#c79446;border-block:1px solid #ecc17d;z-index:1}
+.spread{display:grid;grid-template-columns:49% 51%;align-items:end;gap:0;padding-top:clamp(28px,2.8vw,50px)}
+.intro{align-self:center;padding:10px 0 clamp(40px,4vw,72px);position:relative;z-index:1}
+.kicker{color:#f4c77f;gap:12px;font:500 clamp(18px,1.5vw,24px)/1.45 "Noto Serif Devanagari Variable",serif;margin-bottom:16px}
+.kicker .ornament{width:56px;margin-top:-5px}
+.intro h1{font-size:clamp(68px,6.6vw,102px);line-height:.97;letter-spacing:-.042em}
+html[lang=mr] .intro h1{font-size:clamp(48px,5vw,82px);line-height:1.32;letter-spacing:0}
+.intro p{font-size:clamp(16px,1.3vw,21px);line-height:1.55;color:#f8e9da;max-width:min(90%,27em);margin:22px 0 30px}
+.search-trigger{width:min(92%,510px);border-radius:100px;gap:14px;padding:0 19px 0 23px;height:60px;color:#766861;background:var(--paper);font-size:16px;text-align:left}
+.search-trigger svg{color:var(--red)}
+kbd{margin-left:auto;border:1px solid var(--edge);border-radius:6px;padding:2px 10px;font:15px var(--sans)}
+.arch{width:100%;color:#e0ab5e;display:block}
+.regions{padding-block:clamp(34px,3vw,52px) 54px}
+.section-heading{justify-content:space-between;gap:12px;margin-bottom:26px}
+.section-heading h2{gap:16px}
+.section-heading .ornament{color:#b88239;width:64px;margin-top:6px}
+.section-heading a,.text-link{color:var(--red);font-weight:600;font-size:15px;gap:9px}
+.region-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(12px,1.3vw,21px)}
+.land{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:.83;border-radius:6px;text-align:center;display:flex;align-items:end;justify-content:center;background:#493327;color:white}
+.land img,.land:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.land:after{content:"";z-index:-1;background:linear-gradient(transparent 18%,#1e100e24 36%,#170e08df)}
+.land div{padding:14px 4px 18px}
+.land h3{font-size:clamp(22px,1.82vw,30px);line-height:1.01;letter-spacing:-.02em}
+.land span{display:block;margin-top:6px;color:#ffeacc;font-size:16px;line-height:1.25}
+.land img,.still img{transition:transform .4s ease}
+.land:hover img,.dish-grid a:hover img{transform:scale(1.04)}
+.full .region-grid{grid-template-columns:repeat(4,1fr)}
+.full .land{aspect-ratio:1.25}
+.collection{padding-block:40px 68px;border-top:1px solid var(--edge)}
+.dish-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.dish-grid article{position:relative}
+.still{background:linear-gradient(#581d1fe8,#581d1fe8),url(/block.svg),var(--wine);color:#dcb371;display:grid;place-items:center;aspect-ratio:1.35;border-radius:5px;overflow:hidden}
+.still img{width:100%;height:100%;object-fit:cover;min-height:0}
+.seal{font:500 clamp(21px,2.5vw,41px)/1.5 "Noto Serif Devanagari Variable",serif;text-align:center;padding:10px;color:#ffe7b9}
+.seal::before,.seal::after{content:"❧";font:22px/1 Georgia;display:block;color:#dca654;margin:6px auto}
+.seal::before{transform:rotate(180deg)}
+.save{position:absolute;right:12px;top:12px;border-radius:100%;background:var(--paper);color:var(--red);width:36px;height:36px;justify-content:center}
+.meta{justify-content:space-between;color:var(--red);font-size:14px;font-weight:550;margin:14px 0 8px}
+.meta span{gap:6px}
+.dish-grid p{font-size:18px;margin-top:5px;color:#786357}
+.page,.full{padding-block:55px 82px}
+.page h1{margin-bottom:30px}
+.filters{margin:26px 0 32px}
+select,.chip{padding:9px 16px;border:1px solid #cfbca0;border-radius:30px;background:var(--paper)}
+.filters span{margin-left:auto;color:#785f51}
+footer{padding-block:36px;font-size:15px;border-top:1px solid var(--edge)}
+footer .brand{font-size:30px}
+footer a:not(.brand),.prose a,.empty a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+dialog{margin:12vh auto auto;width:min(92vw,650px);border-radius:12px;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#1f1011ad}
+.finder{padding:20px}
+.finder input{font-size:18px;min-width:0;width:100%;padding:8px}
+.results{margin-top:12px;max-height:56vh;overflow:auto}
+.results a{display:flex;align-items:center;justify-content:space-between;padding:12px;border-top:1px solid var(--edge);gap:8px}
+.results a:hover,.chip:hover{background:#efdfc6}
+.prose{max-width:860px;line-height:1.7}
+.prose p{margin-bottom:20px}
+.credit{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.credit img{height:68px;object-fit:cover}
+.credit:target{background:#f2e4ce}
+figcaption a{text-decoration:underline}
+
+@media(max-width:1150px){
+ .wrap{width:91%}.brand{font-size:34px}.brand img{width:42px}.brand b{font-size:21px}
+ nav{gap:22px}.mast{height:78px}
+ .actions{gap:16px}#locale{padding-right:14px}
+ .intro h1{font-size:6.9vw}.intro p{margin:16px 0 22px}.search-trigger{height:52px}
+ .land h3{font-size:21px}.land span{font-size:14px}.land{aspect-ratio:.7}
+}
+@media(max-width:960px){
+ #menu,#menu[aria-expanded=true] svg+svg{display:block}#menu[aria-expanded=true] svg:first-child,nav{display:none}
+ .mast:has(#menu[aria-expanded=true]) nav{position:absolute;display:grid;top:100%;left:0;width:100%;padding:18px 5%;background:var(--paper);gap:4px;border-bottom:1px solid var(--edge)}
+ .region-grid,.full .region-grid{grid-template-columns:repeat(4,1fr)}
+ .land,.full .land{aspect-ratio:.98}.dish-grid{grid-template-columns:repeat(3,1fr)}
+ .search-trigger{font-size:14px;padding:0 15px;gap:8px}
+ kbd{display:none}.arch{align-self:end}.kicker .ornament{width:38px}
+ .intro p{font-size:15px}.intro{padding-bottom:34px}
+}
+@media(max-width:720px){
+ .mast{height:68px;gap:6px}.brand{font-size:30px;gap:6px}.brand img{width:34px}.brand b,.actions [data-search]{display:none}
+ .actions{gap:14px}#locale{font-size:16px;gap:5px;padding-right:12px}
+ body:has(.page,.full) .actions [data-search]{display:flex}
+ .spread{display:flex;flex-direction:column;align-items:center;padding-top:32px}
+ .intro{text-align:center;padding:0;width:100%}
+ .intro h1{font-size:clamp(50px,13.5vw,76px)}
+ .intro p{margin:16px auto 20px;font-size:16px;max-width:360px}
+ .kicker{justify-content:center;font-size:17px;margin-bottom:12px}
+ .search-trigger{margin:auto;width:min(100%,410px);height:52px;gap:12px;padding:0 20px;font-size:15px}
+ .arch{width:min(93%,425px);margin:23px auto 0}
+ .regions{padding:30px 0 38px}.section-heading{margin-bottom:18px}
+ .section-heading h2{font-size:clamp(27px,7vw,37px)}.section-heading .ornament{display:none}
+ .section-heading a{font-size:13px;gap:5px}.section-heading a svg:last-child:not(:only-child){display:none}
+ .regions:not(.full) .region-grid{display:flex;margin-right:-4.9%;padding-right:5%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+ .land{flex:none;width:39vw;scroll-snap-align:start;aspect-ratio:.81}
+ .full .region-grid,.dish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .full .land{width:auto}.collection{padding:26px 0 44px}
+ .page{padding-block:34px 50px}.dish-grid h3{font-size:23px}.dish-grid p{font-size:16px}
+ .meta{font-size:12px;flex-wrap:wrap;gap:3px}.save{right:6px;top:6px;width:31px;height:31px}
+ .filters{gap:6px;font-size:14px}.filters select{padding:8px}.filters svg{display:none}
+ footer .brand{width:100%}
+}
+@media(max-width:420px){
+ .actions{gap:11px}#locale svg{display:none}.intro p{font-size:15px}
+ .section-heading a svg{width:16px}.search-trigger{font-size:14px}
+}
+@media(max-width:360px){
+ .brand{font-size:26px}.brand img{width:29px}.actions{gap:9px}
+ #locale{font-size:15px;padding-right:7px}
+ .section-heading h2{font-size:24px}
+ .section-heading a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

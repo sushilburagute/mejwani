@@ -1,0 +1,63 @@
+# Mejwani · मेजवानी
+
+A Marathi and English reference for Maharashtrian cooking, built by [Sushil Buragute](https://sush.dev).
+
+![Mejwani’s bilingual masthead, thali and regional food guide](docs/homepage.jpg)
+
+[Photograph credits and licences for the homepage](src/data/credits.json)
+
+The first collection covers 25 dishes, seven culinary regions and 70 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
+
+## Run locally
+
+Use Node 24.6 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+For the full bilingual Pagefind index, run a production build.
+
+```sh
+npm run check
+npm run build
+npm test
+npm run preview
+```
+
+English starts at `/`, Marathi at `/mr/`. Press `/` to search. Development mode supports direct title matches. Production builds also search recipe text, ingredients, history and regional descriptions.
+
+## How the archive fits together
+
+```mermaid
+graph LR
+  D[Dish] -->|associated with| R[Region]
+  D -->|documented in| C[Community]
+  D -->|uses| I[Ingredient]
+  I -->|made from| P[Crop]
+  R -->|grows or grew| P
+  D --> S[Sources]
+  R --> S
+```
+
+Astro reads [Markdown recipes](src/content/dishes) and [regional records](src/data/regions.json). Zod validates the YAML frontmatter and regional keys. [The pantry](src/lib/ingredients.ts) supplies bilingual names. Each build publishes a machine-readable archive at `/graph.json` and Recipe JSON-LD on dish pages. React handles filtering, search, the map and personal collections. Tailwind and local fonts supply the presentation.
+
+### Add a dish
+
+1. Copy [Misal Pav](src/content/dishes/misal-pav.md) to a stable kebab-case filename. Supply both languages for every field. Separate the English and Marathi histories with `<!-- mr -->`.
+2. Use existing region and ingredient IDs where possible. Add new ingredient names to the pantry. Record an association only when a source supports it. Keep competing histories visible.
+3. Link the original sources and write the recipe in your own words. Follow the [research plan](docs/research.md) for oral histories, attribution and testing. The initial recipes are editorial adaptations pending kitchen and local-language review.
+4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Without a photo the catalogue uses a Marathi title. Rebuild and run the tests.
+
+## Vercel
+
+Import this repository using the Astro preset, Node 24 and the committed [configuration](vercel.json). The build writes static files and Pagefind indexes to `dist`. No database is required to browse the archive.
+
+Bookmarks and ratings default to this browser. Readers can score love, spice and ease from 1 to 5. Editorial spice and ease remain separate from reader scores.
+
+For shared ratings, connect Upstash Redis and set the two server-only REST variables in [.env.example](.env.example) and `PUBLIC_SHARED_RATINGS=true` before rebuilding. The [Vercel function](api/ratings.mjs) updates totals atomically. A random browser ID replaces that browser’s previous vote per dish. A short-lived hashed network key limits writes. Clearing browser data creates a new identity. Anonymous scores cannot establish unique people. The static Astro preview does not run Vercel Functions.
+
+## Credits
+
+Photographs are from Wikimedia Commons. The [credit register](src/data/credits.json) and the site’s `/credits/` page identify each photographer and licence. WebP versions and display crops retain their respective terms. Some images show other servings of the dish or a full thali. The map uses a simplified [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) state outline. Markers indicate representative locations. Individual recipes and region pages cite their historical and culinary sources.

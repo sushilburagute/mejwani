@@ -1,0 +1,72 @@
+.page h1 small{display:block;font-size:.47em;color:var(--red);letter-spacing:0;line-height:1.45;margin-top:8px}
+.glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 46px}
+.glossary a{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 25px/1.2 var(--serif);padding:16px 0;border-bottom:1px solid var(--edge)}
+.glossary small{font:16px/1.4 var(--sans);color:#745545;display:block}
+.glossary a>small{font-size:14px;flex:none}
+.glossary a:hover,.places a:hover,.method a:hover,.atlas a:hover{text-decoration:underline;color:var(--red)}
+.tags,.facts,.places,.controls,.facts span,.dish-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.tags{margin:16px 0 30px;font-size:15px}
+.chip{color:var(--red);padding:6px 14px}
+.feature{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6%;margin-bottom:60px}
+.feature h1{margin:14px 0 20px}
+.feature .still{aspect-ratio:1.22}
+.feature.plain{grid-template-columns:1fr;max-width:840px}
+.lead{font-size:clamp(18px,1.4vw,23px);line-height:1.6;margin-bottom:24px}
+.sources{margin-block:20px;border-block:1px solid var(--edge);padding:16px 0}
+.sources summary{cursor:pointer;font-weight:600}
+.sources a{color:var(--red);display:block;text-decoration:underline;text-underline-offset:3px;margin-top:10px;overflow-wrap:anywhere}
+.places{gap:8px 20px}
+.facts{gap:10px 22px;font-size:15px}
+.facts span{gap:7px}
+.facts svg{width:20px;color:var(--red)}
+.controls{margin-top:26px}
+.controls .save{position:static;border:1px solid var(--edge);width:46px;height:46px}
+.primary{display:inline-block;background:var(--red);color:var(--paper);border-radius:28px;padding:12px 24px;font-weight:550}
+.primary:disabled{opacity:.55;cursor:default}
+.story{max-width:830px;margin:0 auto 50px}
+.story p{font:400 clamp(24px,2vw,30px)/1.48 var(--serif);margin:20px 0 10px}
+html[lang=mr] .story p{font:400 21px/1.8 var(--sans)}
+.method{display:grid;grid-template-columns:1fr 1.7fr;gap:8%;border-top:1px solid var(--edge);padding-top:42px;scroll-margin-top:20px}
+.method h2{margin-bottom:24px}
+.method ul li{padding:10px 0;border-bottom:1px solid var(--edge);line-height:1.6;font-size:17px}
+.method ol li{display:flex;font-size:19px;line-height:1.7;gap:20px;margin-bottom:24px}
+.method ol span{font:500 38px/1 var(--serif);color:var(--red);min-width:25px}
+.note,.rating p,.rating small{font-size:14px;color:#785f51}
+.rating{max-width:560px;border:1px solid var(--edge);padding:26px;border-radius:8px;margin:36px auto 0}
+.rating p{margin:8px 0 12px}
+.axis{display:flex;align-items:center}
+.axis span{margin-right:auto}
+.axis button{padding:8px;color:var(--red)}
+.axis b{font-size:14px}
+.rating .primary{margin:18px 12px 0 0}
+.atlas{margin-top:28px;display:grid;grid-template-columns:1.45fr 1fr;gap:4%;align-items:start}
+.map{position:relative;isolation:isolate;background:#ede9da;border-radius:10px}
+.map button{position:absolute;transform:translate(-50%,-100%);font-size:clamp(13px,1.1vw,18px);font-weight:600;line-height:1.1;text-align:center;max-width:24%;color:#4c311c;text-shadow:0 0 4px #fff}
+.map button:after{content:"";display:block;border-radius:50%;background:#7b322d;border:2px solid white;box-shadow:0 1px 3px #59241866;width:16px;height:16px;margin:4px auto 0}
+.map button[aria-pressed=true]:after,.map button:hover:after{background:#ac301a;box-shadow:0 0 0 6px #ae391841}
+.map button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.atlas section p{margin:18px 0 26px;line-height:1.65;font-size:17px}
+.atlas h2 a{color:var(--red)}
+.dish-links{gap:0 15px;margin-top:12px}
+.dish-links a{color:var(--red);padding:9px 0;border-bottom:1px solid var(--edge)}
+@media(max-width:940px){
+ .glossary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature,.atlas{grid-template-columns:1fr;gap:24px}
+ .feature .still,.map{width:100%;max-width:680px;margin:auto}
+ .feature .still{aspect-ratio:1.65}
+ .map button{font-size:clamp(12px,2.4vw,17px)}
+}
+@media(max-width:680px){
+ .glossary,.method{grid-template-columns:1fr;gap:0}
+ .feature,.story{margin-bottom:34px}
+ .method aside{margin-bottom:32px}
+ .method ol li{font-size:17px;gap:10px}
+ .rating{padding:16px}
+ .axis button{padding:8px 5px}
+ .axis span{font-size:14px}
+ .axis b{display:block}
+ .facts{font-size:14px;gap:10px 16px}
+ .rating small{display:block;margin-top:12px}
+ .map button{font-size:clamp(10px,3vw,15px)}
+ .map button:after{width:13px;height:13px}
+}

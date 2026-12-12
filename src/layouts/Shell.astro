@@ -1,0 +1,77 @@
+---
+import { Bookmark, Menu, Search, X, Languages, Map } from 'lucide-react'
+import { local, type Lang, catalog, summary } from '../lib/catalog'
+import { regions } from '../lib/schema'
+import SearchBox from '../components/SearchBox'
+import '../style.css'
+import '../reading.css'
+import { ingredients } from '../lib/ingredients'
+interface Props { lang:Lang, title:string, description?:string, cover?:string|null }
+const {lang,title,description,cover}=Astro.props
+const {i,t,url}=local(lang)
+const route=Astro.url.pathname.replace(/^\/(mr\/)?/,'').replace(/\/$/,'')
+const links=[['dishes',t('Dishes','पदार्थ')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')]]
+const other = local(i?'en':'mr').url(route)
+const entries=await catalog()
+const dishes = entries.map(summary)
+const pantry = ingredients(entries).map(({id,name})=>({id,name}))
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} · {t('Mejwani','मेजवानी')}</title>
+<meta name="description" content={description??t('Recipes, histories and regional food traditions of Maharashtra, in Marathi and English.','महाराष्ट्राच्या खाद्यपरंपरा, पदार्थांचा इतिहास आणि पाककृती. मराठी आणि इंग्रजीतून.')}/>
+<meta name="theme-color" content="#fcf8ef"/>
+<meta property="og:title" content={title}/>
+<meta property="og:image" content={cover??'/photos/hero.webp'}/>
+<link rel="icon" href="/mark.svg"/>
+<link rel="alternate" hreflang={i?'en':'mr'} href={other}/>
+<link rel="alternate" hreflang={lang} href={url(route)}/>
+{!route&&<link rel="preload" as="image" href="/photos/hero.webp"/>}
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','मुख्य मजकूर')}</a>
+<header>
+<div class="wrap mast">
+  <a href={url()} class="brand"><img src="/mark.svg" width="50" height="50" alt=""/><span>Mejwani</span><b lang="mr">मेजवानी</b></a>
+  <nav id="nav">{links.map(([key,label])=><a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>{key==='map'&&<Map size={18}/>} {label}</a>)}</nav>
+  <div class="actions">
+    <a href={other} id="locale" lang={i?'en':'mr'}><Languages size={19}/>{t('मराठी','English')}</a>
+    <button data-search aria-label={t('Search','शोधा')}><Search size={22}/></button>
+    <a href={url('saved')} aria-label={t('Saved dishes','जपलेले पदार्थ')}><Bookmark size={21}/></a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','मेनू')}><Menu/><X/></button>
+  </div>
+</div>
+</header>
+<main id="main"><slot/></main>
+<footer>
+  <div class="wrap flex flex-wrap items-center justify-between gap-5">
+    <a class="brand" href={url()}><img src="/mark.svg" width="38" height="38" alt=""/>Mejwani</a>
+    <a href={url('credits')}>{t('Photography & sources','छायाचित्रे व संदर्भ')}</a>
+    <span>{t('Made by','निर्मिती')} <a href="https://sush.dev">sush.dev</a></span>
+  </div>
+</footer>
+<dialog id="search" aria-label={t('Search','शोधा')}><SearchBox client:load lang={lang} dishes={dishes} pantry={pantry} regions={regions.map(({id,name})=>({id,name}))}/></dialog>
+<script>
+const menu=document.querySelector<HTMLButtonElement>('#menu')!
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
+const locale=document.querySelector<HTMLAnchorElement>('#locale')!
+locale.href+=location.search+location.hash
+const dialog=document.querySelector<HTMLDialogElement>('#search')!
+function search(){
+  dialog.showModal()
+  dialog.querySelector('input')?.focus()
+}
+document.querySelectorAll<HTMLButtonElement>('[data-search]').forEach(el=>el.onclick=search)
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')menu.setAttribute('aria-expanded','false')
+  if(e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA','SELECT'].includes((e.target as HTMLElement).tagName)){
+    e.preventDefault()
+    search()
+  }
+})
+</script>
+</body></html>

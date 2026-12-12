@@ -1,0 +1,33 @@
+---
+import { ArrowRight, Search } from 'lucide-react'
+import Shell from '../../layouts/Shell.astro'
+import Arch from '../../components/Arch.astro'
+import Regions from '../../components/Regions.astro'
+import DishList from '../../components/DishList'
+import Ornament from '../../components/Ornament.astro'
+import { locales, local, catalog, summary } from '../../lib/catalog'
+export function getStaticPaths(){return locales}
+const {lang}=Astro.props
+const {t,url}=local(lang)
+const dishes=await catalog()
+const featured=['ukadiche-modak','misal-pav','puran-poli','vada-pav'].map(id=>dishes.find(d=>d.id===id)!).map(summary)
+---
+<Shell lang={lang} title={t('The flavours of Maharashtra','महाराष्ट्राची खाद्यसंस्कृती')}>
+<section class="hero">
+  <div class="wrap spread">
+    <div class="intro">
+      <div class="kicker"><Ornament/><span lang="mr">महाराष्ट्राची खाद्यसंस्कृती</span><Ornament/></div>
+      <h1>{t('The flavours of','चव आपल्या')}<br/>{t('Maharashtra','महाराष्ट्राची')}</h1>
+      <p>{t('Explore the dishes, stories and traditions of Maharashtra, from the Konkan coast to the plains of Vidarbha.','कोकणच्या किनाऱ्यापासून विदर्भाच्या पठारापर्यंतचे पदार्थ, त्यांच्या गोष्टी आणि परंपरा जाणून घ्या.')}</p>
+      <button data-search class="search-trigger"><Search size={22}/>{t('Search dishes, ingredients, regions…','पदार्थ, जिन्नस, प्रदेश शोधा…')}<kbd>/</kbd></button>
+    </div>
+    <Arch/>
+  </div>
+</section>
+<Regions lang={lang}/>
+<section class="wrap collection">
+  <div class="section-heading"><h2>{t('From the kitchen','स्वयंपाकघरातून')} <Ornament/></h2>
+    <a href={url('dishes')}>{t('All dishes','सर्व पदार्थ')}<ArrowRight size={18}/></a></div>
+  <DishList client:visible items={featured} lang={lang}/>
+</section>
+</Shell>

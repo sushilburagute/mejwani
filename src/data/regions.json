@@ -1,0 +1,137 @@
+[
+  {
+    "id": "konkan",
+    "name": ["Konkan", "कोकण"],
+    "description": [
+      "The Kolaba gazetteer describes a breakfast carried to the fields in a bundle. Inside was a rice bhakri with chutney or roasted dried fish. Further south, Sindhudurg grows the coconut and kokum that meet in solkadhi.",
+      "कुलाबा जिल्ह्याच्या गॅझेटिअरमध्ये शेतावर नेल्या जाणाऱ्या न्याहारीचं वर्णन आहे. पुरचुंडीत तांदळाची भाकरी आणि सोबत चटणी किंवा भाजलेली सुकी मासळी असे. दक्षिणेकडे सिंधुदुर्गात नारळ आणि कोकम पिकतात. सोलकढीत या दोन्हींचा मेळ जमतो."
+    ],
+    "crops": [
+      ["rice", "Rice", "भात"],
+      ["coconut", "Coconut", "नारळ"],
+      ["kokum", "Kokum", "कोकम"],
+      ["mango", "Mango", "आंबा"],
+      ["cashew", "Cashew", "काजू"]
+    ],
+    "sources": [
+      ["Kolaba District Gazetteer · Food", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/KOLABA/people_food.html"],
+      ["Sindhudurg · District at a glance", "https://sindhudurg.nic.in/en/about_district/district-at-a-glance/"],
+      ["मराठी विश्वकोश · महाराष्ट्र राज्य, खानपान", "https://vishwakosh.marathi.gov.in/40968/"],
+      ["Maharashtra Tourism · Sol kadhi, p. 80", "https://maharashtratourism.gov.in/wp-content/uploads/2025/06/Maharashtra-Booklet_compressed.pdf#page=80"]
+    ]
+  },
+  {
+    "id": "mumbai",
+    "name": ["Mumbai", "मुंबई"],
+    "description": [
+      "The Greater Bombay gazetteer remembers a time when Mahim had paddy fields and groves of coconut and mango. Those crops belong to the city’s farming past. Today, a walk along the coast takes in Koli seafood and the bhel stalls of Juhu.",
+      "माहीममध्ये एकेकाळी भातशेती आणि नारळाच्या व आंब्याच्या बागा होत्या, अशी नोंद बृहन्मुंबईच्या गॅझेटिअरमध्ये आहे. ही पिकं मुंबईच्या जुन्या शेतीची आठवण आहेत. आज किनाऱ्यावर कोळीवाड्यातली मासळी आणि जुहूच्या चौपाटीवरची भेळ चाखायला मिळते."
+    ],
+    "crops": [
+      ["rice", "Rice", "भात"],
+      ["coconut", "Coconut", "नारळ"],
+      ["mango", "Mango", "आंबा"]
+    ],
+    "sources": [
+      ["Greater Bombay Gazetteer · Agriculture and irrigation", "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/greater_bombay/agriculture.html"],
+      ["Maharashtra Tourism · Mumbai Suburban", "https://maharashtratourism.gov.in/districts/mumbai-suburban/"]
+    ]
+  },
+  {
+    "id": "western-maharashtra",
+    "name": ["Western Maharashtra", "पश्चिम महाराष्ट्र"],
+    "description": [
+      "Even within Satara district, the grain in a bhakri changes with the landscape. The Marathi gazetteer records jowar and bajra, then singles out finger millet bhakri and rice in the west. A little thecha and an onion complete the plate.",
+      "सातारा जिल्ह्यातच भाग बदलला की भाकरीचं धान्य बदलतं. मराठी गॅझेटिअरमध्ये ज्वारी आणि बाजरीच्या भाकरीबरोबरच पश्चिमेकडच्या नाचणीच्या भाकरीचा आणि भाताचा खास उल्लेख आहे. सोबत थोडा ठेचा आणि कांदा."
+    ],
+    "crops": [
+      ["sorghum", "Sorghum", "ज्वारी"],
+      ["pearl-millet", "Pearl millet", "बाजरी"],
+      ["finger-millet", "Finger millet", "नाचणी"],
+      ["rice", "Rice", "भात"],
+      ["wheat", "Wheat", "गहू"],
+      ["pigeon-pea", "Pigeon pea", "तूर"]
+    ],
+    "sources": [
+      ["सातारा जिल्हा गॅझेटिअर · लोक, पृ. २४४", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/satara_mar/pdf/lok/loksankhya.pdf#page=20"],
+      ["Satara District Gazetteer · Agricultural seasons", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/SATARA/agri_seasons.html"],
+      ["Satara District Gazetteer · Food", "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/SATARA/people_food.html"]
+    ]
+  },
+  {
+    "id": "kolhapur",
+    "name": ["Kolhapur", "कोल्हापूर"],
+    "description": [
+      "Two bowls often tell the story of Kolhapur, one filled with red tambda rassa, the other with white pandhra rassa. The district gazetteer also describes a breakfast of bhakri with chutney before a day in the fields.",
+      "तांबडा आणि पांढरा रस्सा या दोन वाट्यांवरून कोल्हापूरचं ताट लगेच ओळखू येतं. जिल्हा गॅझेटिअरमध्ये इथल्या रोजच्या जेवणाचीही एक झलक दिसते. शेतावर निघण्याआधी घरीच चटणीभाकरीची न्याहारी होत असे."
+    ],
+    "crops": [
+      ["sugarcane", "Sugarcane", "ऊस"],
+      ["rice", "Rice", "भात"]
+    ],
+    "sources": [
+      ["Maharashtra Tourism · Kolhapur", "https://maharashtratourism.gov.in/districts/kolhapur/"],
+      ["Kolhapur District Gazetteer · Food", "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/KOLHAPUR/people_food.html"],
+      ["Kolhapur district · Economy", "https://kolhapur.gov.in/en/economy/"]
+    ]
+  },
+  {
+    "id": "khandesh",
+    "name": ["Khandesh", "खानदेश"],
+    "description": [
+      "Jalgaon’s gazetteer puts jowar bhakri at the centre of everyday meals. It also follows bananas from the fields of Raver and Yawal to local tables and markets as far away as northern India.",
+      "जळगावच्या गॅझेटिअरमध्ये रोजच्या जेवणात ज्वारीच्या भाकरीला मानाचं स्थान आहे. रावेर आणि यावलच्या बागांमधली केळी इथल्या ताटातही येत आणि थेट उत्तर भारतातल्या बाजारातही पोहोचत."
+    ],
+    "crops": [
+      ["banana", "Banana", "केळी"],
+      ["sorghum", "Sorghum", "ज्वारी"],
+      ["pearl-millet", "Pearl millet", "बाजरी"],
+      ["peanut", "Groundnut", "भुईमूग"],
+      ["maize", "Maize", "मका"],
+      ["chickpea", "Chickpea", "हरभरा"]
+    ],
+    "sources": [
+      ["Jalgaon District Gazetteer · Food", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/JALGAON/people_food.html"],
+      ["Jalgaon District Gazetteer · Food crops", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/JALGAON/gen_eco_food_crops.html"],
+      ["Dhule district · Profile", "https://dhule.gov.in/en/district-profile/"]
+    ]
+  },
+  {
+    "id": "marathwada",
+    "name": ["Marathwada", "मराठवाडा"],
+    "description": [
+      "Parbhani’s gazetteer traces three ways to eat jowar. Roast the tender heads for hurda, pop the grains into lahya or mill them for bhakri. Further south in Latur, farmers also grow chickpeas and pigeon peas.",
+      "परभणीच्या गॅझेटिअरमध्ये ज्वारी खाण्याच्या तीन तऱ्हा सापडतात. कोवळी कणसं भाजली की हुरडा, दाणे फुलवले की लाह्या आणि ज्वारी दळून आणली की भाकरी. दक्षिणेकडे लातूरमध्ये हरभरा आणि तूर ही पिकंही मोठ्या प्रमाणावर घेतली जातात."
+    ],
+    "crops": [
+      ["sorghum", "Sorghum", "ज्वारी"],
+      ["chickpea", "Chickpea", "हरभरा"],
+      ["pigeon-pea", "Pigeon pea", "तूर"],
+      ["soybean", "Soybean", "सोयाबीन"],
+      ["wheat", "Wheat", "गहू"]
+    ],
+    "sources": [
+      ["Parbhani District Gazetteer · Agriculture", "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/parbhani/chapters/agriculture/main_frame.htm"],
+      ["Zilla Parishad Latur · District profile", "https://zplatur.gov.in/en/about-department/introduction/"]
+    ]
+  },
+  {
+    "id": "vidarbha",
+    "name": ["Vidarbha", "विदर्भ"],
+    "description": [
+      "East of Nagpur’s orange orchards, the Bhandara gazetteer describes a farmer’s meal of ambil. Cooks soured this thin jowar porridge with tamarind vinegar and served it with onion, salt and chillies.",
+      "नागपूरच्या संत्र्यांच्या बागांपलीकडे पूर्वेला भंडारा जिल्हा लागतो. तिथल्या गॅझेटिअरमध्ये शेतकऱ्यांच्या जेवणातल्या आंबिलीचा उल्लेख आहे. ज्वारीच्या या पातळ पेजेत चिंचेचा सिरका घालत आणि सोबत कांदा, मीठ व मिरच्या घेत."
+    ],
+    "crops": [
+      ["orange", "Orange", "संत्री"],
+      ["rice", "Rice", "भात"],
+      ["sorghum", "Sorghum", "ज्वारी"],
+      ["pigeon-pea", "Pigeon pea", "तूर"],
+      ["soybean", "Soybean", "सोयाबीन"]
+    ],
+    "sources": [
+      ["Bhandara District Gazetteer · Food", "https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/BHANDARA/people_food.html"],
+      ["Nagpur district · Agriculture and fruit processing", "https://nagpur.gov.in/economy/"]
+    ]
+  }
+]
