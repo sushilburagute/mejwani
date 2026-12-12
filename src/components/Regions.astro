@@ -1,6 +1,7 @@
 ---
 import { Map } from 'lucide-react'
 import { local, photo, region, type Lang } from '../lib/catalog'
+import { thumbnail } from '../lib/display'
 interface Props {lang:Lang, full?:boolean}
 const {lang,full}=Astro.props
 const {i,t,url}=local(lang)
@@ -13,7 +14,10 @@ const ordered=['konkan','western-maharashtra','marathwada','vidarbha','khandesh'
 </div>
 <div class="region-grid">
 {ordered.map(r=><a class="land" href={url('regions/'+r.id)}>
-  <img src={photo(r.id)!} alt="" width="500" height="440" loading={full?'eager':'lazy'}/>
+  <img src={thumbnail(photo(r.id)!,320)}
+    srcset={thumbnail(photo(r.id)!,320)+' 320w, '+thumbnail(photo(r.id)!,640)+' 640w'}
+    sizes={full?'(max-width: 720px) 46vw, (max-width: 1400px) 23vw, 340px':'auto, (max-width: 720px) 45vw, (max-width: 1000px) 23vw, 185px'}
+    alt="" width="500" height="440" loading={full?'eager':'lazy'}/>
   <div><h3>{r.name[i]}</h3><span lang={i?'en':'mr'}>{r.name[1-i]}</span></div>
 </a>)}
 </div>

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import ratings from '../api/ratings.mjs'
+import sharp from 'sharp'
 
 const read=path=>readFileSync(path,'utf8')
 const graph=JSON.parse(read('dist/graph.json'))
@@ -66,11 +67,21 @@ test('built links, local assets, developer backlink and language counterparts',(
     }
   }
 })
-test('every photograph is credited',()=>{
+test('every photograph has a credit, a matching source file and responsive derivatives',async()=>{
   const credits=JSON.parse(read('src/data/credits.json'))
-  for(const file of readdirSync('public/photos')){
+  const files=readdirSync('public/photos')
+  assert.equal(Object.keys(credits).length,files.length)
+  assert.equal(new Set(Object.values(credits).map(c=>c.source)).size,files.length)
+  for(const file of files){
     const entry=credits[file.replace('.webp','')]
-    assert(entry?.author&&entry.license&&entry.link&&entry.source,file)
+    assert(entry?.title&&entry.author&&entry.license&&entry.link&&entry.source,file)
+    assert.equal(new URL(entry.link).protocol,'https:')
+    const source=await sharp('dist/photos/'+file).metadata()
+    for(const width of [128,320,640]){
+      const thumb=await sharp('dist/thumbs/'+width+'/'+file).metadata()
+      assert.equal(thumb.width,Math.min(width,source.width),file)
+      assert(Math.abs(thumb.width*source.height/source.width-thumb.height)<=1,file)
+    }
   }
 })
 test('shared rating validation and Redis REST response handling',async t=>{

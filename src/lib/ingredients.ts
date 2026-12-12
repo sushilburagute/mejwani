@@ -2,6 +2,16 @@ import { regions } from './schema'
 import { crop, type Dish } from './catalog'
 
 const pantry: Record<string,[string,string]> = {
+  'puffed-rice':['Puffed rice','चुरमुरे'], papdi:['Papdi','पापडी'],
+  'green-chutney':['Green chutney','हिरवी चटणी'], 'tamarind-chutney':['Sweet tamarind chutney','चिंचेची गोड चटणी'],
+  'white-peas':['Dried white peas','वाळवलेले पांढरे वाटाणे'], 'chaat-masala':['Chaat masala','चाट मसाला'],
+  'spring-onion':['Spring onion','कांद्याची पात'], 'ivy-gourd':['Ivy gourd','तोंडली'],
+  sugar:['Sugar','साखर'], milk:['Milk','दूध'], saffron:['Saffron','केशर'],
+  maida:['Refined wheat flour','मैदा'], semolina:['Semolina','रवा'], 'poppy-seeds':['Poppy seeds','खसखस'],
+  'taro-leaves':['Taro leaves','अळूची पाने'], 'chakli-bhajani':['Chakli bhajani','चकलीची भाजणी'],
+  carom:['Carom seeds','ओवा'], 'roasted-gram':['Roasted split gram','डाळे'],
+  'bombay-duck':['Bombay duck','बोंबील'], chicken:['Chicken','कोंबडी'],
+  'stone-flower':['Stone flower','दगडफूल'], 'star-anise':['Star anise','चक्रफूल'],
   'rice-flour':['Rice flour','तांदळाचे पीठ'], 'flattened-rice':['Flattened rice','पोहे'],
   'sorghum-flour':['Jowar flour','ज्वारीचे पीठ'], 'wheat-flour':['Whole wheat flour','कणीक'],
   'coconut-milk':['Coconut milk','नारळाचे दूध'], 'dry-coconut':['Dried coconut','सुके खोबरे'],

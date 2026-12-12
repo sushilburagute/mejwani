@@ -2,11 +2,13 @@
 
 A Marathi and English reference for Maharashtrian cooking, built by [Sushil Buragute](https://sush.dev).
 
-![Mejwani’s bilingual masthead, thali and featured Misal Pav story](docs/homepage.jpg)
+![Mejwani’s bilingual masthead, thali and featured Kanda Bhaji story](docs/homepage.jpg)
 
 [Marathi on mobile](docs/marathi.jpg) · [Cook along](docs/cooking.jpg) · [Dish catalogue](docs/catalogue.jpg) · [Food map](docs/map.jpg) · [Photography credits and licences](src/data/credits.json)
 
-The first collection covers 25 dishes, seven culinary regions and 76 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
+The collection covers 50 dishes, seven culinary regions and 98 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
+
+[New in the kitchen](docs/kitchen.jpg) and [नव्या पाककृती](docs/marathi-kitchen.jpg) feature Kanda Bhaji, Karanji, Saoji Chicken and Amrakhand. Open the [photo viewer](docs/photo-viewer.jpg) on a recipe to see the full frame, caption and photographer’s credit. The build makes smaller WebP copies for browsing and search.
 
 Select **Cook along** on a recipe to follow one step at a time. Open Ingredients to check items off as you prepare them. The guide keeps your place when you close and reopen it on the same page. Use the arrow keys to move between steps or Escape to return to the recipe. A print button beside Ingredients prints the recipe without the navigation or photos.
 
@@ -57,7 +59,7 @@ The site pairs Newsreader with Tiro Devanagari Marathi for headings and DM Sans 
 1. Copy [Misal Pav](src/content/dishes/misal-pav.md) to a stable kebab-case filename. Supply both languages for every field. Separate the English and Marathi histories with `<!-- mr -->`. A step can include a third field listing up to three ingredient IDs. Cook along displays their measured amounts beside that step. Only reference ingredients used in full at that step. Write divided amounts directly in the instructions.
 2. Use existing region and ingredient IDs where possible. Add new ingredient names to the pantry. Record an association only when a source supports it. Keep competing histories visible.
 3. Link the original sources and write the recipe in your own words. Follow the [research plan](docs/research.md) for oral histories, attribution and testing. The initial recipes are editorial adaptations pending kitchen and local-language review.
-4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Without a photo the catalogue uses an illustration or the Mejwani mark. Rebuild and run the tests.
+4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Explain variations in the [bilingual captions](src/lib/photoCaptions.ts). Without a photo the catalogue uses an illustration or the Mejwani mark. Rebuild and run the tests.
 
 ## Vercel
 

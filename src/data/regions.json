@@ -84,6 +84,7 @@
     ],
     "crops": [
       ["banana", "Banana", "केळी"],
+      ["brinjal", "Brinjal", "वांगी"],
       ["sorghum", "Sorghum", "ज्वारी"],
       ["pearl-millet", "Pearl millet", "बाजरी"],
       ["peanut", "Groundnut", "भुईमूग"],
@@ -91,6 +92,7 @@
       ["chickpea", "Chickpea", "हरभरा"]
     ],
     "sources": [
+      ["GI Registry of India · Jalgaon Bharit Brinjal", "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/501"],
       ["Jalgaon District Gazetteer · Food", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/JALGAON/people_food.html"],
       ["Jalgaon District Gazetteer · Food crops", "https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/JALGAON/gen_eco_food_crops.html"],
       ["Dhule district · Profile", "https://dhule.gov.in/en/district-profile/"]

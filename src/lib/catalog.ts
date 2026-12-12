@@ -28,6 +28,7 @@ export function summary({id,data:d}: Dish) {
 }
 export type Summary = ReturnType<typeof summary>
 export const cropOf: Record<string,string> = {
+  'puffed-rice':'rice',sugar:'sugarcane',maida:'wheat',semolina:'wheat','roasted-gram':'chickpea',
   'chickpea-flour':'chickpea','chana-dal':'chickpea','jaggery':'sugarcane',
   'rice-flour':'rice','flattened-rice':'rice','sorghum-flour':'sorghum','wheat-flour':'wheat',
   'chilli-powder':'red-chilli','coconut-milk':'coconut','dry-coconut':'coconut'

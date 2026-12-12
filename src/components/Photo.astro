@@ -1,0 +1,51 @@
+---
+import { Expand, X } from 'lucide-react'
+import { local, type Lang } from '../lib/catalog'
+import credits from '../data/credits.json'
+import { photoCaptions } from '../lib/photoCaptions'
+
+interface Props { lang: Lang, id: string, name: string, image: string }
+const {lang,id,name,image}=Astro.props
+const {i,t,url}=local(lang)
+const caption=photoCaptions[id]?.[i]
+const credit=credits[id as keyof typeof credits]
+const link=url('credits')+'#'+id
+---
+<figure>
+  <a class="still zoom" href={image} data-photo={id} aria-haspopup="dialog"
+    aria-label={t('View full photograph of ','पूर्ण छायाचित्र पाहा · ')+name}>
+    <img src={image} alt={caption??name} fetchpriority="high"/>
+    <span><Expand size={19}/></span>
+  </a>
+  <figcaption class="note mt-2" data-pagefind-ignore>{caption} <a href={link}>{t('Photo credit','छायाचित्राचे श्रेय')}</a></figcaption>
+</figure>
+<dialog id="photograph" aria-label={name} data-pagefind-ignore>
+  <form method="dialog"><button aria-label={t('Close photograph','छायाचित्र बंद करा')} autofocus><X size={24}/></button></form>
+  <img src={image} alt={caption??name} loading="lazy"/>
+  <div><strong>{name}</strong>{caption&&<p>{caption}</p>}
+    <a href={link}>{credit.author} · {credit.license}</a>
+  </div>
+</dialog>
+<script>
+  const viewer=document.querySelector<HTMLDialogElement>('#photograph')
+  if(viewer){
+    document.querySelector('.zoom')?.addEventListener('click',event=>{
+      if(!(event instanceof MouseEvent)||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+      event.preventDefault()
+      viewer.showModal()
+    })
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+  }
+</script>
+<style>
+  .zoom{position:relative;cursor:zoom-in}
+  .zoom span,#photograph button{position:absolute;top:12px;right:12px;display:grid;place-items:center;
+    width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--red);box-shadow:0 1px 9px #2b180d33}
+  .zoom:hover span,#photograph button:hover{background:var(--red);color:var(--paper)}
+  #photograph{margin:auto;width:fit-content;max-width:min(96vw,1280px);max-height:96dvh;overscroll-behavior:contain}
+  #photograph::backdrop{background:#170f0de8}
+  #photograph img{width:auto;max-width:100%;max-height:74dvh;object-fit:contain;margin:auto}
+  #photograph div{padding:14px 22px 18px;font:400 16px/1.45 var(--sans);max-width:70ch}
+  #photograph strong{display:block;font:500 24px/1.35 var(--serif)}
+  #photograph a{display:inline-block;margin-top:5px;text-decoration:underline;color:var(--red)}
+</style>

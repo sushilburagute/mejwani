@@ -77,6 +77,16 @@ try {
   for(const prefix of ['/','/mr/']){
     await visit(prefix)
     assert.equal(await page.locator('.menu-items a').count(),8)
+    await page.locator('.lead-dish .still').click()
+    await page.locator('.zoom').click()
+    await visible('#photograph[open]')
+    assert.equal(await page.locator('#photograph img').getAttribute('src'),await page.locator('.zoom img').getAttribute('src'))
+    assert.equal(await page.locator('#photograph a').getAttribute('href'),await page.locator('figcaption a').getAttribute('href'))
+    await key('/')
+    assert(!await page.locator('#search').isVisible())
+    await key('Escape')
+    assert(await focused('.zoom'))
+    await visit(prefix)
     await page.locator('.menu-items a[href$="?category=sweet"]').click()
     await page.waitForFunction(()=>document.querySelector('select[aria-label="Category"],select[aria-label="प्रकार"]')?.value==='sweet')
     await page.locator('.dish-grid a[href$="/ukadiche-modak/"]').click()
@@ -157,20 +167,21 @@ try {
   await page.getByRole('combobox',{name:'प्रदेश'}).selectOption('konkan')
   await page.getByRole('combobox',{name:'प्रकार'}).selectOption('drink')
   await page.locator('select').nth(2).selectOption('spice')
-  assert.equal(await page.locator('.dish-grid article').count(),2)
+  assert.equal(await page.locator('.dish-grid article').count(),3)
+  await visible('.dish-grid a[href="/mr/dishes/kairiche-panhe/"]')
   await page.locator('#locale').click()
   await visible('.dish-grid a[href="/dishes/solkadhi/"]')
   await page.waitForFunction(()=>document.querySelector('select[aria-label="Category"]')?.value==='drink')
   assert.deepEqual(await page.locator('select').evaluateAll(els=>els.map(e=>e.value)),['konkan','drink','spice'])
-  assert.equal(await page.locator('.dish-grid .scores').count(),2)
+  assert.equal(await page.locator('.dish-grid .scores').count(),3)
   await page.locator('.dish-grid a').first().click()
   await page.goBack()
-  await page.waitForFunction(()=>document.querySelectorAll('.dish-grid article').length===2)
+  await page.waitForFunction(()=>document.querySelectorAll('.dish-grid article').length===3)
   console.log('Marathi ordering, compound filters, back navigation and shareable state passed')
 
   for(const [prefix,examples] of [
-    ['/',[['तांदूळ','ukadiche-modak'],['wada pav','vada-pav'],['Dadar','vada-pav'],['Koli','narali-bhat'],['Undre','ukadiche-modak']]],
-    ['/mr/',[['jowar','bhakri'],['kokum','solkadhi'],['pohe','tarri-poha'],['पुरीची','misal-pav']]]
+    ['/',[['तांदूळ','ukadiche-modak'],['wada pav','vada-pav'],['Dadar','vada-pav'],['Koli','narali-bhat'],['Undre','ukadiche-modak'],['आंबा श्रीखंड','amrakhand'],['savji chicken','saoji-chicken']]],
+    ['/mr/',[['jowar','bhakri'],['kokum','solkadhi'],['pohe','tarri-poha'],['पुरीची','misal-pav'],['onion pakora','kanda-bhaji'],['aam panna','kairiche-panhe']]]
   ]){
     await visit(prefix)
     await key('/')

@@ -7,12 +7,13 @@ import Ornament from '../../components/Ornament.astro'
 import { locales, local, catalog, summary } from '../../lib/catalog'
 import { Save } from '../../components/DishList'
 import { menu } from '../../lib/categories'
+import { thumbnail, duration } from '../../lib/display'
 import '../../home.css'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
-const {t,url,i,num}=local(lang)
+const {t,url,i}=local(lang)
 const dishes=await catalog()
-const [lead,...picks]=['misal-pav','ukadiche-modak','solkadhi','puran-poli'].map(id=>summary(dishes.find(d=>d.id===id)!))
+const [lead,...picks]=['kanda-bhaji','karanji','saoji-chicken','amrakhand'].map(id=>summary(dishes.find(d=>d.id===id)!))
 const other=i?'en':'mr'
 const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes.find(d=>d.id===id)!))
 ---
@@ -44,26 +45,26 @@ const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes
 </section>
 <section class="wrap kitchen">
   <div class="section-heading">
-    <h2>{t('From the kitchen','स्वयंपाकघरातून')}</h2>
-    <a href={url('regions')}>{t('Explore regions','प्रदेश पाहा')}<ArrowRight size={19}/></a>
+    <h2>{t('New in the kitchen','नव्या पाककृती')}</h2>
+    <a href={url('dishes')}>{t('All dishes','सर्व पदार्थ')}<ArrowRight size={19}/></a>
   </div>
   <div class="selection">
     <article class="lead-dish">
-      <a class="still" href={url('dishes/'+lead.id)} aria-label={lead.name[i]}><img src={lead.image!} alt="" width="700" height="540"/></a>
+      <a class="still" href={url('dishes/'+lead.id)} aria-label={lead.name[i]}><img src={lead.image!} alt="" width="700" height="540" loading="lazy"/></a>
       <Save id={lead.id} name={lead.name[i]} lang={lang} client:visible/>
       <div>
         <h3><a href={url('dishes/'+lead.id)}>{lead.name[i]}</a></h3>
         <span class="second-name" lang={other}>{lead.name[1-i]}</span>
-        <p>{t('Before the pav, there were puris. At Pune’s Vaidya Uphar Gruha, they came with every bowl of misal until 1943, when sliced bread took their place.','मिसळीसोबत आधी पुरी मिळायची. पुण्याच्या वैद्य उपाहारगृहात १९४३ पर्यंत ही जोडी होती. पुढे पुरीची जागा ब्रेडच्या स्लाइसने घेतली.')}</p>
+        <p>{t('On the climb to Sinhagad, a shower is a good excuse to stop for a plate of bhaji. The trick to those crisp, tangled edges is to let the salted onions give up their own juice.','सिंहगडाच्या वाटेवर पावसाची सर आली की गरमागरम कांदा भज्यांसाठी पावलं थांबतात. भजी अशी कुरकुरीत होण्याचं गुपित काय? मीठ लावलेल्या कांद्याला सुटलेल्या पाण्यातच पीठ भिजवायचं.')}</p>
         <a href={url('dishes/'+lead.id)+'#method'} class="read-link">{t('View recipe','पाककृती पाहा')} <ArrowRight size={18}/></a>
       </div>
     </article>
     <div class="picks">
       {picks.map(d=><a href={url('dishes/'+d.id)}>
-        <div class="still"><img src={d.image!} alt="" width="220" height="180" loading="lazy"/></div>
+        <div class="still" data-photo={d.id}><img src={thumbnail(d.image!,320)} alt="" width="220" height="180" loading="lazy"/></div>
         <div><h3>{d.name[i]}</h3>
         <span class="second-name" lang={other}>{d.name[1-i]}</span>
-        <span class="duration"><Clock3 size={15}/>{num(d.minutes)} {t('min','मि.')}</span></div>
+        <span class="duration"><Clock3 size={15}/>{duration(d.minutes,lang)}</span></div>
       </a>)}
     </div>
   </div>

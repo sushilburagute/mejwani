@@ -1,9 +1,19 @@
 .still{display:grid;place-items:center;aspect-ratio:1.4;background:#ede4d3;overflow:hidden;border-radius:10px}
 .still img{width:100%;height:100%;object-fit:cover;min-height:0}
+.still[data-photo="thecha"]{position:relative}
+.ingredient-label{position:absolute;bottom:6px;left:5px;padding:2px 5px;border-radius:4px;background:var(--paper);color:var(--green);font:500 12px/1.4 var(--sans)}
+.ingredient-label:lang(mr){font-size:14px}
 .still[data-photo="pandhra-rassa"] img{object-position:50% 4%}
 .still[data-photo="tambda-rassa"] img{object-position:50% 40%}
-.still[data-photo="misal-pav"] img{object-position:58% 60%}
-.still[data-photo="thecha"] img{object-position:23% center}
+.still[data-photo="misal-pav"] img{object-position:33% center}
+.still[data-photo="karanji"] img{object-position:17% center}
+.still[data-photo="bharit"] img{object-position:18% 65%}
+.still[data-photo="matki-usal"] img{object-position:26% 26%}
+.still[data-photo="solkadhi"] img{object-position:center 88%}
+.still[data-photo="pithla"] img{object-position:80% 68%}
+.still[data-photo="bhel-puri"] img{object-position:center 78%}
+.still[data-photo="kothimbir-vadi"] img{object-position:65% center}
+.still[data-photo="malvani-fish-curry"] img{object-position:12% 65%}
 .illustration{width:100%;height:100%;background:var(--paper) url(/mark.svg) center / 30% no-repeat}
 .illustration[data-art="kat-vada"]{background:#f4ded2 url(/illustrations/kat-vada.svg) center/contain no-repeat}
 .illustration[data-art="dhapate"]{background:#eadfc6 url(/illustrations/dhapate.svg) center/contain no-repeat}

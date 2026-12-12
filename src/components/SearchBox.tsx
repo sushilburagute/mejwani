@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search, X, Sprout, UsersRound, ArrowUpRight } from 'lucide-react'
 import type { Lang } from '../lib/catalog'
+import { thumbnail } from '../lib/display'
 import { findEntries, type Entry, type Kind } from '../lib/search'
 
 export default function SearchBox({lang}:{lang:Lang}){
@@ -83,7 +84,7 @@ export default function SearchBox({lang}:{lang:Lang}){
         <h3>{labels[kind]}</h3>
         {results.filter(d=>d.kind===kind).map(d=><a key={d.path} href={root+d.path+'/'}>
           <span className="result-art" aria-hidden="true">
-            {d.image?<img src={d.image} width="54" height="50" alt="" loading="lazy"/>:
+            {d.image?<img src={thumbnail(d.image,128)} width="54" height="50" alt="" loading="lazy"/>:
               d.kind==='dishes'?<span className="illustration" data-art={d.path.split('/')[1]}/>:
               d.kind==='ingredients'?<Sprout size={22}/>:<UsersRound size={22}/>}
           </span>

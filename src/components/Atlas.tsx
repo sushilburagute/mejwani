@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { thumbnail } from '../lib/display'
 import outline from '../data/outline.json'
 import type { Lang, Summary } from '../lib/catalog'
 import type { regions } from '../lib/schema'
@@ -65,7 +66,7 @@ export default function Atlas({lang,items,places}:{lang:Lang,items:Summary[],pla
     </div>
     <section aria-live="polite">
       <h2><a href={root+'regions/'+selected+'/'}>
-        <img src={'/photos/'+selected+'.webp'} width="110" height="96" alt=""/>
+        <img src={thumbnail('/photos/'+selected+'.webp',320)} width="110" height="96" alt=""/>
         <span>{current.name[i]}<span className="second-name" lang={i?'en':'mr'}>{current.name[1-i]}</span></span>
         <ArrowUpRight size={24}/>
       </a></h2>

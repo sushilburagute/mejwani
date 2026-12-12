@@ -1,6 +1,8 @@
 ---
 import { Clock3, UsersRound, Flame, ChefHat, ArrowDown, Printer, MapPin } from 'lucide-react'
 import CookGuide from '../../../components/CookGuide.astro'
+import Photo from '../../../components/Photo.astro'
+import { duration } from '../../../lib/display'
 import Ornament from '../../../components/Ornament.astro'
 import '../../../cooking.css'
 import Shell from '../../../layouts/Shell.astro'
@@ -31,7 +33,7 @@ const more=related(dish,await catalog()).map(summary)
       <h1>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></h1>
       <p class="lead">{d.intro[i]}</p>
       <div class="facts">
-        <span><Clock3/>{num(d.minutes)} {t('min','मि.')}</span>
+        <span><Clock3/>{duration(d.minutes,lang)}</span>
         <span><UsersRound/>{t('Serves','वाढणी')} {num(d.servings)}</span>
         <span><Flame/>{t('Spice','तिखटपणा')} {num(d.spice)}/{num(5)}</span>
         <span><ChefHat/>{t('Ease','सोपेपणा')} {num(d.ease)}/{num(5)}</span>
@@ -42,10 +44,7 @@ const more=related(dish,await catalog()).map(summary)
         <Save client:load id={id} name={d.name[i]} lang={lang}/>
       </div>
     </div>
-    {image?<figure>
-      <div class="still" data-photo={id}><img src={image} alt={caption?'':d.name[i]} fetchpriority="high"/></div>
-      <figcaption class="note mt-2" data-pagefind-ignore>{caption} <a href={url('credits')+'#'+id}>{t('Photo credit','छायाचित्राचे श्रेय')}</a></figcaption>
-    </figure>:<figure>
+    {image?<Photo {lang} {id} name={d.name[i]} {image}/>:<figure>
       <div class="still"><div class="illustration" data-art={id} aria-hidden="true"></div></div>
       <figcaption class="note mt-2" data-pagefind-ignore>{t('Illustration by Mejwani','चित्रांकन – मेजवानी')}</figcaption>
     </figure>}

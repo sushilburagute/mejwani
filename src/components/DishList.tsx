@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bookmark, Clock3, ChefHat, Flame, Heart, ChevronDown } from 'lucide-react'
 import type { Summary, Lang } from '../lib/catalog'
 import { readScores } from '../lib/scores'
+import { thumbnail, duration } from '../lib/display'
 import { menu as cats } from '../lib/categories'
 
 export function Save({id,name,lang,onToggle}:{id:string,name:string,lang:Lang,onToggle?:(id:string)=>void}) {
@@ -105,7 +106,12 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
       const selected=region?places.find(p=>p.id===region)?.name[i]:names[0]
       return <article key={d.id}>
       <a href={root+d.id+'/'}>
-        <div className="still" data-photo={d.id}>{d.image?<img src={d.image} alt="" width="500" height="380" loading="lazy"/>:<div className="illustration" data-art={d.id} aria-hidden="true"/>}</div>
+        <div className="still" data-photo={d.id}>{d.image?<img src={thumbnail(d.image,320)}
+          srcSet={thumbnail(d.image,320)+' 320w, '+thumbnail(d.image,640)+' 640w'}
+          sizes="auto, (max-width: 640px) 32vw, (max-width: 1024px) 40vw, 320px"
+          alt="" width="500" height="380" loading="lazy"/>:<div className="illustration" data-art={d.id} aria-hidden="true"/>}
+          {d.id==='thecha'&&<span className="ingredient-label">{i?'साहित्य':'Ingredients'}</span>}
+        </div>
         <div className="dish-info">
           <h3>{d.name[i]}</h3><p className="second-name" lang={i?'en':'mr'}>{d.name[1-i]}</p>
           <div className="meta"><span>{cats[d.category][i]}</span>
@@ -115,7 +121,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
             </span>}
           </div>
           <div className="scores">
-            <span><Clock3 size={17}/>{num(d.minutes)} {i?'मि.':'min'}</span>
+            <span><Clock3 size={17}/>{duration(d.minutes,lang)}</span>
             {(filter||saved)&&<>
               <span title={i?'तिखटपणा':'Heat'}><Flame size={17}/><span className="score-label">{i?'तिखटपणा':'Heat'}</span>{num(d.spice)}/{num(5)}</span>
               <span title={i?'सोपेपणा':'Ease'}><ChefHat size={17}/><span className="score-label">{i?'सोपेपणा':'Ease'}</span>{num(d.ease)}/{num(5)}</span>
