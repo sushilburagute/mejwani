@@ -19,14 +19,18 @@ const {t,num}=local(lang)
   </div>
   <div class="guide-body" tabindex="0">
     <div id="prep" hidden>
-      <p>{t('Serves','वाढणी')} {num(servings)}</p>
+      <p><span>{t('Serves','वाढणी')} {num(servings)}</span>
+        <span role="status"><span data-checked></span> {t('ready','तयार')}</span>
+      </p>
       <ul></ul>
     </div>
-    <div id="directions" aria-live="polite" aria-atomic="true">
-      <p class="guide-count">{t('Step','टप्पा')} <span></span></p>
-      <div class="guide-track" aria-hidden="true"></div>
-      <p class="guide-text"></p>
-      <ul class="amounts" aria-label={t('Selected quantities for this step','या टप्प्यातील काही मापे')}></ul>
+    <div id="directions">
+      <div class="guide-track" role="group" aria-label={t('Go to step','टप्पा निवडा')}></div>
+      <div aria-live="polite" aria-atomic="true">
+        <p class="guide-count sr-only">{t('Step','टप्पा')} <span></span></p>
+        <p class="guide-text"></p>
+        <ul class="amounts" aria-label={t('Selected quantities for this step','या टप्प्यातील काही मापे')}></ul>
+      </div>
     </div>
     <div id="finished" role="status" hidden>
       <img src="/mark.svg" width="56" height="56" alt=""/>
@@ -52,7 +56,17 @@ const steps=Array.from(document.querySelectorAll<HTMLElement>('#method .instruct
 }))
 const numbers=new Intl.NumberFormat(document.documentElement.lang)
 const prep=get('#prep'), text=get('#directions'), done=get('#finished')
-const dots=steps.map(()=>get('.guide-track').appendChild(document.createElement('span')))
+const track=get('.guide-track')
+const dots=steps.map((_,index)=>{
+  const button=track.appendChild(document.createElement('button'))
+  button.textContent=numbers.format(index+1)
+  button.setAttribute('aria-label',get('.guide-count').textContent!.trim()+' '+button.textContent)
+  button.onclick=event=>{
+    step=index
+    render(event.detail>0)
+  }
+  return button
+})
 const choices=guide.querySelectorAll<HTMLButtonElement>('button[aria-controls]')
 let step=0
 let checklist=false
@@ -65,15 +79,27 @@ for(const item of document.querySelectorAll<HTMLAnchorElement>('#method [data-it
   check.type='checkbox'
   label.appendChild(document.createElement('span')).textContent=item.textContent
 }
-function render(){
+const checks=prep.querySelectorAll('input')
+function updatePrep(){
+  get('[data-checked]').textContent=numbers.format(prep.querySelectorAll('input:checked').length)+' / '+numbers.format(checks.length)
+}
+prep.onchange=updatePrep
+function render(pointer=false){
   const complete=step===steps.length
+  const focus=document.activeElement
   prep.hidden=!checklist
+  if(checklist)updatePrep()
   done.hidden=checklist||!complete
   text.hidden=checklist||complete
   choices[0].setAttribute('aria-pressed',String(checklist))
   choices[1].setAttribute('aria-pressed',String(!checklist))
   get('.guide-count span').textContent=numbers.format(step+1)+' / '+numbers.format(steps.length)
-  dots.forEach((dot,n)=>dot.classList.toggle('reached',n<=step))
+  track.classList.toggle('by-pointer',pointer)
+  dots.forEach((dot,n)=>{
+    dot.classList.toggle('reached',n<=step)
+    if(n===step)dot.setAttribute('aria-current','step')
+    else dot.removeAttribute('aria-current')
+  })
   get('.guide-text').textContent=steps[step]?.text??''
   const amounts=get('.amounts')
   amounts.replaceChildren()
@@ -88,26 +114,30 @@ function render(){
   get('[data-advance]').hidden=checklist||step>=steps.length-1
   get('[data-done]').hidden=checklist||step!==steps.length-1
   get('[data-close]').hidden=checklist||!complete
+  if(track.contains(focus)&&!text.hidden)dots[step].focus()
+  else if(focus?.closest('#guide [hidden]')){
+    if(checklist)choices[0].focus()
+    else get('.next').focus()
+  }
 }
-function back(){
+function back(event:MouseEvent|KeyboardEvent){
   if(checklist)checklist=false
   else if(step===0)checklist=true
   else step--
-  render()
-  if(get('.prev').hidden)choices[0].focus()
+  render(event.detail>0)
 }
-function advance(){
+function advance(event:MouseEvent|KeyboardEvent){
   if(checklist)checklist=false
   else if(step===steps.length)return guide.close()
   else step++
-  render()
+  render(event.detail>0)
 }
 choices[0].onclick=()=>{checklist=true;render()}
 choices[1].onclick=()=>{checklist=false;render()}
 get('.prev').onclick=back
 get('.next').onclick=advance
 function resetGuide(){
-  guide.querySelectorAll('input').forEach(input=>input.checked=false)
+  checks.forEach(input=>input.checked=false)
   step=0
   checklist=false
 }
@@ -118,8 +148,11 @@ get('.again').onclick=()=>{
 }
 get('.guide-close').onclick=()=>guide.close()
 guide.onkeydown=event=>{
-  if(event.key==='ArrowRight')advance()
-  if(event.key==='ArrowLeft')back()
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat)return
+  if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return
+  event.preventDefault()
+  if(event.key==='ArrowLeft')back(event)
+  else if(checklist||step<steps.length)advance(event)
 }
 document.getElementById('cook')!.onclick=()=>{
   if(step===steps.length)resetGuide()

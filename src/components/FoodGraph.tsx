@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Bean, BookOpen, ChevronLeft, ChevronRight, Citrus, CookingPot, Droplet, Fish, Leaf, MapPin, Milk, Search, Sprout, UsersRound, Wheat } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Search } from 'lucide-react'
+import { entryIcon } from '../lib/icons'
 import type { Lang } from '../lib/catalog'
 import type { FoodGraphData } from '../lib/graph'
 import { thumbnail } from '../lib/display'
@@ -10,11 +11,11 @@ type Node = FoodGraphData['nodes'][number]
 type Edge = FoodGraphData['edges'][number]
 type Pair = [string,string]
 const types = {
-  dishes: {label:['Dish','पदार्थ'], icon:CookingPot},
-  regions: {label:['Region','प्रदेश'], icon:MapPin},
-  ingredients: {label:['Ingredient','जिन्नस'], icon:Sprout},
-  communities: {label:['Community','समुदाय'], icon:UsersRound},
-  collections: {label:['Collection','विशेषांक'], icon:BookOpen}
+  dishes: ['Dish','पदार्थ'],
+  regions: ['Region','प्रदेश'],
+  ingredients: ['Ingredient','जिन्नस'],
+  communities: ['Community','समुदाय'],
+  collections: ['Collection','विशेषांक']
 }
 const typeOf=(node:Node)=>types[node.id.split('/')[0] as keyof typeof types]
 // Each pair reads from the current focus to its neighbour, in either direction.
@@ -33,15 +34,9 @@ const initial={id:'ingredients/kokum',filter:'',page:0}
 const starters=['ingredients/kokum','dishes/misal-pav','regions/konkan','ingredients/rice']
 const normalize=(s:string)=>s.normalize('NFC').toLowerCase().replace(/[\s\u200b-\u200d-]/g,'')
 
-const ingredients:Record<string,typeof Sprout>={
-  'moth-bean':Bean,'white-peas':Bean,'green-peas':Bean,'chana-dal':Bean,chickpea:Bean,soybean:Bean,
-  wheat:Wheat,rice:Wheat,sorghum:Wheat,'pearl-millet':Wheat,'finger-millet':Wheat,
-  'bay-leaf':Leaf,'curry-leaves':Leaf,'taro-leaves':Leaf,coriander:Leaf,
-  fish:Fish,'bombay-duck':Fish,water:Droplet,oil:Droplet,lemon:Citrus,orange:Citrus,milk:Milk
-}
 function Portrait({node,large=false}:{node:Node,large?:boolean}){
   const [group,id]=node.id.split('/')
-  const Icon=(group==='ingredients'&&ingredients[id])||typeOf(node).icon
+  const Icon=entryIcon(node.id)
   return <span className="fg-portrait" aria-hidden="true">
     {node.image?<img src={thumbnail(node.image,large?320:128)} width={large?112:66} height={large?112:66} alt=""/>
       :group==='dishes'?<span className="illustration" data-art={id}/>
@@ -105,7 +100,7 @@ function NodeSearch({nodes,choose,i}:{nodes:Node[],choose:(id:string)=>void,i:nu
       {results.map(({node},index)=><div key={node.id} className="fg-option" data-node={node.id}
         role="option" aria-selected={active===index} id={id+'-'+index} onClick={()=>pick(node)}>
         <span>{node.name[i]} <small lang={i?'en':'mr'}>{node.name[1-i]}</small></span>
-        <small>{typeOf(node).label[i]}</small>
+        <small>{typeOf(node)[i]}</small>
       </div>)}
       {!results.length&&<p role="status">{i?'काही सापडलं नाही. दुसरं नाव वापरून पाहा.':'No matches. Try another name.'}</p>}
     </div>
@@ -208,7 +203,7 @@ export default function FoodGraph({lang,graph}:{lang:Lang,graph:FoodGraphData}){
           <a ref={center} href={(i?'/mr/':'/')+selected.id+'/'+(compare?'#variations':'')}>
             <Portrait node={selected} large/>
             <div>
-              <small>{typeOf(selected).label[i]}</small>
+              <small>{typeOf(selected)[i]}</small>
               <h2>{selected.name[i]}</h2>
               <span className="fg-alt" lang={i?'en':'mr'}>{selected.name[1-i]}</span>
               <span className="fg-open">{compare?(i?'प्रकारांची तुलना करा':'Compare variations'):(i?'वाचा':'Read more')} <ArrowUpRight size={17}/></span>

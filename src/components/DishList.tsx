@@ -1,24 +1,18 @@
-import { useEffect, useState } from 'react'
-import { Bookmark, Clock3, ChefHat, Flame, Heart, ChevronDown } from 'lucide-react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Bookmark, Clock3, ChefHat, Flame, Heart, ChevronDown, RotateCcw, ArrowRight } from 'lucide-react'
+import { savedIds, serverIds, setSaved, subscribe } from '../lib/saved'
 import type { Summary, Lang } from '../lib/catalog'
 import { readScores } from '../lib/scores'
 import { thumbnail, duration } from '../lib/display'
 import { menu as cats } from '../lib/categories'
 
-export function Save({id,name,lang,onToggle}:{id:string,name:string,lang:Lang,onToggle?:(id:string)=>void}) {
-  const [saved,setSaved]=useState(false)
-  const [error,setError]=useState(false)
-  const key='saved:'+id
-  useEffect(()=>{try{setSaved(localStorage.getItem(key)==='1')}catch{}},[key])
+export function Save({id,name,lang}:{id:string,name:string,lang:Lang}) {
+  const saved=useSyncExternalStore(subscribe,()=>savedIds().has(id),()=>false)
   const label=lang==='mr'?(saved?'काढा':'जपा'):(saved?'Remove':'Save')
-  return <button className="save" aria-label={label+' '+name} title={label} aria-pressed={saved} onClick={()=>{
-    try{
-      if(saved)localStorage.removeItem(key)
-      else localStorage.setItem(key,'1')
-      setSaved(!saved)
-      onToggle?.(id)
-    }catch{setError(true)}
-  }}><Bookmark size={18} fill={saved?'currentColor':'none'}/>{error&&<small>{lang==='mr'?'साठवता आले नाही':'Storage unavailable'}</small>}</button>
+  return <button className="save" data-save={id} aria-label={label+' '+name} title={label}
+    aria-pressed={saved} onClick={()=>setSaved(id,name,!saved)}>
+    <Bookmark size={19} fill={saved?'currentColor':'none'}/>
+  </button>
 }
 type Place={id:string,name:string[]}
 const noPlaces:Place[]=[]
@@ -28,12 +22,11 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
   const [filters,setFilters]=useState(defaults)
   const {category,region,sort,variations}=filters
   const [love,setLove]=useState<Record<string,number>>({})
-  const [ids,setIds]=useState<string[]>([])
+  const ids=useSyncExternalStore(subscribe,savedIds,serverIds)
   const [ready,setReady]=useState(false)
   const root=i?'/mr/dishes/':'/dishes/'
   useEffect(()=>{
     function sync(){
-      try{if(saved)setIds(items.filter(d=>localStorage.getItem('saved:'+d.id)==='1').map(d=>d.id))}catch{}
       if(filter){
         const query=new URLSearchParams(location.search)
         const selected=query.get('sort')??''
@@ -65,7 +58,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
     history.replaceState(history.state,'',url)
     window.dispatchEvent(new Event('filterschange'))
   }
-  const list=items.filter(d=>(!saved||ids.includes(d.id))&&(!category||d.category===category)
+  const list=items.filter(d=>(!saved||ids.has(d.id))&&(!category||d.category===category)
     &&(variations?d.variants.some(v=>!region||v.region===region):!region||d.regions.includes(region)))
   if(filter||saved)list.sort((a,b)=>a.name[i].localeCompare(b.name[i],lang))
   if(sort==='time')list.sort((a,b)=>a.minutes-b.minutes)
@@ -97,14 +90,19 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
       <label className="variant-filter"><input type="checkbox" checked={!!variations}
         onChange={e=>apply({...filters,variations:e.target.checked?'1':''})}/>{i?'प्रादेशिक प्रकार':'Regional variations'}</label>
       <div className="match-count">
-        {(category||region||sort||variations)&&<button className="text-link" onClick={()=>apply(defaults)}>{i?'सर्व दाखवा':'Reset'}</button>}
+        {(category||region||sort||variations)&&<button className="text-link" onClick={()=>apply(defaults)}><RotateCcw size={16}/>{i?'सर्व दाखवा':'Reset'}</button>}
         <span aria-live="polite">{num(list.length)} {i?'पदार्थ':list.length===1?'dish':'dishes'}</span>
       </div>
     </div>}
     {sort==='love'&&list.length>0&&<p className="rating-help" role="status">{hasRatings
       ?(i?'या उपकरणावर सर्वाधिक आवडलेले पदार्थ आधी दिसतात.':'Dishes you rated most highly on this device appear first.')
       :(i?'या यादीतील पदार्थांना तुम्ही अजून गुण दिलेले नाहीत. पदार्थ उघडून ‘तुमचे मत’ या भागात गुण द्या.':'You haven’t rated any dishes in this list yet. Open a recipe and choose “Rate this dish” to rank it here.')}</p>}
-    {ready&&!list.length&&<p className="empty">{saved?(i?'अजून कोणताही पदार्थ जपलेला नाही.':'No dishes saved on this device yet.'):(i?'या निवडीत सध्या पदार्थ नाहीत.':'No dishes match these filters.')} <a href={root}>{i?'सर्व पदार्थ पाहा':'Browse all dishes'}</a></p>}
+    {ready&&!list.length&&<div className="empty">
+      {saved&&<Bookmark size={32}/>}
+      <h2>{saved?(i?'अजून कोणताही पदार्थ जपलेला नाही.':'No saved dishes yet'):(i?'या निवडीत सध्या पदार्थ नाहीत.':'No dishes match these filters.')}</h2>
+      {saved&&<p>{i?'आवडत्या पदार्थावरील खूण दाबा. तो याच ब्राउझरमध्ये इथे दिसेल.':'Tap the bookmark on a dish to keep it here in this browser.'}</p>}
+      <a href={root} className="read-link">{i?'सर्व पदार्थ पाहा':'Browse all dishes'} <ArrowRight size={18}/></a>
+    </div>}
     <div className="dish-grid">{list.map(d=>{
       const variant=variations&&d.variants.find(v=>v.region===region)
       const regions=variations?[...new Set(d.variants.map(v=>v.region))]:d.regions
@@ -136,7 +134,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
           </div>
         </div>
       </a>
-      <Save id={d.id} name={d.name[i]} lang={lang} onToggle={id=>setIds(old=>old.filter(x=>x!==id))}/>
+      <Save id={d.id} name={d.name[i]} lang={lang}/>
     </article>})}</div>
   </>
 }

@@ -50,12 +50,12 @@
 .fg-branch:last-child .fg-lines{left:auto;right:100%;transform:scaleX(-1)}
 .fg-neighbor{position:relative;gap:clamp(10px,1.1vw,18px);padding-block:11px;text-align:left;width:100%;min-width:0}
 .fg-branch:not(:last-child) .fg-neighbor{text-align:right;flex-direction:row-reverse}
-.fg-neighbor .fg-portrait{width:clamp(54px,5.2vw,76px);border:3px solid #faf5eb;outline:1px solid var(--brass);transition:transform .22s}
+.fg-neighbor .fg-portrait{width:clamp(54px,5.2vw,76px);border:3px solid #faf5eb;outline:1px solid var(--brass)}
 .fg-neighbor small{margin-bottom:4px;color:var(--green)}
 .fg-neighbor strong{font-size:clamp(20px,1.85vw,28px);display:block}
 .fg-neighbor strong:lang(mr){font-size:clamp(20px,1.7vw,26px)}
 .fg-neighbor:hover strong,.fg-neighbor:focus-visible strong{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.fg-neighbor:hover .fg-portrait{transform:scale(1.06);outline-color:var(--red)}
+.fg-neighbor:hover .fg-portrait{outline-color:var(--red)}
 .fg-network[data-single=true]{grid-template-columns:clamp(225px,21vw,282px) var(--branch) minmax(0,365px);justify-content:center}
 .fg-network[data-single=true] .fg-center{grid-column:1}
 .fg-network[data-single=true] .fg-branch:last-child{grid-column:3}

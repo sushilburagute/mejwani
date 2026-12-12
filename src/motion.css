@@ -1,0 +1,67 @@
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --hover-time:180ms;
+}
+
+/* Keep authored image crops independent from the optional hover zoom. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .land img,.still img,.menu-items img{transition:transform var(--hover-time) ease}
+  .land:hover img,.dish-grid a:hover img,.kitchen a:hover img,.editions a:hover img,
+  .edition-cover:hover img,.chapter a:hover img{transform:scale(1.025)}
+  .menu-items a:hover img{transform:translateY(-2px)}
+}
+
+/* Native activation and focus remain immediate. Only pointer input moves UI. */
+html[data-pointer] :is(.primary,.jump,.prev,.again,.actions>button,.save svg,#print,.guide-close,.finder-bar button){
+  transition:transform 160ms var(--ease-out),opacity 160ms ease;
+}
+html[data-pointer] :is(.primary:enabled,.jump,.prev,.again,.actions>button,#print,.guide-close,.finder-bar button):active,
+html[data-pointer] .save:active svg{
+  transform:scale(.97);opacity:.78;transition-duration:100ms;
+}
+html[data-pointer] #save-notice{
+  transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out);
+}
+html[data-pointer] #save-notice[inert]{transform:translateY(10px)}
+
+/* The top layer holds the surface for exit without delaying close() or focus. */
+html[data-pointer] :is(#guide,#photograph){
+  --origin:scale(.97);
+  --curve:var(--ease-out);
+  --time:160ms;
+  opacity:0;transform:var(--origin);
+  transition:opacity var(--time) var(--curve),transform var(--time) var(--curve),
+    display var(--time) allow-discrete,overlay var(--time) allow-discrete;
+}
+html[data-pointer] :is(#guide,#photograph)[open]{--time:220ms;opacity:1;transform:none}
+html[data-pointer] :is(#guide,#photograph)::backdrop{
+  opacity:0;
+  transition:opacity var(--time) var(--curve),display var(--time) allow-discrete,overlay var(--time) allow-discrete;
+}
+html[data-pointer] :is(#guide,#photograph)[open]::backdrop{opacity:1}
+html[data-pointer] :is(#guide,#photograph):not([open]),
+html[data-pointer] :is(#guide,#photograph):not([open])::backdrop{pointer-events:none}
+@media(max-width:720px){
+  html[data-pointer] #guide{--origin:translateY(20px);--curve:var(--ease-drawer)}
+}
+@starting-style{
+  html[data-pointer] :is(#guide,#photograph)[open]{opacity:0;transform:var(--origin)}
+  html[data-pointer] :is(#guide,#photograph)[open]::backdrop{opacity:0}
+}
+@media(max-width:1000px){
+  html[data-pointer] #nav{
+    transform-origin:95% 0;
+    transition:transform 180ms var(--ease-out),opacity 180ms var(--ease-out);
+  }
+  @starting-style{
+    html[data-pointer] #nav{opacity:0;transform:scale(.98)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-pointer] :is(#guide,#photograph,#nav,#save-notice,.primary,.jump,.prev,.again,
+    .actions>button,.save svg,#print,.guide-close,.finder-bar button){
+    transform:none!important;transition:opacity 100ms ease;
+  }
+  html[data-pointer] :is(#guide,#photograph)::backdrop{transition:opacity 100ms ease}
+}

@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
+import { ArrowRight, ArrowLeft } from 'lucide-react'
 import GraphLink from '../../../components/GraphLink.astro'
 import Sources from '../../../components/Sources.astro'
 import { locales, local, catalog, photo } from '../../../lib/catalog'
@@ -17,7 +18,7 @@ const examples=group.dishes.map(d=>d.data.name[i]).slice(0,3).join(', ')
 <Shell lang={lang} title={title} collection={group.dishes}
   description={t(`Read about ${group.name[0]} food traditions in Maharashtra through accounts of meals and occasions. Explore recipes and sources for ${examples}.`,`${title} जाणून घ्या. पारंपरिक जेवणाच्या नोंदी, पाककृती आणि मूळ संदर्भ वाचा. पदार्थ – ${examples}.`)}>
 <section data-pagefind-body class="wrap page">
-  <a class="text-link" href={url('regions')}>{t('Regions & communities','प्रदेश आणि समुदाय')}</a>
+  <a class="text-link" href={url('regions')}><ArrowLeft size={18}/>{t('Regions & communities','प्रदेश आणि समुदाय')}</a>
   <h1>{title}</h1>
   <GraphLink {lang} node={'communities/'+group.id}/>
   <p class="lead">{t('These accounts document particular meals and occasions. Traditions vary between families and places.','या नोंदी विशिष्ट प्रसंग आणि जेवणांचे वर्णन करतात. घराघरांनुसार आणि प्रदेशांनुसार परंपरा बदलतात.')}</p>
@@ -25,7 +26,7 @@ const examples=group.dishes.map(d=>d.data.name[i]).slice(0,3).join(', ')
     <div>
       <h2>{d.data.name[i]}</h2>
       {d.body!.split('<!-- mr -->')[i].trim().split(/\r?\n\r?\n/).map(p=><p class="my-5 text-lg leading-relaxed">{p.replaceAll('*','')}</p>)}
-      <a class="text-link" href={url('dishes/'+d.id)}>{t('Read the recipe','पाककृती पाहा')} →</a>
+      <a class="text-link" href={url('dishes/'+d.id)}>{t('Read the recipe','पाककृती पाहा')} <ArrowRight size={17}/></a>
       <Sources lang={lang} sources={d.data.sources}/>
     </div>
     {photo(d.id)&&<div class="still"><img src={photo(d.id)!} alt={d.data.name[i]}/></div>}

@@ -34,21 +34,31 @@
 .guide-tabs{padding:14px 30px 0;border-bottom:1px solid var(--edge)}
 .guide-tabs button{min-height:48px;color:var(--muted);flex:1;border-bottom:3px solid transparent}
 .guide-tabs button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
-.guide-body{padding:26px 36px 34px;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 420px}
+.guide-body{padding:0 36px 34px;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 420px}
 .guide-body:focus-visible{outline-offset:-4px}
-.guide-count,#prep p{color:var(--green);font-weight:600}
-.guide-track{display:flex;gap:6px;margin:11px 0 26px}
-.guide-track span{background:var(--edge);height:5px;flex:1;border-radius:5px}
-.guide-track .reached{background:var(--green)}
+.guide-track{display:flex;padding-top:16px;margin:0 -3px 24px}
+.guide-track button{flex:1;min-height:44px;position:relative;font-weight:600;color:var(--muted);padding-bottom:7px;border-radius:6px}
+.guide-track button:before,.guide-track button:after{content:"";position:absolute;inset:auto 3px 0;height:4px;border-radius:4px;background:var(--edge)}
+.guide-track button:after{background:var(--green);transform:scaleX(0);transform-origin:left}
+.guide-track .reached:after{transform:scaleX(1)}
+.guide-track [aria-current]{color:var(--green);background:#e7eee4}
+.guide-track [aria-current]:after{height:6px}
+.guide-track button:focus-visible{outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+ .guide-track button:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .guide-track.by-pointer button:after{transition:transform 160ms var(--ease-out)}
+}
 .guide-text{font:450 clamp(25px,3vw,30px)/1.42 var(--serif);text-wrap:pretty}
 .amounts:not(:empty){margin-top:20px;border-top:1px solid var(--edge);padding-top:14px;display:grid;gap:5px;font-size:16px;color:var(--green)}
 .amounts:lang(mr){font-size:18px}
 .amounts li{display:flex;gap:11px}
 .amounts li:before{content:"";flex:none;width:6px;height:6px;transform:rotate(45deg);background:#b88340;margin-top:.55em}
 .guide-text:lang(mr){font:400 clamp(22px,2.3vw,26px)/1.6 var(--sans)}
-#prep ul{margin-top:12px}
+#prep p{position:sticky;top:0;padding:16px 0 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--paper);color:var(--green);font-weight:600;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
 #prep label{display:flex;align-items:center;gap:14px;min-height:48px;padding:9px 0;cursor:pointer;font-size:18px;border-bottom:1px solid var(--edge)}
-#prep input{width:21px;height:21px;accent-color:var(--green);flex-shrink:0}
+#prep input{width:21px;height:21px;accent-color:var(--green);flex-shrink:0;scroll-margin-top:5rem}
 #prep input:checked+span{text-decoration:line-through;color:var(--muted)}
 .guide-nav{gap:10px;border-top:1px solid var(--edge);padding:18px 32px}
 .guide-nav .next{margin-left:auto}
@@ -64,7 +74,7 @@
  .controls{gap:9px}
  .controls .jump,.controls .primary,.guide-nav button{padding-inline:16px;gap:6px}
  #guide{width:96vw;max-width:100vw;margin:auto auto 1.5dvh;max-height:95dvh}
- .guide-body{padding:24px;flex-basis:clamp(300px,50dvh,430px)}
+ .guide-body{padding:0 24px 24px;flex-basis:clamp(300px,50dvh,430px)}
  .guide-top,.guide-nav{padding:14px 20px}
  .guide-top{padding-bottom:21px}
  .guide-tabs{padding:4px 12px 0}
@@ -73,7 +83,7 @@
  .recipe .controls{gap:7px}
  .controls .jump,.controls .primary,.guide-nav button{padding-inline:11px;font-size:15px}
  .controls:lang(mr) :is(.jump,.primary){font-size:16px}
- .guide-body{padding:18px}
+ .guide-body{padding:0 18px 18px}
 }
 @media(max-width:345px){
  .recipe .controls :is(.jump,.primary){padding-inline:8px;gap:4px}
@@ -82,8 +92,10 @@
 @media(max-height:480px){
  .guide-top,.guide-tabs,.guide-nav{padding:0 12px}
  .guide-top:after{display:none}
- .guide-body{padding:12px 18px}
- .guide-track{margin-bottom:12px}
+ .guide-body{padding:0 18px 12px}
+ .guide-track{padding-top:4px;margin-bottom:12px}
+ #prep p{padding-block:6px}
+ #prep input{scroll-margin-top:3rem}
  .guide-top h2{font-size:22px}
  .guide-nav{padding-block:6px}
 }

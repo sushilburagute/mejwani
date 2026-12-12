@@ -1,5 +1,7 @@
 ---
-import { Bookmark, Menu, Search, X, Languages, Map, Network } from 'lucide-react'
+import { Menu, Search, X, Languages, ChevronRight } from 'lucide-react'
+import { icons } from '../lib/icons'
+import SavedLink from '../components/SavedLink.astro'
 import { local } from '../lib/catalog'
 import SearchBox from '../components/SearchBox'
 import Seo from '../components/Seo.astro'
@@ -10,7 +12,7 @@ type Props = Omit<ComponentProps<typeof Seo>, 'route'>
 const {lang}=Astro.props
 const {i,t,url}=local(lang)
 const route=Astro.url.pathname.replace(/^\/(mr\/)?/,'').replace(/\/$/,'')
-const links=[['dishes',t('Dishes','पदार्थ')],['collections',t('Collections','विशेषांक')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')],['graph',t('Food graph','चवींची नाती')]]
+const links=[['dishes',t('Dishes','पदार्थ')],['collections',t('Collections','विशेषांक')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')],['graph',t('Food graph','चवींची नाती')]] as const
 const other = local(i?'en':'mr').url(route)
 ---
 <!doctype html>
@@ -31,11 +33,16 @@ const other = local(i?'en':'mr').url(route)
     <span lang={lang}>{t('Mejwani','मेजवानी')}</span>
     <b lang={i?'en':'mr'}>{t('मेजवानी','Mejwani')}</b>
   </a>
-  <nav id="nav">{links.map(([key,label])=><a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>{key==='map'&&<Map size={18}/>}{key==='graph'&&<Network size={18}/>} {label}</a>)}</nav>
+  <nav id="nav" aria-label={t('Main','मुख्य मेनू')}>{links.map(([key,label])=>{
+    const Icon=icons[key]
+    return <a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>
+      <Icon size={19} aria-hidden="true"/>{label}<ChevronRight size={17} aria-hidden="true"/>
+    </a>
+  })}</nav>
   <div class="actions">
     <a href={other} id="locale" lang={i?'en':'mr'}><Languages size={19}/>{t('मराठी','English')}</a>
-    <button data-search aria-label={t('Search','शोधा')}><Search size={22}/></button>
-    <a href={url('saved')} aria-label={t('Saved dishes','जपलेले पदार्थ')} aria-current={route==='saved'?'page':undefined}><Bookmark size={21}/></a>
+    <button data-search aria-haspopup="dialog" aria-keyshortcuts="/" aria-label={t('Search','शोधा')}><Search size={22}/></button>
+    <SavedLink {lang} current={route==='saved'}/>
     <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','मेनू')}><Menu/><X/></button>
   </div>
 </div>
@@ -52,14 +59,18 @@ const other = local(i?'en':'mr').url(route)
 <script>
 const menu=document.querySelector<HTMLButtonElement>('#menu')!
 const nav=document.querySelector<HTMLElement>('#nav')!
+// Keyboard shortcuts and keyboard-driven state changes are immediate.
+document.addEventListener('pointerdown',()=>document.documentElement.dataset.pointer='',true)
+document.addEventListener('keydown',()=>delete document.documentElement.dataset.pointer,true)
 function closeNav(){
   menu.setAttribute('aria-expanded','false')
 }
 menu.onclick=()=>{
   if(menu.getAttribute('aria-expanded')==='true')return closeNav()
   menu.setAttribute('aria-expanded','true')
-  nav.querySelector('a')?.focus()
+  nav.querySelector('a')?.focus({preventScroll:true})
 }
+matchMedia('(max-width:1000px)').addEventListener('change',closeNav)
 function dismissOutside(event:Event){
   const target=event.target
   if(target instanceof Node&&!nav.contains(target)&&!menu.contains(target))closeNav()

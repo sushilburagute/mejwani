@@ -1,10 +1,11 @@
 ---
 import { local, type Lang } from '../lib/catalog'
+import { ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react'
 interface Props {lang:Lang, sources:[string,string][]}
 const {lang,sources}=Astro.props
 const {t}=local(lang)
 ---
 <details class="sources" data-pagefind-ignore>
-<summary>{t('Sources & further reading','संदर्भ आणि अधिक वाचन')} ({sources.length.toLocaleString(lang)})</summary>
-{sources.map(([label,href])=><a href={href}>{label} ↗</a>)}
+<summary><BookOpen size={19}/>{t('Sources & further reading','संदर्भ आणि अधिक वाचन')} ({sources.length.toLocaleString(lang)})<ChevronDown size={18}/></summary>
+{sources.map(([label,href])=><a href={href}>{label} <ArrowUpRight size={16}/></a>)}
 </details>

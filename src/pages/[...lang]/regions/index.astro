@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
+import { ArrowRight } from 'lucide-react'
 import Regions from '../../../components/Regions.astro'
 import { locales, local, catalog } from '../../../lib/catalog'
 import { communities } from '../../../lib/communities'
@@ -13,6 +14,6 @@ const groups=communities(await catalog())
 <Regions lang={lang} full/>
 <section class="wrap collection">
   <h2>{t('Community traditions','समुदायांच्या खाद्यपरंपरा')}</h2>
-  <div class="tags">{groups.map(c=><a class="chip" href={url('communities/'+c.id)}>{c.name[i]} →</a>)}</div>
+  <div class="tags">{groups.map(c=><a class="chip" href={url('communities/'+c.id)}>{c.name[i]} <ArrowRight size={16}/></a>)}</div>
 </section>
 </Shell>

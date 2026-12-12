@@ -30,7 +30,7 @@ const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes
       <div class="kicker" lang="mr"><Ornament/>महाराष्ट्राची खाद्यसंस्कृती<Ornament/></div>
       <h1><span>{t('The flavours of','चव आपल्या')}</span>{t('Maharashtra','महाराष्ट्राची')}</h1>
       <p>{t('Recipes, stories and food traditions from the Konkan coast to the plains of Vidarbha.','कोकणच्या किनाऱ्यापासून विदर्भाच्या पठारापर्यंतच्या पाककृती, त्यांच्या गोष्टी आणि परंपरा.')}</p>
-      <button data-search class="search-trigger"><Search size={22}/>{t('Search dishes, ingredients, regions…','पदार्थ, जिन्नस, प्रदेश शोधा…')}<kbd>/</kbd></button>
+      <button data-search aria-haspopup="dialog" class="search-trigger"><Search size={22}/>{t('Search dishes, ingredients, regions…','पदार्थ, जिन्नस, प्रदेश शोधा…')}<kbd aria-hidden="true">/</kbd></button>
       <div class="tastes">
         <span>{t('Try','चाखून पाहा')}</span>
         {suggestions.map(d=><a href={url('dishes/'+d.id)}>{d.name[i]}</a>)}
@@ -38,6 +38,7 @@ const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes
     </div>
     <a class="arch" href={url('dishes/'+cover.id)} aria-label={cover.name[i]+t(' recipe',' पाककृती')}>
       <Arch image={cover.image!} alt={coverAlt}/>
+      <span class="cover-link">{cover.name[i]} <ArrowRight size={17}/></span>
     </a>
   </div>
 </section>

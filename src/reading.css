@@ -31,8 +31,13 @@
 .feature h1 small:lang(mr),.ingredient h1 small:lang(mr){font-size:clamp(24px,2.1vw,32px)}
 .feature h1 small:lang(en),.ingredient h1 small:lang(en){font-size:clamp(26px,2.4vw,36px)}
 .lead{font-size:clamp(18px,1.4vw,23px);line-height:1.6;margin-bottom:24px}
-.sources{margin-block:20px;border-block:1px solid var(--edge);padding:16px 0}
-.sources summary{cursor:pointer;font-weight:600}
+.sources{margin-block:20px;border-block:1px solid var(--edge)}
+.sources summary{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--green)}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary svg:last-child{margin-left:auto}
+.sources[open] summary svg:last-child{transform:rotate(180deg)}
+.sources a svg{display:inline;vertical-align:middle}
+.sources a:last-child{margin-bottom:16px}
 .sources a{color:var(--red);display:block;text-decoration:underline;text-underline-offset:3px;margin-top:10px;overflow-wrap:anywhere}
 .places{gap:8px 20px}
 .facts{display:grid;grid-template-columns:repeat(4,max-content);gap:12px clamp(14px,1.5vw,22px);font-size:16px}

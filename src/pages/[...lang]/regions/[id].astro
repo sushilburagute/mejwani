@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
+import { Map } from 'lucide-react'
 import GraphLink from '../../../components/GraphLink.astro'
 import DishList from '../../../components/DishList'
 import Sources from '../../../components/Sources.astro'
@@ -17,7 +18,7 @@ const dishes=(await catalog()).filter(d=>d.data.regions.includes(r.id))
 <section class="wrap page">
 <div class="feature" data-pagefind-body>
   <div>
-    <a class="text-link" href={url('map')+'#'+r.id}>{t('View on food map','नकाशावर पाहा')} ↗</a>
+    <a class="text-link" href={url('map')+'#'+r.id}><Map size={18}/>{t('View on food map','नकाशावर पाहा')}</a>
     <h1>{r.name[i]} <small lang={i?'en':'mr'}>{r.name[1-i]}</small></h1>
     <p class="lead">{r.description[i]}</p>
     <h3>{r.id==='mumbai'?t('Historically grown','पूर्वीची पिके'):t('Regional crops','भागातील पिके')}</h3>

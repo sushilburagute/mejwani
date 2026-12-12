@@ -1,0 +1,84 @@
+---
+import { Bookmark, BookmarkCheck, BookmarkMinus, Undo2, CircleAlert, X } from 'lucide-react'
+import { local, type Lang } from '../lib/catalog'
+interface Props { lang:Lang, current:boolean }
+const {lang,current}=Astro.props
+const {url,t}=local(lang)
+---
+<a href={url('saved')} id="saved-link" aria-current={current?'page':undefined}>
+  <Bookmark size={21}/><span class="sr-only">{t('Saved dishes','जपलेले पदार्थ')}</span>
+  <span class="saved-count" hidden></span>
+</a>
+<span class="sr-only" id="save-status" role="status" aria-atomic="true"></span>
+<div id="save-notice" inert data-pagefind-ignore>
+  <BookmarkCheck size={21}/><BookmarkMinus size={21}/><CircleAlert size={21}/>
+  <span class="notice-copy" aria-hidden="true"></span>
+  {!current&&<a href={url('saved')}>{t('View','पाहा')}</a>}
+  <button class="undo"><Undo2 size={17}/>{t('Undo','पूर्ववत करा')}</button>
+  <button class="dismiss" aria-label={t('Dismiss','बंद करा')}><X size={18}/></button>
+</div>
+<script>
+  import { savedIds, setSaved, subscribe, type SaveChange } from '../lib/saved'
+  const mr=document.documentElement.lang==='mr'
+  const onSavedPage=!!document.querySelector('#saved-link[aria-current]')
+  const count=document.querySelector<HTMLElement>('.saved-count')!
+  const notice=document.querySelector<HTMLElement>('#save-notice')!
+  const undo=notice.querySelector<HTMLButtonElement>('.undo')!
+  const status=document.getElementById('save-status')!
+  const updateCount=()=>{
+    const size=savedIds().size
+    count.hidden=!size
+    count.textContent=size.toLocaleString(mr?'mr':'en')
+  }
+  subscribe(updateCount)
+  updateCount()
+  let timer:number
+  let source:HTMLElement|null|undefined
+  function dismiss(){
+    clearTimeout(timer)
+    if(notice.contains(document.activeElement)){
+      const target=source?.isConnected?source:document.querySelector<HTMLElement>('.empty a, .dish-grid .save')
+      target?.focus()
+    }
+    notice.inert=true
+  }
+  function schedule(){
+    clearTimeout(timer)
+    if(!notice.inert&&!notice.matches(':focus-within'))timer=window.setTimeout(dismiss,6000)
+  }
+  notice.onpointerenter=()=>clearTimeout(timer)
+  notice.onpointerleave=schedule
+  notice.addEventListener('focusin',()=>clearTimeout(timer))
+  notice.addEventListener('focusout',()=>queueMicrotask(schedule))
+  notice.onkeydown=e=>{if(e.key==='Escape')dismiss()}
+  notice.querySelector<HTMLButtonElement>('.dismiss')!.onclick=dismiss
+  window.addEventListener('pageshow',dismiss)
+  window.addEventListener('dishsaved',event=>{
+    const {id,name,saved,failed}=(event as CustomEvent<SaveChange>).detail
+    const selector=`[data-save="${id}"]`
+    const button=document.querySelector<HTMLButtonElement>(selector)
+    if(button)source=button
+    if(!failed&&!saved&&onSavedPage){
+      const row=button?.closest('article')
+      source=(row?.nextElementSibling??row?.previousElementSibling)?.querySelector<HTMLButtonElement>('.save')
+    }
+    notice.dataset.state=failed?'error':saved?'saved':'removed'
+    const message=failed?(mr?'ब्राउझरमध्ये बदल जपता आला नाही.':'Couldn’t update saved dishes in this browser.')
+      :saved?(mr?name+' जपले.':name+' saved.'):(mr?name+' काढले.':name+' removed.')
+    notice.querySelector('.notice-copy')!.textContent=message
+    notice.inert=false
+    status.textContent=message
+    undo.onclick=()=>{
+      notice.inert=true
+      setSaved(id,name,true)
+      requestAnimationFrame(()=>{
+        source=document.querySelector<HTMLButtonElement>(selector)??source
+        source?.focus()
+      })
+    }
+    if(!failed&&!saved&&onSavedPage&&!document.documentElement.hasAttribute('data-pointer')){
+      undo.focus({preventScroll:true})
+    }
+    schedule()
+  })
+</script>

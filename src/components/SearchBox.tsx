@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Search, X, Sprout, UsersRound, ArrowUpRight } from 'lucide-react'
+import { Search, X, ArrowRight, SearchX } from 'lucide-react'
+import { entryIcon, icons } from '../lib/icons'
 import type { Lang } from '../lib/catalog'
 import { thumbnail } from '../lib/display'
 import { findEntries, type Entry, type Kind } from '../lib/search'
@@ -34,7 +35,7 @@ export default function SearchBox({lang}:{lang:Lang}){
     const el=input.current!
     if(document.activeElement===el){setValue(el.value);void load()}
     const dialog=el.closest('dialog')!
-    const clear=()=>setValue('')
+    const clear=()=>{if(!dialog.open)setValue('')}
     dialog.addEventListener('close',clear)
     return ()=>dialog.removeEventListener('close',clear)
   },[])
@@ -58,7 +59,21 @@ export default function SearchBox({lang}:{lang:Lang}){
 
   const results=findEntries(entries,q,matches)
   const groups=[...new Set(results.map(row=>row.kind))]
+  function reset(){
+    setValue('')
+    input.current?.focus()
+  }
   return <div className="finder" onKeyDown={e=>{
+    if(e.nativeEvent.isComposing)return
+    if(e.key==='Escape'){
+      e.preventDefault()
+      e.currentTarget.closest('dialog')?.close()
+      return
+    }
+    if(e.key==='Enter'&&e.target===input.current&&q){
+      e.currentTarget.querySelector<HTMLAnchorElement>('.results a')?.click()
+      return
+    }
     if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return
     const links=Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('.results a'))
     if(!links.length)return
@@ -69,29 +84,44 @@ export default function SearchBox({lang}:{lang:Lang}){
     if(target===-2)links.at(-1)?.focus()
     else (links[target]??input.current)?.focus()
   }}>
-    <div className="flex gap-3 items-center"><Search/>
-      <input ref={input} onFocus={load} aria-label={i?'शोधा':'Search'} type="search" placeholder={i?'मेजवानीत शोधा…':'Search Mejwani…'} value={value} onChange={e=>setValue(e.target.value)}/>
+    <div className="finder-bar"><Search size={22}/>
+      <input ref={input} onFocus={load} aria-label={i?'शोधा':'Search'} type="search" enterKeyHint="go" placeholder={i?'मेजवानीत शोधा…':'Search Mejwani…'} value={value} onChange={e=>setValue(e.target.value)}/>
+      {value&&<button className="clear-query" aria-label={i?'शोध पुसा':'Clear search'} onClick={reset}>{i?'पुसा':'Clear'}</button>}
       <button aria-label={i?'बंद करा':'Close'} onClick={e=>e.currentTarget.closest('dialog')?.close()}><X/></button>
     </div>
+    <div role="status" className="sr-only">{failed?(i?'शोध उपलब्ध नाही':'Search unavailable')
+      :!entries.length||(!results.length&&pending)?(i?'शोधत आहोत…':'Searching…')
+      :results.length.toLocaleString(lang)+' '+(i?'निकाल':'results')}</div>
     <div className="results" key={q}>
-      <div role="status">
-        {failed?<button className="text-link" onClick={load}>{i?'शोध पुन्हा सुरू करा':'Retry loading search'}</button>
-        :!entries.length||(!results.length&&pending)?(i?'शोधत आहोत…':'Searching…')
-        :!results.length?(i?'काही सापडले नाही.':'No matches found.')
-        :<span className="sr-only">{results.length.toLocaleString(lang)} {i?'निकाल':'results'}</span>}
-      </div>
-      {groups.map(kind=><section key={kind}>
-        <h3>{labels[kind]}</h3>
-        {results.filter(d=>d.kind===kind).map(d=><a key={d.path} href={root+d.path+'/'}>
+      {failed?<button className="text-link" onClick={load}>{i?'शोध पुन्हा सुरू करा':'Retry loading search'}</button>
+        :!entries.length||(!results.length&&pending)?<p>{i?'शोधत आहोत…':'Searching…'}</p>
+        :!results.length?<div className="no-matches">
+          <SearchX size={30}/><h3>{i?'काही सापडले नाही.':'No matches found'}</h3>
+          <p>{i?'पदार्थाचे किंवा जिनसाचे नाव मराठीत किंवा इंग्रजीत लिहा.':'Try a dish or ingredient in English or Marathi.'}</p>
+          <button className="text-link" onClick={reset}>{i?'सुचवलेले पर्याय पाहा':'Show suggestions'}</button>
+        </div>:null}
+      {groups.map(kind=>{
+        const GroupIcon=icons[kind]
+        const rows=results.filter(d=>d.kind===kind)
+        return <section key={kind}>
+        <h3><GroupIcon size={17}/>{labels[kind]}{q&&<span>{rows.length.toLocaleString(lang)}</span>}</h3>
+        {rows.map(d=>{
+          const Icon=entryIcon(d.path)
+          return <a key={d.path} href={root+d.path+'/'} data-default={q&&d===results[0]?true:undefined}>
           <span className="result-art" aria-hidden="true">
             {d.image?<img src={thumbnail(d.image,128)} width="54" height="50" alt="" loading="lazy"/>:
               d.kind==='dishes'?<span className="illustration" data-art={d.path.split('/')[1]}/>:
-              d.kind==='ingredients'?<Sprout size={22}/>:<UsersRound size={22}/>}
+              <Icon size={22}/>}
           </span>
           <span>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></span>
-          <ArrowUpRight size={18}/>
-        </a>)}
-      </section>)}
+          <ArrowRight size={18}/>
+        </a>})}
+      </section>})}
+    </div>
+    <div className="finder-keys" aria-hidden="true">
+      {results.length>0&&<span><kbd>↑</kbd><kbd>↓</kbd>{i?'निवडा':'Navigate'}</span>}
+      {results.length>0&&<span className="open-key"><kbd>Enter</kbd>{i?'उघडा':'Open'}</span>}
+      <span><kbd>Esc</kbd>{i?'बंद करा':'Close'}</span>
     </div>
   </div>
 }
