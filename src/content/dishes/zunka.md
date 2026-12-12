@@ -19,9 +19,9 @@ ingredients:
   - ["salt","½ tsp salt, to taste","चवीनुसार साधारण अर्धा लहान चमचा मीठ"]
   - ["coriander","2 tbsp chopped coriander leaves","२ मोठे चमचे चिरलेली कोथिंबीर"]
 steps:
-  - ["Heat the oil in a wide pan. Let the mustard pop, then add cumin and chopped garlic. Stir in the onion and cook until the edges turn gold.","रुंद कढईत तेल तापवा. मोहरी तडतडली की जिरे व चिरलेला लसूण घाला. कांदा घालून कडा सोनेरी होईपर्यंत परता."]
-  - ["Lower the heat. Add chilli powder, salt and besan. Keep stirring for 3–4 minutes until the flour smells nutty.","आच कमी करा. तिखट, मीठ व बेसन घालून खमंग वास येईपर्यंत तीन ते चार मिनिटे सतत परता."]
-  - ["Sprinkle in hot water a spoonful at a time, stirring until you have damp clumps. Cover and steam on low for 8 minutes. Break up the clumps and finish with coriander.","चमच्याने गरम पाणी शिंपडत ढवळा. ओलसर गुठळ्या झाल्या की झाकण ठेवून मंद आचेवर आठ मिनिटे वाफ द्या. झुणका मोकळा करून कोथिंबीर घाला."]
+  - ["Heat the oil in a wide pan. Let the mustard pop, then add cumin and chopped garlic. Stir in the onion and cook until the edges turn gold.","रुंद कढईत तेल तापवा. मोहरी तडतडली की जिरे व चिरलेला लसूण घाला. कांदा घालून कडा सोनेरी होईपर्यंत परता.",["oil","garlic","onion"]]
+  - ["Lower the heat. Add chilli powder, salt and besan. Keep stirring for 3–4 minutes until the flour smells nutty.","आच कमी करा. तिखट, मीठ व बेसन घालून खमंग वास येईपर्यंत तीन ते चार मिनिटे सतत परता.",["chilli-powder","salt","chickpea-flour"]]
+  - ["Sprinkle in hot water a spoonful at a time, stirring until you have damp clumps. Cover and steam on low for 8 minutes. Break up the clumps and finish with coriander.","चमच्याने गरम पाणी शिंपडत ढवळा. ओलसर गुठळ्या झाल्या की झाकण ठेवून मंद आचेवर आठ मिनिटे वाफ द्या. झुणका मोकळा करून कोथिंबीर घाला.",["water","coriander"]]
 sources:
   - ["Amravati District Gazetteer · Food","https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/AMRAVATI/people_food.html"]
   - ["Beed District Gazetteer · Food and dress","https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Beed/people_muslims.html"]

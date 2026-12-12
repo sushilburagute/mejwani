@@ -6,6 +6,7 @@ import Regions from '../../components/Regions.astro'
 import Ornament from '../../components/Ornament.astro'
 import { locales, local, catalog, summary } from '../../lib/catalog'
 import { Save } from '../../components/DishList'
+import { menu } from '../../lib/categories'
 import '../../home.css'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
@@ -13,8 +14,10 @@ const {t,url,i,num}=local(lang)
 const dishes=await catalog()
 const [lead,...picks]=['misal-pav','ukadiche-modak','solkadhi','puran-poli'].map(id=>summary(dishes.find(d=>d.id===id)!))
 const other=i?'en':'mr'
+const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes.find(d=>d.id===id)!))
 ---
-<Shell lang={lang} title={t('The flavours of Maharashtra','महाराष्ट्राची खाद्यसंस्कृती')}>
+<Shell lang={lang} title={t('Maharashtrian recipes & food traditions','महाराष्ट्राची खाद्यसंस्कृती आणि पाककृती')}
+  description={t('Explore Maharashtrian cooking in English and Marathi. Follow recipes, trace their history and discover the crops and communities of each region.','महाराष्ट्रातील पारंपरिक पदार्थ, त्यांच्या पाककृती आणि त्यामागच्या गोष्टी मराठी व इंग्रजीत वाचा. नकाशावरून प्रत्येक प्रदेशाची पिके आणि खाद्यसंस्कृती जाणून घ्या.')}>
 <section class="hero">
   <div class="wrap spread">
     <div class="intro">
@@ -22,14 +25,27 @@ const other=i?'en':'mr'
       <h1><span>{t('The flavours of','चव आपल्या')}</span>{t('Maharashtra','महाराष्ट्राची')}</h1>
       <p>{t('Recipes, stories and food traditions from the Konkan coast to the plains of Vidarbha.','कोकणच्या किनाऱ्यापासून विदर्भाच्या पठारापर्यंतच्या पाककृती, त्यांच्या गोष्टी आणि परंपरा.')}</p>
       <button data-search class="search-trigger"><Search size={22}/>{t('Search dishes, ingredients, regions…','पदार्थ, जिन्नस, प्रदेश शोधा…')}<kbd>/</kbd></button>
+      <div class="tastes">
+        <span>{t('Try','चाखून पाहा')}</span>
+        {suggestions.map(d=><a href={url('dishes/'+d.id)}>{d.name[i]}</a>)}
+      </div>
     </div>
     <Arch/>
+  </div>
+</section>
+<section class="menu-strip" aria-label={t('Browse by category','प्रकारानुसार शोधा')}>
+  <div class="wrap menu-items">
+    {Object.entries({...menu,all:['All dishes','सर्व पदार्थ']}).map(([key,name])=>
+      <a href={url('dishes')+(key==='all'?'':'?category='+key)}>
+        <img src={'/illustrations/menu.svg#'+key} alt="" width="100" height="72"/>
+        <span>{name[i]}</span>
+      </a>)}
   </div>
 </section>
 <section class="wrap kitchen">
   <div class="section-heading">
     <h2>{t('From the kitchen','स्वयंपाकघरातून')}</h2>
-    <a href={url('dishes')}>{t('All dishes','सर्व पदार्थ')}<ArrowRight size={19}/></a>
+    <a href={url('regions')}>{t('Explore regions','प्रदेश पाहा')}<ArrowRight size={19}/></a>
   </div>
   <div class="selection">
     <article class="lead-dish">

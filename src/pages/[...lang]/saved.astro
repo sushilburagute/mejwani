@@ -7,7 +7,7 @@ const {lang}=Astro.props
 const {t}=local(lang)
 const title=t('Saved dishes','जपलेले पदार्थ')
 ---
-<Shell lang={lang} title={title}>
+<Shell lang={lang} title={title} description={t('Revisit the Maharashtrian recipes you bookmarked in this browser.','या ब्राउझरमध्ये तुम्ही जपलेल्या महाराष्ट्रीय पाककृती पुन्हा पाहा.')}>
 <section class="wrap page"><h1>{title}</h1>
 <DishList client:load lang={lang} items={(await catalog()).map(summary)} saved/>
 </section></Shell>

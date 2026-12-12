@@ -21,9 +21,9 @@ ingredients:
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["water","2 cups water","२ कप पाणी"]
 steps:
-  - ["Rub the fish with turmeric and half the salt. Cover and refrigerate while you prepare the masala.","माशांना हळद व निम्मे मीठ चोळा. मसाला तयार होईपर्यंत झाकून फ्रिजमध्ये ठेवा."]
-  - ["Soften half the onion in 1 tbsp oil. Add coconut and toast until lightly golden. Cool, then grind with garlic, ginger, Malvani masala and ½ cup water until smooth.","१ मोठा चमचा तेलात निम्मा कांदा मऊ परता. खोबरे घालून हलके सोनेरी भाजा. गार झाल्यावर लसूण, आले, मालवणी मसाला आणि अर्धा कप पाणी घालून बारीक वाटा."]
-  - ["In a wide pan fry the rest of the onion in the remaining oil. Stir in the paste and cook for 3 minutes. Add the remaining water, salt and kokum. Simmer for 5 minutes.","रुंद पातेल्यात उरलेल्या तेलात उरलेला कांदा परता. वाटण घालून ३ मिनिटे परता. उरलेले पाणी, मीठ आणि आमसुले घालून ५ मिनिटे उकळा."]
+  - ["Rub the fish with turmeric and half the salt. Cover and refrigerate while you prepare the masala.","माशांना हळद व निम्मे मीठ चोळा. मसाला तयार होईपर्यंत झाकून फ्रिजमध्ये ठेवा.",["fish","turmeric"]]
+  - ["Soften half the onion in 1 tbsp oil. Add coconut and toast until lightly golden. Cool, then grind with garlic, ginger, Malvani masala and ½ cup water until smooth.","१ मोठा चमचा तेलात निम्मा कांदा मऊ परता. खोबरे घालून हलके सोनेरी भाजा. गार झाल्यावर लसूण, आले, मालवणी मसाला आणि अर्धा कप पाणी घालून बारीक वाटा.",["coconut","garlic","malvani-masala"]]
+  - ["In a wide pan fry the rest of the onion in the remaining oil. Stir in the paste and cook for 3 minutes. Add the remaining water, salt and kokum. Simmer for 5 minutes.","रुंद पातेल्यात उरलेल्या तेलात उरलेला कांदा परता. वाटण घालून ३ मिनिटे परता. उरलेले पाणी, मीठ आणि आमसुले घालून ५ मिनिटे उकळा.",["kokum"]]
   - ["Lay the steaks in a single layer and simmer gently for about 8–10 minutes, until the thickest part reaches 63°C. Swirl the pan instead of stirring to keep the fish intact.","तुकडे एकाच थरात ठेवून मंद आचेवर साधारण ८–१० मिनिटे शिजवा. सगळ्यात जाड भागाचे आतील तापमान ६३°से. झाले पाहिजे. तुकडे मोडू नयेत म्हणून चमच्याने ढवळण्याऐवजी पातेले हलके फिरवा."]
 sources:
   - ["Maharashtra Tourism · Kunkeshwar, Sindhudurg","https://maharashtratourism.gov.in/beach/kunkeshwar/"]

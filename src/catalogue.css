@@ -1,4 +1,4 @@
-.still{display:grid;place-items:center;aspect-ratio:1.4;background:#ede4d3;overflow:hidden;border-radius:4px}
+.still{display:grid;place-items:center;aspect-ratio:1.4;background:#ede4d3;overflow:hidden;border-radius:10px}
 .still img{width:100%;height:100%;object-fit:cover;min-height:0}
 .still[data-photo="pandhra-rassa"] img{object-position:50% 4%}
 .still[data-photo="tambda-rassa"] img{object-position:50% 40%}
@@ -16,7 +16,8 @@
 .filters label{position:relative;display:flex;align-items:center}
 .filters label>span,.score-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
 .filters label>svg{position:absolute;right:12px;pointer-events:none}
-.filters select{border-radius:4px;appearance:none;padding:9px 40px 9px 14px;color:var(--ink);min-height:44px;font-size:16px;width:100%;font-weight:500;text-overflow:ellipsis}
+.filters select{border-radius:9px;appearance:none;padding:9px 40px 9px 14px;color:var(--ink);background-color:#fffdf8;min-height:44px;font-size:16px;width:100%;font-weight:500;text-overflow:ellipsis}
+.filters select:has(option:checked:not([value=""])){background-color:#e7eee4;border-color:#6c846b;color:var(--green)}
 .filters select:lang(mr){font-size:18px}
 .filters select:hover{border-color:var(--green)}
 .match-count{margin-left:auto;display:flex;align-items:center;gap:18px;color:var(--muted)}

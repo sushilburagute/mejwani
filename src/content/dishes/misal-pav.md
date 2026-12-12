@@ -23,10 +23,10 @@ ingredients:
   - ["pav","8 pav rolls","८ पाव"]
   - ["water","4 cups water, plus a splash for grinding","४ कप पाणी व वाटायला आणखी थोडे पाणी"]
 steps:
-  - ["Simmer the sprouts in 4 cups water with turmeric and half the salt until tender throughout, about 20 minutes. Keep the liquid.","४ कप पाण्यात हळद व निम्मे मीठ घालून मटकी पूर्ण मऊ होईपर्यंत साधारण २० मिनिटे शिजवा. पाणी राखून ठेवा."]
-  - ["Toast the coconut until golden and set aside. Brown half the onions and the garlic in 1 tbsp oil, add tomato and soften. Cool and grind with the coconut and a splash of water.","खोबरे सोनेरी भाजून बाजूला काढा. १ मोठा चमचा तेलात निम्मा कांदा आणि लसूण खमंग परता. टोमॅटो घालून शिजवा. गार झाल्यावर खोबरे व थोडे पाणी घालून वाटा."]
-  - ["Fry this paste in the rest of the oil with goda masala and chilli powder until the oil separates. Stir in the beans, their broth and remaining salt. Bubble for 10 minutes.","उरलेल्या तेलात वाटण, गोडा मसाला व तिखट तेल सुटेपर्यंत परता. मटकी, तिचे पाणी आणि उरलेले मीठ घालून १० मिनिटे उकळा."]
-  - ["Divide the beans among bowls and pour over the broth. Scatter farsan and the reserved onion on top. Serve immediately with pav.","वाट्यांत मटकी घ्या. वर कट ओतून फरसाण आणि राखलेला कांदा घाला. पावाबरोबर लगेच वाढा."]
+  - ["Simmer the sprouts in 4 cups water with turmeric and half the salt until tender throughout, about 20 minutes. Keep the liquid.","४ कप पाण्यात हळद व निम्मे मीठ घालून मटकी पूर्ण मऊ होईपर्यंत साधारण २० मिनिटे शिजवा. पाणी राखून ठेवा.",["moth-bean","turmeric"]]
+  - ["Toast the coconut until golden and set aside. Brown half the onions and the garlic in 1 tbsp oil, add tomato and soften. Cool and grind with the coconut and a splash of water.","खोबरे सोनेरी भाजून बाजूला काढा. १ मोठा चमचा तेलात निम्मा कांदा आणि लसूण खमंग परता. टोमॅटो घालून शिजवा. गार झाल्यावर खोबरे व थोडे पाणी घालून वाटा.",["dry-coconut","garlic","tomato"]]
+  - ["Fry this paste in the rest of the oil with goda masala and chilli powder until the oil separates. Stir in the beans, their broth and remaining salt. Bubble for 10 minutes.","उरलेल्या तेलात वाटण, गोडा मसाला व तिखट तेल सुटेपर्यंत परता. मटकी, तिचे पाणी आणि उरलेले मीठ घालून १० मिनिटे उकळा.",["goda-masala","chilli-powder"]]
+  - ["Divide the beans among bowls and pour over the broth. Scatter farsan and the reserved onion on top. Serve immediately with pav.","वाट्यांत मटकी घ्या. वर कट ओतून फरसाण आणि राखलेला कांदा घाला. पावाबरोबर लगेच वाढा.",["farsan","pav"]]
 sources:
   - ["Maharashtra Tourism · Kolhapuri misal","https://maharashtratourism.gov.in/flavors-of-maharashtra/"]
   - ["The Indian Express · Inside Pune’s Vaidya Uphar Gruha","https://indianexpress.com/article/cities/pune/know-your-city-a-110-year-old-pune-eatery-refuses-to-change-with-the-times-but-keeps-drawing-hungry-crowds-8236906/lite/"]

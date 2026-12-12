@@ -1,11 +1,13 @@
 ---
 import { Bookmark, Menu, Search, X, Languages, Map } from 'lucide-react'
-import { local, type Lang } from '../lib/catalog'
+import { local } from '../lib/catalog'
 import SearchBox from '../components/SearchBox'
+import Seo from '../components/Seo.astro'
+import type { ComponentProps } from 'astro/types'
 import '../style.css'
 import '../reading.css'
-interface Props { lang:Lang, title:string, description?:string, cover?:string|null }
-const {lang,title,description,cover}=Astro.props
+type Props = Omit<ComponentProps<typeof Seo>, 'route'>
+const {lang}=Astro.props
 const {i,t,url}=local(lang)
 const route=Astro.url.pathname.replace(/^\/(mr\/)?/,'').replace(/\/$/,'')
 const links=[['dishes',t('Dishes','पदार्थ')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')]]
@@ -16,14 +18,9 @@ const other = local(i?'en':'mr').url(route)
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{title} · {t('Mejwani','मेजवानी')}</title>
-<meta name="description" content={description??t('Recipes, histories and regional food traditions of Maharashtra, in Marathi and English.','महाराष्ट्राच्या खाद्यपरंपरा, पदार्थांचा इतिहास आणि पाककृती. मराठी आणि इंग्रजीतून.')}/>
+<Seo {...Astro.props} route={route}/>
 <meta name="theme-color" content="#fcf8ef"/>
-<meta property="og:title" content={title}/>
-<meta property="og:image" content={cover??'/photos/hero.webp'}/>
 <link rel="icon" href="/mark.svg"/>
-<link rel="alternate" hreflang={i?'en':'mr'} href={other}/>
-<link rel="alternate" hreflang={lang} href={url(route)}/>
 {!route&&<link rel="preload" as="image" href="/photos/hero.webp"/>}
 </head>
 <body>
@@ -38,7 +35,7 @@ const other = local(i?'en':'mr').url(route)
   <div class="actions">
     <a href={other} id="locale" lang={i?'en':'mr'}><Languages size={19}/>{t('मराठी','English')}</a>
     <button data-search aria-label={t('Search','शोधा')}><Search size={22}/></button>
-    <a href={url('saved')} aria-label={t('Saved dishes','जपलेले पदार्थ')}><Bookmark size={21}/></a>
+    <a href={url('saved')} aria-label={t('Saved dishes','जपलेले पदार्थ')} aria-current={route==='saved'?'page':undefined}><Bookmark size={21}/></a>
     <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t('Menu','मेनू')}><Menu/><X/></button>
   </div>
 </div>
@@ -88,7 +85,7 @@ document.addEventListener('keydown',e=>{
     closeNav()
     menu.focus()
   }
-  if(e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA','SELECT'].includes((e.target as HTMLElement).tagName)){
+  if(e.key==='/'&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA','SELECT'].includes((e.target as HTMLElement).tagName)){
     e.preventDefault()
     search()
   }

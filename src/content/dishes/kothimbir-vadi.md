@@ -19,7 +19,7 @@ ingredients:
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["water","2–4 tbsp water, plus extra for steaming","२–४ मोठे चमचे पाणी व वाफवण्यासाठी आणखी पाणी"]
 steps:
-  - ["Mix the coriander, besan, chillies, garlic, sesame, turmeric and salt. Knead with 2–4 tbsp water, a spoon at a time, until the mixture holds together.","कोथिंबीर, बेसन, मिरची, लसूण, तीळ, हळद आणि मीठ मिसळा. थोडे थोडे करून २–४ मोठे चमचे पाणी घालून घट्ट मळा."]
+  - ["Mix the coriander, besan, chillies, garlic, sesame, turmeric and salt. Knead with 2–4 tbsp water, a spoon at a time, until the mixture holds together.","कोथिंबीर, बेसन, मिरची, लसूण, तीळ, हळद आणि मीठ मिसळा. थोडे थोडे करून २–४ मोठे चमचे पाणी घालून घट्ट मळा.",["coriander","chickpea-flour","sesame"]]
   - ["With oiled hands shape two logs about 4 cm across. Set on a greased steamer plate over boiling water. Steam for 18–20 minutes until a skewer comes out clean.","हाताला तेल लावून सुमारे ४ सेंमी व्यासाचे दोन लांबट उंडे करा. चाळणीला तेल लावून त्यात ठेवा. उकळत्या पाण्यावर १८–२० मिनिटे वाफवा. सुरी खुपसून पाहा, ती स्वच्छ बाहेर यावी."]
   - ["Cool for 10 minutes. Slice into 1 cm rounds and shallow-fry in the remaining oil for about 2 minutes per side.","१० मिनिटे निवू द्या. १ सेंमी जाड वड्या कापून उरलेल्या तेलात प्रत्येक बाजू सुमारे २ मिनिटे खरपूस भाजा."]
 sources:

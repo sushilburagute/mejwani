@@ -19,7 +19,7 @@ ingredients:
   - ["oil","1½ tbsp oil","दीड मोठा चमचा तेल"]
   - ["water","About ½ cup water","साधारण अर्धा कप पाणी"]
 steps:
-  - ["Rub the onion, coriander, spices and salt into the bhajani. Work in about ½ cup water gradually to make a soft dough. Divide in two.","भाजणीत कांदा, कोथिंबीर, मसाले व मीठ चोळून घ्या. थोडे थोडे करून साधारण अर्धा कप पाणी घाला. मऊ पीठ मळून दोन गोळे करा."]
+  - ["Rub the onion, coriander, spices and salt into the bhajani. Work in about ½ cup water gradually to make a soft dough. Divide in two.","भाजणीत कांदा, कोथिंबीर, मसाले व मीठ चोळून घ्या. थोडे थोडे करून साधारण अर्धा कप पाणी घाला. मऊ पीठ मळून दोन गोळे करा.",["bhajani","onion","coriander"]]
   - ["On a damp cloth pat each ball into a disc about 5 mm thick. Pierce four holes with a wet finger. Turn onto a warm greased griddle and peel away the cloth.","ओल्या फडक्यावर प्रत्येक गोळा साधारण ५ मिमी जाड थापा. ओल्या बोटाने चार भोके पाडा. तेल लावलेल्या कोमट तव्यावर थालीपीठ उलटे घालून फडके काढा."]
   - ["Drizzle oil around the edge and into the holes. Cover over medium heat for 3–4 minutes, then turn and crisp the other side for 2–3 minutes. Repeat.","भोकांत आणि कडेने तेल सोडा. मध्यम आचेवर झाकून ३–४ मिनिटे भाजा. उलटून दुसरी बाजू २–३ मिनिटे खरपूस भाजा. तसेच दुसरे थालीपीठ करा."]
 sources:

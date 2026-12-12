@@ -1,5 +1,8 @@
 ---
-import { Clock3, UsersRound, Flame, ChefHat } from 'lucide-react'
+import { Clock3, UsersRound, Flame, ChefHat, ArrowDown, Printer, MapPin } from 'lucide-react'
+import CookGuide from '../../../components/CookGuide.astro'
+import Ornament from '../../../components/Ornament.astro'
+import '../../../cooking.css'
 import Shell from '../../../layouts/Shell.astro'
 import DishList, { Save } from '../../../components/DishList'
 import Sources from '../../../components/Sources.astro'
@@ -18,20 +21,13 @@ const story=dish.body!.split('<!-- mr -->')[i].trim()
 const image=photo(id)
 const caption=photoCaptions[id]?.[i]
 const more=related(dish,await catalog()).map(summary)
-const recipe={
-  '@context':'https://schema.org','@type':'Recipe',name:d.name[i],alternateName:d.name[1-i],
-  description:d.intro[i],recipeCuisine:'Maharashtrian',recipeCategory:d.category,inLanguage:lang,
-  image:image??undefined,totalTime:'PT'+d.minutes+'M',recipeYield:String(d.servings),
-  recipeIngredient:d.ingredients.map(c=>c[i+1]),recipeInstructions:d.steps.map(s=>({'@type':'HowToStep',text:s[i]})),
-  citation:d.sources.map(s=>s[1])
-}
 ---
-<Shell lang={lang} title={d.name[i]} description={d.intro[i]} cover={image}>
-<script type="application/ld+json" set:html={JSON.stringify(recipe).replaceAll('<','\\u003c')}/>
+<Shell lang={lang} title={d.name[i]+t(' recipe & history',' – पाककृती आणि इतिहास')}
+  description={d.intro[i]} cover={image} coverAlt={caption??d.name[i]} recipe={dish}>
 <article class="wrap page recipe" data-pagefind-body>
   <div class="feature">
     <div>
-      <div class="places">{d.regions.map(key=><a class="text-link" href={url('regions/'+key)}>{region(key).name[i]}</a>)}</div>
+      <div class="places"><MapPin size={18}/>{d.regions.map(key=><a class="text-link" href={url('regions/'+key)}>{region(key).name[i]}</a>)}</div>
       <h1>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></h1>
       <p class="lead">{d.intro[i]}</p>
       <div class="facts">
@@ -40,7 +36,11 @@ const recipe={
         <span><Flame/>{t('Spice','तिखटपणा')} {num(d.spice)}/{num(5)}</span>
         <span><ChefHat/>{t('Ease','सोपेपणा')} {num(d.ease)}/{num(5)}</span>
       </div>
-      <div class="controls"><a href="#method" class="primary">{t('Jump to recipe','पाककृती पाहा')} ↓</a><Save client:load id={id} name={d.name[i]} lang={lang}/></div>
+      <div class="controls">
+        <CookGuide lang={lang} name={d.name[i]} servings={d.servings}/>
+        <a href="#method" class="jump">{t('Recipe','पाककृती')} <ArrowDown size={17}/></a>
+        <Save client:load id={id} name={d.name[i]} lang={lang}/>
+      </div>
     </div>
     {image?<figure>
       <div class="still" data-photo={id}><img src={image} alt={caption?'':d.name[i]} fetchpriority="high"/></div>
@@ -51,19 +51,19 @@ const recipe={
     </figure>}
   </div>
   <div class="story">
-    <h2>{t('History & origins','इतिहास व परंपरा')}</h2>
+    <h2>{t('History & origins','इतिहास व परंपरा')} <Ornament/></h2>
     {story.split(/\r?\n\r?\n/).map(p=><p>{p.split('*').map((part,j)=>j%2?<em>{part}</em>:part)}</p>)}
     {d.communities.map(c=><a class="text-link" href={url('communities/'+communityId(c[0]))}>{t('Community','समुदाय')} · {c[i]} →</a>)}
     <Sources sources={d.sources} lang={lang}/>
   </div>
   <div class="method" id="method">
     <aside>
-      <h2>{t('Ingredients','साहित्य')}</h2>
-      <ul>{d.ingredients.map(c=><li><a href={url('ingredients/'+c[0])}>{c[i+1]}</a></li>)}</ul>
+      <h2>{t('Ingredients','साहित्य')} <button id="print" title={t('Print recipe','पाककृती छापा')} aria-label={t('Print recipe','पाककृती छापा')}><Printer size={20}/></button></h2>
+      <ul>{d.ingredients.map(c=><li><a data-item={c[0]} href={url('ingredients/'+c[0])}>{c[i+1]}</a></li>)}</ul>
     </aside>
     <div>
       <h2>{t('Method','कृती')}</h2>
-      <ol>{d.steps.map((s,n)=><li><span>{num(n+1)}</span>{s[i]}</li>)}</ol>
+      <ol>{d.steps.map((s,n)=><li><span>{num(n+1)}</span><div class="instruction" data-measures={s[2]?.join(' ')}>{s[i]}</div></li>)}</ol>
       <p class="note">{t('Time, ease and heat are editorial estimates. This version has not been kitchen-tested by Mejwani.','वेळ, सोपेपणा आणि तिखटपणा यांचे अंदाज दिले आहेत. मेजवानीने ही कृती प्रत्यक्ष करून पाहिलेली नाही.')}</p>
     </div>
   </div>

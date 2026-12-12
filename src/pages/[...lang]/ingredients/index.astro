@@ -2,16 +2,40 @@
 import Shell from '../../../layouts/Shell.astro'
 import { locales, local, catalog } from '../../../lib/catalog'
 import { ingredients } from '../../../lib/ingredients'
+import { Search } from 'lucide-react'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
 const {i,t,url,num}=local(lang)
 const title=t('Ingredients & crops','जिन्नस आणि पिके')
 const all=ingredients(await catalog()).sort((a,b)=>a.name[i].localeCompare(b.name[i],lang))
 ---
-<Shell lang={lang} title={title}>
-<section class="wrap page"><h1>{title}</h1>
+<Shell lang={lang} title={t('Maharashtrian ingredients & crops','महाराष्ट्रातील जिन्नस आणि पिके')}
+  description={t('Look up Marathi and English ingredient names. Follow grains, spices and other crops from the regions where they grow to the dishes that use them.','जिन्नसांची मराठी आणि इंग्रजी नावे शोधा. धान्ये, मसाले आणि इतर पिके कुठे पिकतात आणि कोणत्या पदार्थांत वापरतात हे पाहा.')}>
+<section class="wrap page">
+<div class="pantry-head">
+  <h1>{title}</h1>
+  <label hidden><Search size={20}/><input type="search" aria-label={t('Filter ingredients','जिन्नस शोधा')} placeholder={t('Find an ingredient…','जिन्नस शोधा…')}/></label>
+</div>
+<p hidden role="status">{t('No matching ingredients. Try the Marathi or English name.','हा जिन्नस सापडला नाही. मराठी किंवा इंग्रजी नाव वापरून पाहा.')}</p>
 <div class="glossary">{all.map(item=><a href={url('ingredients/'+item.id)}>
   <span>{item.name[i]}<small lang={i?'en':'mr'}>{item.name[1-i]}</small></span>
   <small>{item.dishes.length?num(item.dishes.length)+' '+t(item.dishes.length===1?'dish':'dishes','पदार्थ'):t('Crop','पीक')}</small>
 </a>)}</div>
 </section></Shell>
+<script>
+const box=document.querySelector<HTMLInputElement>('.pantry-head input')!
+const empty=document.querySelector<HTMLElement>('.pantry-head + p')!
+const rows=[...document.querySelectorAll<HTMLAnchorElement>('.glossary a')]
+box.parentElement!.hidden=false
+function filter(){
+  const term=box.value.trim().normalize().toLowerCase()
+  let matches=0
+  for(const row of rows){
+    row.hidden=!row.firstElementChild!.textContent!.normalize().toLowerCase().includes(term)
+    if(!row.hidden)matches++
+  }
+  empty.hidden=matches>0
+}
+box.addEventListener('input',filter)
+window.addEventListener('pageshow',filter)
+</script>

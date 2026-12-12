@@ -26,10 +26,10 @@ ingredients:
   - ["lemon","½ lemon","अर्धे लिंबू"]
   - ["shev","3 tbsp fine shev","३ मोठे चमचे बारीक शेव"]
 steps:
-  - ["Brown one onion in half the oil. Cook the tomato, ginger and garlic with it until pulpy. Stir in the Varhadi masala and chilli powder.","अर्ध्या तेलात एक कांदा खरपूस परता. टोमॅटो व आले लसूण वाटण घालून मऊ होईपर्यंत शिजवा. वऱ्हाडी मसाला व तिखट मिसळा."]
-  - ["Add the chickpeas, water and half the salt. Crush a spoonful of chickpeas against the pan and simmer for 15 minutes. Keep this tarri loose.","चणे, पाणी व अर्धे मीठ घाला. डावाने थोडे चणे चुरून पंधरा मिनिटे उकळा. तर्री पातळ ठेवा."]
-  - ["Rinse and drain the pohe. In another pan, pop mustard seeds in the remaining oil. Fry the peanuts until golden, add curry leaves and soften the second onion.","पोहे धुऊन निथळा. दुसऱ्या कढईत उरलेल्या तेलात मोहरी तडतडू द्या. शेंगदाणे सोनेरी तळा. कढीपत्ता व दुसरा कांदा घालून मऊ होईपर्यंत परता."]
-  - ["Fold in turmeric, pohe and the rest of the salt. Cover for 3 minutes on low heat. Squeeze over the lemon, spoon the tarri onto each portion and scatter shev on top.","हळद, पोहे व उरलेले मीठ हलकेच मिसळा. मंद आचेवर झाकून तीन मिनिटे वाफ द्या. लिंबू पिळा. वाढताना प्रत्येक बशीत पोह्यांवर तर्री व शेव घाला."]
+  - ["Brown one onion in half the oil. Cook the tomato, ginger and garlic with it until pulpy. Stir in the Varhadi masala and chilli powder.","अर्ध्या तेलात एक कांदा खरपूस परता. टोमॅटो व आले लसूण वाटण घालून मऊ होईपर्यंत शिजवा. वऱ्हाडी मसाला व तिखट मिसळा.",["tomato","varhadi-masala","chilli-powder"]]
+  - ["Add the chickpeas, water and half the salt. Crush a spoonful of chickpeas against the pan and simmer for 15 minutes. Keep this tarri loose.","चणे, पाणी व अर्धे मीठ घाला. डावाने थोडे चणे चुरून पंधरा मिनिटे उकळा. तर्री पातळ ठेवा.",["chickpea","water"]]
+  - ["Rinse and drain the pohe. In another pan, pop mustard seeds in the remaining oil. Fry the peanuts until golden, add curry leaves and soften the second onion.","पोहे धुऊन निथळा. दुसऱ्या कढईत उरलेल्या तेलात मोहरी तडतडू द्या. शेंगदाणे सोनेरी तळा. कढीपत्ता व दुसरा कांदा घालून मऊ होईपर्यंत परता.",["flattened-rice","peanut","curry-leaves"]]
+  - ["Fold in turmeric, pohe and the rest of the salt. Cover for 3 minutes on low heat. Squeeze over the lemon, spoon the tarri onto each portion and scatter shev on top.","हळद, पोहे व उरलेले मीठ हलकेच मिसळा. मंद आचेवर झाकून तीन मिनिटे वाफ द्या. लिंबू पिळा. वाढताना प्रत्येक बशीत पोह्यांवर तर्री व शेव घाला.",["turmeric","lemon","shev"]]
 sources:
   - ["The Times of India · The cult of Keshav","https://timesofindia.indiatimes.com/city/nagpur/The-cult-of-Keshav/articleshow/50789495.cms"]
   - ["Madhura’s Recipe · Tarri pohe","https://madhurasrecipe.com/snacks/tarri-pohe-marathi-recipe"]

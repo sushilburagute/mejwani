@@ -1,0 +1,77 @@
+---
+import { local, type Dish, type Lang } from '../lib/catalog'
+import { recipeSchema } from '../lib/recipeSchema'
+
+interface Props {
+  route:string
+  lang:Lang
+  title:string
+  description:string
+  cover?:string|null
+  coverAlt?:string
+  recipe?:Dish
+  collection?:Dish[]
+}
+const {route,lang,title,description,cover,coverAlt,recipe,collection}=Astro.props
+const {i,t,url}=local(lang)
+const brand=t('Mejwani','मेजवानी')
+const pageTitle=title+' · '+brand
+const absolute=(path:string)=>new URL(path,Astro.site).href
+const canonical=absolute(url(route))
+const alternate=(locale:Lang)=>absolute(local(locale).url(route))
+const image=absolute(cover??'/photos/hero.webp')
+const imageAlt=cover?(coverAlt??title):t('Homemade Maharashtrian thali','घरगुती महाराष्ट्रीय थाळी')
+const indexable=import.meta.env.INDEXABLE_BUILD && route!=='saved'
+const schemas:Record<string,unknown>[]=[]
+if(recipe) schemas.push(recipeSchema(recipe,lang,canonical))
+if(!route){
+  schemas.push({
+    '@type':'WebSite',url:absolute('/'),name:'Mejwani',alternateName:'मेजवानी',
+    inLanguage:['en','mr'],description
+  })
+}else if(route!=='saved'){
+  const trail=[{name:brand,item:absolute(url())}]
+  const [section,id]=route.split('/')
+  if(id){
+    const parent=section==='communities'?'regions':section
+    const name=parent==='regions'?t('Regions','प्रदेश'):parent==='dishes'?t('Dishes','पदार्थ'):t('Ingredients','जिन्नस')
+    trail.push({name,item:absolute(url(parent))})
+  }
+  trail.push({name:recipe?.data.name[i]??title,item:canonical})
+  schemas.push({
+    '@type':'BreadcrumbList',
+    itemListElement:trail.map((crumb,n)=>({'@type':'ListItem',position:n+1,...crumb}))
+  })
+}
+if(collection?.length){
+  schemas.push({
+    '@type':'ItemList',name:title,numberOfItems:collection.length,
+    itemListElement:collection.map(({id},n)=>({
+      '@type':'ListItem',position:n+1,url:absolute(url('dishes/'+id))
+    }))
+  })
+}
+---
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+<meta name="robots" content={indexable?'index, follow, max-image-preview:large':'noindex, follow'}/>
+<link rel="canonical" href={canonical}/>
+<link rel="alternate" hreflang="en" href={alternate('en')}/>
+<link rel="alternate" hreflang="mr" href={alternate('mr')}/>
+<link rel="alternate" hreflang="x-default" href={alternate('en')}/>
+<meta property="og:type" content={recipe?'article':'website'}/>
+<meta property="og:site_name" content={brand}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:locale" content={t('en_IN','mr_IN')}/>
+<meta property="og:locale:alternate" content={t('mr_IN','en_IN')}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={image}/>
+<meta property="og:image:alt" content={imageAlt}/>
+<meta property="og:image:type" content="image/webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={image}/>
+<meta name="twitter:image:alt" content={imageAlt}/>
+{schemas.map(schema=><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}/>)}

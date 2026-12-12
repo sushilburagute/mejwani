@@ -20,7 +20,7 @@ ingredients:
   - ["oil","2 tbsp oil","२ मोठे चमचे तेल"]
   - ["salt","½ tsp salt, to taste","चवीनुसार साधारण अर्धा लहान चमचा मीठ"]
 steps:
-  - ["Mix the three flours, spices, coriander and salt in a wide bowl. Knead in the curd little by little, stopping when the dough is soft enough to pat flat.","परातीत तिन्ही पिठे, मसाले, कोथिंबीर व मीठ एकत्र करा. थोडे थोडे दही घालत थापता येईल इतपत मऊ मळा."]
+  - ["Mix the three flours, spices, coriander and salt in a wide bowl. Knead in the curd little by little, stopping when the dough is soft enough to pat flat.","परातीत तिन्ही पिठे, मसाले, कोथिंबीर व मीठ एकत्र करा. थोडे थोडे दही घालत थापता येईल इतपत मऊ मळा.",["sorghum-flour","wheat-flour","chickpea-flour"]]
   - ["Divide into four balls. Dust the board with jowar flour and use your fingers to pat each one into a thin round, roughly 12 cm across.","चार गोळे करा. पोळपाटावर ज्वारीचे पीठ पसरून बोटांनी साधारण १२ सेंमी रुंदीचे पातळ धपाटे थापा."]
   - ["Heat a tawa over medium heat. Roast each dhapata for 2–3 minutes per side with a little oil around the edges, until spotted brown. Serve with chutney.","मध्यम आचेवर तवा तापवा. कडेने थोडे तेल सोडून धपाटे दोन्ही बाजूंनी प्रत्येकी दोन ते तीन मिनिटे खमंग भाजा. चटणीसोबत वाढा."]
 sources:

@@ -11,7 +11,8 @@ const {lang,r}=Astro.props
 const {i,t,url}=local(lang)
 const dishes=(await catalog()).filter(d=>d.data.regions.includes(r.id))
 ---
-<Shell lang={lang} title={r.name[i]} description={r.description[i]} cover={photo(r.id)}>
+<Shell lang={lang} title={r.name[i]+t(' food, recipes & local crops',' – खाद्यसंस्कृती, पदार्थ आणि पिके')}
+  description={r.description[i]} cover={photo(r.id)} coverAlt={r.name[i]} collection={dishes}>
 <section class="wrap page">
 <div class="feature" data-pagefind-body>
   <div>

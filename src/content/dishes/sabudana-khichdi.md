@@ -19,10 +19,10 @@ ingredients:
   - ["salt","½ tsp rock salt","अर्धा लहान चमचा सैंधव मीठ"]
   - ["lemon","½ lemon","अर्धे लिंबू"]
 steps:
-  - ["Rinse the pearls several times and drain. Add just enough water to reach the top layer. Soak for about 6 hours, until a pearl squashes without a hard core. Drain any excess water.","साबुदाणा दोनतीनदा धुऊन निथळा. वरच्या थरापर्यंतच पाणी घालून साधारण ६ तास भिजवा. दाणा दाबल्यावर आत कडक भाग राहता कामा नये. जास्तीचे पाणी काढा."]
-  - ["Crush the peanuts coarsely. Toss with the pearls and rock salt, breaking up any lumps.","शेंगदाण्याचे जाडसर कूट करा. साबुदाण्याच्या गुठळ्या मोडून त्यात कूट आणि सैंधव मिसळा."]
-  - ["Sizzle cumin in hot ghee. Add chillies and potato, then cook for 3 minutes until the edges colour.","गरम तुपात जिरे तडतडू द्या. मिरच्या आणि बटाटा घालून कडा सोनेरी होईपर्यंत ३ मिनिटे परता."]
-  - ["Fold in the pearls and stir gently for 4–6 minutes over medium-low heat until translucent. Remove from the heat and squeeze over the lemon.","साबुदाणा घालून मंद ते मध्यम आचेवर ४–६ मिनिटे हलके परता. दाणे पारदर्शक झाले की गॅस बंद करून लिंबू पिळा."]
+  - ["Rinse the pearls several times and drain. Add just enough water to reach the top layer. Soak for about 6 hours, until a pearl squashes without a hard core. Drain any excess water.","साबुदाणा दोनतीनदा धुऊन निथळा. वरच्या थरापर्यंतच पाणी घालून साधारण ६ तास भिजवा. दाणा दाबल्यावर आत कडक भाग राहता कामा नये. जास्तीचे पाणी काढा.",["sabudana","water"]]
+  - ["Crush the peanuts coarsely. Toss with the pearls and rock salt, breaking up any lumps.","शेंगदाण्याचे जाडसर कूट करा. साबुदाण्याच्या गुठळ्या मोडून त्यात कूट आणि सैंधव मिसळा.",["peanut","salt"]]
+  - ["Sizzle cumin in hot ghee. Add chillies and potato, then cook for 3 minutes until the edges colour.","गरम तुपात जिरे तडतडू द्या. मिरच्या आणि बटाटा घालून कडा सोनेरी होईपर्यंत ३ मिनिटे परता.",["cumin","green-chilli","potato"]]
+  - ["Fold in the pearls and stir gently for 4–6 minutes over medium-low heat until translucent. Remove from the heat and squeeze over the lemon.","साबुदाणा घालून मंद ते मध्यम आचेवर ४–६ मिनिटे हलके परता. दाणे पारदर्शक झाले की गॅस बंद करून लिंबू पिळा.",["lemon"]]
 sources:
   - ["The Indian Express · Kakdi khichadi at Bipin’s in Pune","https://indianexpress.com/article/cities/pune/pune-on-my-plate-1000-servings-day-kakdi-khichadi-bipins-fasting-favourite-10148346/"]
   - ["The Indian Express · Mumbai’s Panshikar snack house","https://indianexpress.com/article/lifestyle/food-wine/panshikar-a-quaint-joint-in-mumbai-has-been-rustling-up-delicious-local-fare-for-nearly-a-century-4975737/"]

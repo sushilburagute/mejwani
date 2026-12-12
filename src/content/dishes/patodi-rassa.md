@@ -24,9 +24,9 @@ ingredients:
   - ["water","4 cups water","४ कप पाणी"]
   - ["salt","¾ tsp salt","पाऊण लहान चमचा मीठ"]
 steps:
-  - ["Oil a plate. Whisk besan with 1½ cups water, turmeric and half the salt. Crush the green chillies with cumin, half the garlic and half the ginger.","ताटाला तेल लावा. बेसनात दीड कप पाणी, हळद व अर्धे मीठ घालून गुठळ्या मोडा. मिरच्या, जिरे, अर्धा लसूण आणि अर्धे आले ठेचा."]
+  - ["Oil a plate. Whisk besan with 1½ cups water, turmeric and half the salt. Crush the green chillies with cumin, half the garlic and half the ginger.","ताटाला तेल लावा. बेसनात दीड कप पाणी, हळद व अर्धे मीठ घालून गुठळ्या मोडा. मिरच्या, जिरे, अर्धा लसूण आणि अर्धे आले ठेचा.",["chickpea-flour","turmeric","green-chilli"]]
   - ["Fry this green paste in a tablespoon of oil for a minute. Pour in the besan mixture and stir on low heat for 8–10 minutes until it leaves the pan. Spread 1 cm thick on the plate and cool.","एका मोठ्या चमचाभर तेलात हिरवे वाटण मिनिटभर परता. बेसनाचे मिश्रण ओता. मंद आचेवर आठ ते दहा मिनिटे ढवळत शिजवा. कढई सुटू लागली की ताटात एक सेंमी जाडीचा थर थापून निवू द्या."]
-  - ["In another tablespoon of oil, toast the whole spices, red chillies, onion, remaining garlic and ginger until golden. Add coconut for the final minute. Cool and grind with a splash of water.","आणखी एका मोठ्या चमचाभर तेलात अख्खे मसाले, लाल मिरच्या, कांदा व उरलेले आले लसूण सोनेरी भाजा. शेवटच्या मिनिटाला खोबरे घाला. निवल्यावर थोडे पाणी घालून वाटा."]
+  - ["In another tablespoon of oil, toast the whole spices, red chillies, onion, remaining garlic and ginger until golden. Add coconut for the final minute. Cool and grind with a splash of water.","आणखी एका मोठ्या चमचाभर तेलात अख्खे मसाले, लाल मिरच्या, कांदा व उरलेले आले लसूण सोनेरी भाजा. शेवटच्या मिनिटाला खोबरे घाला. निवल्यावर थोडे पाणी घालून वाटा.",["red-chilli","onion","dry-coconut"]]
   - ["Fry the masala in the remaining oil for 4 minutes. Add the rest of the water and salt and simmer for 10 minutes. Cut the set besan into diamonds and pour the hot gravy over them just before serving.","उरलेल्या तेलात वाटण चार मिनिटे परता. उरलेले पाणी व मीठ घालून दहा मिनिटे उकळा. थापलेल्या बेसनाच्या तिरक्या वड्या कापा. वाढताना त्यांवर गरम रस्सा घाला."]
 sources:
   - ["Khadyavaarsa · Vidarbha, Nagpur Diaries","https://khadyavaarsafoodheritageofmaharashtra.wordpress.com/2020/11/29/vidarbha-nagpur-diaries/"]

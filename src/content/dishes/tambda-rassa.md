@@ -21,10 +21,10 @@ ingredients:
   - ["oil","3 tbsp oil","३ मोठे चमचे तेल"]
   - ["salt","½ tsp salt, to taste","चवीनुसार साधारण अर्धा लहान चमचा मीठ"]
 steps:
-  - ["Dry-roast the coconut and sesame until pale gold. In a tablespoon of oil, brown the onions with the ginger and garlic. Let everything cool.","खोबरे व तीळ कोरडेच हलके सोनेरी भाजा. एका मोठ्या चमचाभर तेलात कांदा, आले व लसूण खरपूस परता. सगळे थंड होऊ द्या."]
-  - ["Grind both mixtures with the roasted dal, coriander and a few spoonfuls of stock to a smooth paste.","दोन्ही मिश्रणे, भाजलेली चण्याची डाळ आणि कोथिंबीर एकत्र करून थोडे मटणाचे पाणी घालून बारीक वाटा."]
-  - ["Fry the paste in the remaining oil for about 5 minutes, until glossy. Reduce the heat and stir in the kanda lasun masala and chilli powder for 30 seconds.","उरलेल्या तेलात वाटणाला चकाकी येईपर्यंत साधारण पाच मिनिटे परता. आच कमी करून कांदा लसूण मसाला व तिखट घालून अर्धा मिनिट परता."]
-  - ["Pour in the rest of the stock and season with salt. Bring to the boil, then simmer gently for 12 minutes until a red film of oil gathers on top.","उरलेले मटणाचे पाणी व मीठ घालून उकळी आणा. मंद आचेवर बारा मिनिटे शिजवा. वर लाल तवंग आला की रस्सा वाढा."]
+  - ["Dry-roast the coconut and sesame until pale gold. In a tablespoon of oil, brown the onions with the ginger and garlic. Let everything cool.","खोबरे व तीळ कोरडेच हलके सोनेरी भाजा. एका मोठ्या चमचाभर तेलात कांदा, आले व लसूण खरपूस परता. सगळे थंड होऊ द्या.",["dry-coconut","sesame","onion"]]
+  - ["Grind both mixtures with the roasted dal, coriander and a few spoonfuls of stock to a smooth paste.","दोन्ही मिश्रणे, भाजलेली चण्याची डाळ आणि कोथिंबीर एकत्र करून थोडे मटणाचे पाणी घालून बारीक वाटा.",["chana-dal","coriander"]]
+  - ["Fry the paste in the remaining oil for about 5 minutes, until glossy. Reduce the heat and stir in the kanda lasun masala and chilli powder for 30 seconds.","उरलेल्या तेलात वाटणाला चकाकी येईपर्यंत साधारण पाच मिनिटे परता. आच कमी करून कांदा लसूण मसाला व तिखट घालून अर्धा मिनिट परता.",["kanda-lasun-masala","chilli-powder"]]
+  - ["Pour in the rest of the stock and season with salt. Bring to the boil, then simmer gently for 12 minutes until a red film of oil gathers on top.","उरलेले मटणाचे पाणी व मीठ घालून उकळी आणा. मंद आचेवर बारा मिनिटे शिजवा. वर लाल तवंग आला की रस्सा वाढा.",["salt"]]
 sources:
   - ["Maharashtra Tourism · Kolhapur","https://maharashtratourism.gov.in/mr/districts/kolhapur/"]
   - ["Madhura’s Recipe · Kolhapur special mutton thali","https://madhurasrecipe.com/kolhapur-special-mutton-thali/"]

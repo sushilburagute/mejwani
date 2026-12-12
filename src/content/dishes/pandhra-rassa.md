@@ -23,9 +23,9 @@ ingredients:
   - ["green-chilli","2 green chillies","२ हिरव्या मिरच्या"]
   - ["salt","½ tsp salt, to taste","चवीनुसार साधारण अर्धा लहान चमचा मीठ"]
 steps:
-  - ["Grind the melon seeds, sesame and coconut to a powder without browning them. Add half a cup of stock and blend until silky.","मगजाच्या बिया, तीळ व खोबरे न भाजता बारीक दळा. अर्धा कप मटणाचे पाणी घालून गुळगुळीत वाटा."]
-  - ["Warm the oil and add the bay leaf, cinnamon, cardamom, cloves and peppercorns. When fragrant, add the ginger and garlic paste and slit chillies. Stir for a minute on low heat.","तेल तापवून तमालपत्र, दालचिनी, वेलच्या, लवंगा व मिरे घाला. सुगंध सुटला की आले लसूण वाटण व चिरलेल्या मिरच्या घालून मंद आचेवर मिनिटभर परता."]
-  - ["Stir in the seed paste, then gradually whisk in the rest of the stock. Add salt. Bring to a gentle boil and simmer for 12 minutes, stirring often to keep the broth smooth.","बियांचे वाटण घालून ढवळा. उरलेले मटणाचे पाणी हळूहळू मिसळून मीठ घाला. हलकी उकळी आल्यावर बारा मिनिटे मंद आचेवर शिजवा. रस्सा एकजीव राहावा म्हणून अधूनमधून ढवळा."]
+  - ["Grind the melon seeds, sesame and coconut to a powder without browning them. Add half a cup of stock and blend until silky.","मगजाच्या बिया, तीळ व खोबरे न भाजता बारीक दळा. अर्धा कप मटणाचे पाणी घालून गुळगुळीत वाटा.",["melon-seeds","sesame","dry-coconut"]]
+  - ["Warm the oil and add the bay leaf, cinnamon, cardamom, cloves and peppercorns. When fragrant, add the ginger and garlic paste and slit chillies. Stir for a minute on low heat.","तेल तापवून तमालपत्र, दालचिनी, वेलच्या, लवंगा व मिरे घाला. सुगंध सुटला की आले लसूण वाटण व चिरलेल्या मिरच्या घालून मंद आचेवर मिनिटभर परता.",["ginger","garlic","green-chilli"]]
+  - ["Stir in the seed paste, then gradually whisk in the rest of the stock. Add salt. Bring to a gentle boil and simmer for 12 minutes, stirring often to keep the broth smooth.","बियांचे वाटण घालून ढवळा. उरलेले मटणाचे पाणी हळूहळू मिसळून मीठ घाला. हलकी उकळी आल्यावर बारा मिनिटे मंद आचेवर शिजवा. रस्सा एकजीव राहावा म्हणून अधूनमधून ढवळा.",["salt"]]
 sources:
   - ["महाराष्ट्र टाइम्स · चव न्यारी कोल्हापुरी","https://maharashtratimes.com/maharashtra/kolhapur/taste-nyeri-kolhapuri/articleshow/73011392.cms"]
   - ["Maharashtra Tourism · Kolhapur","https://maharashtratourism.gov.in/mr/districts/kolhapur/"]

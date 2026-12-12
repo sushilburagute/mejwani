@@ -15,9 +15,9 @@ ingredients:
   - ["oil","1 tsp oil","१ लहान चमचा तेल"]
   - ["salt","¼ tsp coarse salt","पाव लहान चमचा जाड मीठ"]
 steps:
-  - ["Dry the washed chillies, discard the stalks and slit each one lengthwise. Heat the oil and fry the garlic and chillies until blistered.","धुतलेल्या मिरच्या पुसून देठ काढा व उभी चीर द्या. तेल तापवून लसूण व मिरच्या ठिपके येईपर्यंत परता."]
-  - ["Stir in the cumin. As soon as it sizzles, remove the pan from the heat and let the contents cool a little.","जिरे घाला. ते तडतडताच कढई आचेवरून उतरवून मिश्रण जरा निवू द्या."]
-  - ["Pound with the salt in a mortar. Add the peanuts last and crush just enough to break them up. Serve a small spoonful with bhakri.","खलबत्त्यात मीठ घालून मिश्रण ठेचा. शेवटी शेंगदाणे घालून भरड कुटा. भाकरीबरोबर थोडासा ठेचा वाढा."]
+  - ["Dry the washed chillies, discard the stalks and slit each one lengthwise. Heat the oil and fry the garlic and chillies until blistered.","धुतलेल्या मिरच्या पुसून देठ काढा व उभी चीर द्या. तेल तापवून लसूण व मिरच्या ठिपके येईपर्यंत परता.",["green-chilli","oil","garlic"]]
+  - ["Stir in the cumin. As soon as it sizzles, remove the pan from the heat and let the contents cool a little.","जिरे घाला. ते तडतडताच कढई आचेवरून उतरवून मिश्रण जरा निवू द्या.",["cumin"]]
+  - ["Pound with the salt in a mortar. Add the peanuts last and crush just enough to break them up. Serve a small spoonful with bhakri.","खलबत्त्यात मीठ घालून मिश्रण ठेचा. शेवटी शेंगदाणे घालून भरड कुटा. भाकरीबरोबर थोडासा ठेचा वाढा.",["salt","peanut"]]
 sources:
   - ["Saee Koranne-Khandekar · Pangat, excerpt in Condé Nast Traveller India","https://www.cntraveller.in/story/from-thecha-to-thalipeeth-5-must-try-maharashtrian-recipes/"]
   - ["Smart Food · Marathwada’s food traditions","https://www.smartfood.org/project/poor-mans-food-in-new-avatar-marathwadas-drought-food-is-now-trending-as-superfood/"]

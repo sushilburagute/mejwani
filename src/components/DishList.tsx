@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bookmark, Clock3, ChefHat, Flame, Heart, ChevronDown } from 'lucide-react'
 import type { Summary, Lang } from '../lib/catalog'
 import { readScores } from '../lib/scores'
+import { menu as cats } from '../lib/categories'
 
 export function Save({id,name,lang,onToggle}:{id:string,name:string,lang:Lang,onToggle?:(id:string)=>void}) {
   const [saved,setSaved]=useState(false)
@@ -61,9 +62,6 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
     }
     history.replaceState(history.state,'',url)
     window.dispatchEvent(new Event('filterschange'))
-  }
-  const cats:Record<string,string[]>={
-    breakfast:['Breakfast','न्याहारी'],snack:['Snacks','खाऊ'],main:['Mains','मुख्य पदार्थ'],bread:['Breads','भाकरी व पोळ्या'],sweet:['Sweets','गोड पदार्थ'],drink:['Drinks','पेये'],side:['Sides','तोंडीलावणी']
   }
   const list=items.filter(d=>(!saved||ids.includes(d.id))&&(!category||d.category===category)&&(!region||d.regions.includes(region)))
   if(filter||saved)list.sort((a,b)=>a.name[i].localeCompare(b.name[i],lang))

@@ -11,7 +11,7 @@
     "check": "astro check",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "test": "node --test scripts/verify.mjs",
+    "test": "node --test scripts/verify.mjs scripts/seo.mjs",
     "test:browser": "node scripts/browser.mjs"
   },
   "dependencies": {

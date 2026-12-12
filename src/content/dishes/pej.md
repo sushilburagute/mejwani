@@ -13,9 +13,9 @@ ingredients:
   - ["water","4 cups water","४ कप पाणी"]
   - ["salt","¼ tsp salt, to taste","पाव लहान चमचा मीठ, चवीनुसार"]
 steps:
-  - ["Rinse the rice and bring the water to a boil in a deep pot. Stir in the rice.","तांदूळ धुवा. खोल पातेल्यात पाण्याला उकळी आणून त्यात तांदूळ घाला व ढवळा."]
+  - ["Rinse the rice and bring the water to a boil in a deep pot. Stir in the rice.","तांदूळ धुवा. खोल पातेल्यात पाण्याला उकळी आणून त्यात तांदूळ घाला व ढवळा.",["rice","water"]]
   - ["Cook uncovered at a steady simmer for 15–20 minutes until tender. Keep the grains submerged, adding hot water if necessary.","झाकण न ठेवता १५–२० मिनिटे मंद उकळीवर भात मऊ शिजवा. दाणे बुडतील इतके पाणी असू द्या. गरजेनुसार गरम पाणी घाला."]
-  - ["Set a sieve over a heatproof bowl and strain the rice. Season the collected liquid lightly and sip it warm. Serve the drained rice with a curry.","उष्णता सहन करणाऱ्या भांड्यावर चाळणी ठेवून भात गाळा. खाली जमलेल्या पेजेत थोडे मीठ घालून कोमट प्या. निथळलेला भात कालवणासोबत वाढा."]
+  - ["Set a sieve over a heatproof bowl and strain the rice. Season the collected liquid lightly and sip it warm. Serve the drained rice with a curry.","उष्णता सहन करणाऱ्या भांड्यावर चाळणी ठेवून भात गाळा. खाली जमलेल्या पेजेत थोडे मीठ घालून कोमट प्या. निथळलेला भात कालवणासोबत वाढा.",["salt"]]
 sources:
   - ["Maharashtra State Gazetteers · Ratnagiri, Food","https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/RATNAGIRI/people_food.html"]
 ---

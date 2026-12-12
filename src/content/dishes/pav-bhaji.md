@@ -23,10 +23,10 @@ ingredients:
   - ["lemon","1 lemon in wedges","१ लिंबू, फोडी करून"]
   - ["water","Water to cover the vegetables, about 4 cups","भाज्या बुडतील इतके पाणी, साधारण ४ कप"]
 steps:
-  - ["Cover potatoes, cauliflower and peas with water and simmer for 15–20 minutes until soft. Save a cup of cooking water and mash the drained vegetables.","बटाटे, फ्लॉवर आणि मटार बुडतील इतके पाणी घालून १५–२० मिनिटे मऊ शिजवा. एक वाटी पाणी राखून ठेवा. भाज्या निथळून कुस्करा."]
-  - ["Soften half the onion, the capsicum and garlic in 2 tbsp butter for 5 minutes. Stir in tomatoes and cook until jammy.","२ मोठे चमचे लोण्यात निम्मा कांदा, ढोबळी मिरची आणि लसूण ५ मिनिटे परता. टोमॅटो घालून मऊ शिजवा."]
-  - ["Add the masala, salt and mashed vegetables. Work a masher through the pan for 8–10 minutes, adding cooking water a splash at a time to loosen.","मसाला, मीठ आणि कुस्करलेल्या भाज्या घाला. राखून ठेवलेले पाणी थोडे थोडे घालत ८–१० मिनिटे भाजी घोटा."]
-  - ["Split the rolls and toast the cut faces in the remaining butter. Serve with bhaji, the rest of the onion and lemon.","पाव चिरून उरलेल्या लोण्यावर खरपूस भाजा. भाजी, उरलेला कांदा आणि लिंबाच्या फोडींसोबत वाढा."]
+  - ["Cover potatoes, cauliflower and peas with water and simmer for 15–20 minutes until soft. Save a cup of cooking water and mash the drained vegetables.","बटाटे, फ्लॉवर आणि मटार बुडतील इतके पाणी घालून १५–२० मिनिटे मऊ शिजवा. एक वाटी पाणी राखून ठेवा. भाज्या निथळून कुस्करा.",["potato","cauliflower","green-peas"]]
+  - ["Soften half the onion, the capsicum and garlic in 2 tbsp butter for 5 minutes. Stir in tomatoes and cook until jammy.","२ मोठे चमचे लोण्यात निम्मा कांदा, ढोबळी मिरची आणि लसूण ५ मिनिटे परता. टोमॅटो घालून मऊ शिजवा.",["capsicum","garlic","tomato"]]
+  - ["Add the masala, salt and mashed vegetables. Work a masher through the pan for 8–10 minutes, adding cooking water a splash at a time to loosen.","मसाला, मीठ आणि कुस्करलेल्या भाज्या घाला. राखून ठेवलेले पाणी थोडे थोडे घालत ८–१० मिनिटे भाजी घोटा.",["pav-bhaji-masala","salt"]]
+  - ["Split the rolls and toast the cut faces in the remaining butter. Serve with bhaji, the rest of the onion and lemon.","पाव चिरून उरलेल्या लोण्यावर खरपूस भाजा. भाजी, उरलेला कांदा आणि लिंबाच्या फोडींसोबत वाढा.",["pav","lemon"]]
 sources:
   - ["The Indian Express · Pav bhaji and Mumbai’s street food culture","https://indianexpress.com/article/lifestyle/food-wine/pav-bhaji-street-food-maharashtra-history-culture-9369525/"]
   - ["The Indian Express · The story of ladi pav","https://indianexpress.com/article/explained/explained-culture/mumbai-ladi-pav-price-rise-origin-history-9817077/"]

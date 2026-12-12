@@ -8,7 +8,8 @@ const {lang}=Astro.props
 const {t}=local(lang)
 const title=t('Food map of Maharashtra','महाराष्ट्राचा खाद्य नकाशा')
 ---
-<Shell lang={lang} title={title}>
+<Shell lang={lang} title={title}
+  description={t('Use the interactive food map of Maharashtra to find local crops and dishes, from Mumbai and Kolhapur to Khandesh, Marathwada and Vidarbha.','महाराष्ट्राच्या खाद्य नकाशावर प्रदेश निवडा. मुंबई, कोल्हापूर, खानदेश, मराठवाडा आणि विदर्भातली पिके, स्थानिक पदार्थ आणि त्यांच्या पाककृती पाहा.')}>
 <section class="wrap page">
 <h1>{title}</h1>
 <p>{t('Choose a region to explore its crops and dishes. Some traditions cross regional boundaries.','प्रदेश निवडा आणि तिथली पिके व पदार्थ पाहा. काही परंपरा अनेक प्रदेशांत आढळतात.')}</p>

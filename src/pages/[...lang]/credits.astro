@@ -7,7 +7,7 @@ const {lang}=Astro.props
 const {t}=local(lang)
 const title=t('Photography & sources','छायाचित्रे व संदर्भ')
 ---
-<Shell lang={lang} title={title}>
+<Shell lang={lang} title={title} description={t('Find the photographers, original Wikimedia Commons files and licences behind Mejwani’s food and regional photography.','मेजवानीतील पदार्थ व प्रदेशांची छायाचित्रे, छायाचित्रकारांची नावे, विकिमीडिया कॉमन्सवरील मूळ चित्रे आणि त्यांचे परवाने पाहा.')}>
 <section class="wrap page prose"><h1>{title}</h1>
 <p>{t('Each dish and region lists its own references. The map uses a simplified','प्रत्येक पदार्थ व प्रदेशाच्या पानावर त्याचे संदर्भ दिले आहेत. नकाशाची मूळ रूपरेषा')} <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">Natural Earth</a> {t('outline.','येथून घेतली आहे.')}</p>
 <p>{t('Photographs from Wikimedia Commons have been resized, converted to WebP and cropped for display. Each adaptation retains the licence shown below.','विकिमीडिया कॉमन्सवरील छायाचित्रांचा आकार बदलून ती WebP स्वरूपात वापरली आहेत. मूळ परवाने कायम आहेत.')}</p>

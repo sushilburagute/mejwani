@@ -1,5 +1,5 @@
 import aliases from '../data/aliases.json'
-import { catalog } from '../lib/catalog'
+import { catalog, photo } from '../lib/catalog'
 import { communities } from '../lib/communities'
 import { ingredients } from '../lib/ingredients'
 import { regions } from '../lib/schema'
@@ -10,7 +10,8 @@ export async function GET(){
   const index:Entry[]=[]
   function add(kind:Kind,id:string,name:string[],dishes?:string[]){
     const path=kind+'/'+id
-    index.push({path,kind,name,aliases:aliases[path as keyof typeof aliases],dishes})
+    const image=kind==='regions'||kind==='dishes'?photo(id)??undefined:undefined
+    index.push({path,kind,name,aliases:aliases[path as keyof typeof aliases],dishes,image})
   }
   for(const d of entries)add('dishes',d.id,d.data.name)
   for(const r of regions)add('regions',r.id,r.name,entries.filter(d=>d.data.regions.includes(r.id)).map(d=>d.id))

@@ -19,9 +19,9 @@ ingredients:
   - ["water","2½ cups hot water","अडीच कप गरम पाणी"]
   - ["salt","¼ tsp salt, as needed","गरजेनुसार पाव लहान चमचा मीठ"]
 steps:
-  - ["Toast the coconut in a dry pan until golden and set aside. Brown the onions, garlic and ginger in half the oil. Cool, then grind with the coconut and a splash of water.","खोबरे कोरडेच सोनेरी भाजून काढा. अर्ध्या तेलात कांदा, लसूण व आले खरपूस भाजा. थंड झाल्यावर खोबरे व थोडे पाणी घालून बारीक वाटा."]
-  - ["Fry the paste in the remaining oil until it starts to leave the pan. Stir in both spices, pour in the rest of the water and simmer for 8 minutes.","उरलेल्या तेलात वाटण कढई सोडू लागेपर्यंत परता. काळा मसाला व तिखट घालून ढवळा. उरलेले पाणी घालून आठ मिनिटे उकळा."]
-  - ["Taste a spoonful of gravy with a piece of shev before adding salt. Tip in all the shev, turn off the heat and give it a minute to soften. Serve with bhakri.","थोड्या शेवेसोबत रस्सा चाखून मीठ ठरवा. सगळी शेव घालून आच बंद करा. मिनिटभर शेव मुरू द्या आणि भाकरीसोबत वाढा."]
+  - ["Toast the coconut in a dry pan until golden and set aside. Brown the onions, garlic and ginger in half the oil. Cool, then grind with the coconut and a splash of water.","खोबरे कोरडेच सोनेरी भाजून काढा. अर्ध्या तेलात कांदा, लसूण व आले खरपूस भाजा. थंड झाल्यावर खोबरे व थोडे पाणी घालून बारीक वाटा.",["dry-coconut","onion","garlic"]]
+  - ["Fry the paste in the remaining oil until it starts to leave the pan. Stir in both spices, pour in the rest of the water and simmer for 8 minutes.","उरलेल्या तेलात वाटण कढई सोडू लागेपर्यंत परता. काळा मसाला व तिखट घालून ढवळा. उरलेले पाणी घालून आठ मिनिटे उकळा.",["kala-masala","chilli-powder"]]
+  - ["Taste a spoonful of gravy with a piece of shev before adding salt. Tip in all the shev, turn off the heat and give it a minute to soften. Serve with bhakri.","थोड्या शेवेसोबत रस्सा चाखून मीठ ठरवा. सगळी शेव घालून आच बंद करा. मिनिटभर शेव मुरू द्या आणि भाकरीसोबत वाढा.",["shev","salt"]]
 sources:
   - ["स्वाद घरचा · खान्देशी पाककृती","https://swaadgharcha.com/"]
   - ["Madhura’s Recipe · Khandeshi shev bhaji","https://madhurasrecipe.com/veg-sabzi/khandeshi-shev-bhaji-marathi-recipe"]

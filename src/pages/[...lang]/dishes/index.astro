@@ -5,10 +5,13 @@ import { locales, local, catalog, summary } from '../../../lib/catalog'
 import { regions } from '../../../lib/schema'
 export function getStaticPaths(){return locales}
 const {lang}=Astro.props
-const {t}=local(lang)
+const {i,t}=local(lang)
+const dishes=(await catalog()).sort((a,b)=>a.data.name[i].localeCompare(b.data.name[i],lang))
 const title=t('All dishes','सर्व पदार्थ')
 ---
-<Shell lang={lang} title={title}>
+<Shell lang={lang} title={t('Maharashtrian recipes by dish and region','महाराष्ट्रीय पदार्थ आणि प्रादेशिक पाककृती')}
+  description={t('Browse Maharashtrian dishes by region and meal. Compare cooking times, heat and ease, then open a recipe for its ingredients, method and history.','प्रदेश व प्रकारानुसार महाराष्ट्रीय पदार्थ शोधा. वेळ, तिखटपणा आणि सोपेपणा पाहून पाककृती निवडा. प्रत्येक पदार्थाचे साहित्य, कृती आणि इतिहास वाचा.')}
+  collection={dishes}>
 <section class="wrap page"><h1>{title}</h1>
-<DishList client:load lang={lang} items={(await catalog()).map(summary)} filter places={regions.map(({id,name})=>({id,name}))}/>
+<DishList client:load lang={lang} items={dishes.map(summary)} filter places={regions.map(({id,name})=>({id,name}))}/>
 </section></Shell>

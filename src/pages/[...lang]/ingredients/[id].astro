@@ -10,8 +10,16 @@ export async function getStaticPaths(){
 const {lang,item}=Astro.props
 const {i,t,url,num}=local(lang)
 const parent=crop(item.id)
+const recipes=item.dishes.slice(0,3).map(d=>d.data.name[i]).join(', ')
+const places=item.places.map(r=>r.name[i]).join(', ')
+const description=recipes
+  ?t(`Find ${item.name[0]} (${item.name[1]}) in Maharashtrian cooking. Explore ingredients, quantities and methods for these dishes – ${recipes}.`,
+     `${item.name[1]} – महाराष्ट्राच्या स्वयंपाकातील या जिनसाचा वापर कसा करतात? साहित्य, प्रमाण आणि कृती पाहा. पदार्थ – ${recipes}.`)
+  :t(`${item.name[0]} (${item.name[1]}) in Maharashtra. Explore regional crops and food traditions in ${places}.`,
+     `${item.name[1]} – महाराष्ट्रातील या पिकाशी संबंधित प्रदेश, स्थानिक पिके आणि खाद्यपरंपरा जाणून घ्या. प्रदेश – ${places}.`)
 ---
-<Shell lang={lang} title={item.name[i]}>
+<Shell lang={lang} title={item.name[i]+(recipes?t(' in Maharashtrian recipes',' – महाराष्ट्रीय पाककृती'):t(' in Maharashtra',' – महाराष्ट्रातील पिके'))}
+  description={description} collection={item.dishes}>
 <section class="wrap page">
 <div class="ingredient" data-pagefind-body>
   <div>

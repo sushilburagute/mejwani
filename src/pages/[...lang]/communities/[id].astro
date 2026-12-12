@@ -11,8 +11,10 @@ export async function getStaticPaths(){
 const {lang,group}=Astro.props
 const {i,t,url}=local(lang)
 const title=group.name[i]+t(' food traditions',' समाजाच्या खाद्यपरंपरा')
+const examples=group.dishes.map(d=>d.data.name[i]).slice(0,3).join(', ')
 ---
-<Shell lang={lang} title={title}>
+<Shell lang={lang} title={title} collection={group.dishes}
+  description={t(`Read about ${group.name[0]} food traditions in Maharashtra through accounts of meals and occasions. Explore recipes and sources for ${examples}.`,`${title} जाणून घ्या. पारंपरिक जेवणाच्या नोंदी, पाककृती आणि मूळ संदर्भ वाचा. पदार्थ – ${examples}.`)}>
 <section data-pagefind-body class="wrap page">
   <a class="text-link" href={url('regions')}>{t('Regions & communities','प्रदेश आणि समुदाय')}</a>
   <h1>{title}</h1>

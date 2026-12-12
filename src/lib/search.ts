@@ -3,6 +3,7 @@ export interface Entry {
   path:string
   kind:Kind
   name:string[]
+  image?:string
   aliases?:string[]
   dishes?:string[]
 }

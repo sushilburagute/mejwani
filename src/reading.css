@@ -1,5 +1,12 @@
 .page h1 small{display:block;font-size:.47em;color:var(--red);letter-spacing:0;line-height:1.45;margin-top:8px}
+.pantry-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-bottom:26px}
+.pantry-head h1{margin-bottom:0}
+.pantry-head label:not([hidden]){display:flex;align-items:center;gap:12px;border-radius:10px;background:#fffdf8;border:1px solid #cebfaa;padding-inline:16px;color:var(--green);width:min(100%,360px)}
+.pantry-head label:focus-within{outline:2px solid var(--green)}
+.pantry-head input{min-height:50px;width:100%;min-width:0;outline:none;color:var(--ink)}
+.pantry-head input::placeholder{color:var(--muted)}
 .glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 46px}
+.glossary a[hidden]{display:none}
 .glossary a{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 25px/1.2 var(--serif);padding:16px 0;border-bottom:1px solid var(--edge)}
 .glossary small{font:16px/1.4 var(--sans);color:#745545;display:block}
 .glossary a>small{font-size:15px;flex:none}

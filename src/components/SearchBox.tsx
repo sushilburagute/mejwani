@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { Search, X, Sprout, UsersRound, ArrowUpRight } from 'lucide-react'
 import type { Lang } from '../lib/catalog'
 import { findEntries, type Entry, type Kind } from '../lib/search'
 
@@ -57,7 +57,17 @@ export default function SearchBox({lang}:{lang:Lang}){
 
   const results=findEntries(entries,q,matches)
   const groups=[...new Set(results.map(row=>row.kind))]
-  return <div className="finder">
+  return <div className="finder" onKeyDown={e=>{
+    if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return
+    const links=Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('.results a'))
+    if(!links.length)return
+    const current=links.findIndex(a=>a===document.activeElement)
+    if(current===-1&&document.activeElement!==input.current)return
+    e.preventDefault()
+    const target=current+(e.key==='ArrowDown'?1:-1)
+    if(target===-2)links.at(-1)?.focus()
+    else (links[target]??input.current)?.focus()
+  }}>
     <div className="flex gap-3 items-center"><Search/>
       <input ref={input} onFocus={load} aria-label={i?'शोधा':'Search'} type="search" placeholder={i?'मेजवानीत शोधा…':'Search Mejwani…'} value={value} onChange={e=>setValue(e.target.value)}/>
       <button aria-label={i?'बंद करा':'Close'} onClick={e=>e.currentTarget.closest('dialog')?.close()}><X/></button>
@@ -71,7 +81,15 @@ export default function SearchBox({lang}:{lang:Lang}){
       </div>
       {groups.map(kind=><section key={kind}>
         <h3>{labels[kind]}</h3>
-        {results.filter(d=>d.kind===kind).map(d=><a key={d.path} href={root+d.path+'/'}>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></a>)}
+        {results.filter(d=>d.kind===kind).map(d=><a key={d.path} href={root+d.path+'/'}>
+          <span className="result-art" aria-hidden="true">
+            {d.image?<img src={d.image} width="54" height="50" alt="" loading="lazy"/>:
+              d.kind==='dishes'?<span className="illustration" data-art={d.path.split('/')[1]}/>:
+              d.kind==='ingredients'?<Sprout size={22}/>:<UsersRound size={22}/>}
+          </span>
+          <span>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></span>
+          <ArrowUpRight size={18}/>
+        </a>)}
       </section>)}
     </div>
   </div>

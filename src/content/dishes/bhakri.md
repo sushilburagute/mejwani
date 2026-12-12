@@ -13,7 +13,7 @@ ingredients:
   - ["water","½–¾ cup hot water, plus a little for brushing","अर्धा ते पाऊण कप गरम पाणी व वरून लावायला थोडे पाणी"]
   - ["salt","¼ tsp salt","पाव लहान चमचा मीठ"]
 steps:
-  - ["Stir the salt and half a cup of hot water into the flour with a spoon. As soon as you can handle it, knead for 5 minutes, adding water by the spoonful until smooth.","पिठात मीठ व अर्धा कप गरम पाणी चमच्याने मिसळा. हाताला सोसेल इतके कोमट झाल्यावर थोडे थोडे पाणी घालत पाच मिनिटे छान मळा."]
+  - ["Stir the salt and half a cup of hot water into the flour with a spoon. As soon as you can handle it, knead for 5 minutes, adding water by the spoonful until smooth.","पिठात मीठ व अर्धा कप गरम पाणी चमच्याने मिसळा. हाताला सोसेल इतके कोमट झाल्यावर थोडे थोडे पाणी घालत पाच मिनिटे छान मळा.",["sorghum-flour","salt"]]
   - ["Divide in two. Dust a board with flour and pat one ball out to an even 16 cm round, turning it as you go. Keep the other ball covered.","दोन गोळे करा. पोळपाटावर पीठ पसरून एक गोळा गोल फिरवत १६ सेंमी रुंदीची एकसारखी भाकरी थापा. दुसरा गोळा झाकून ठेवा."]
   - ["Lay on a medium-hot tawa, floury face up. Brush that face with water and flip as the sheen disappears.","मध्यम गरम तव्यावर पिठाची बाजू वर ठेवून भाकरी टाका. वरून पाणी फिरवा. ओलसर चमक गेली की उलटा."]
   - ["Cook for about 2 minutes, until freckled underneath. Turn once more and press the edges gently with a folded cloth to help it puff. Repeat with the second ball.","खालच्या बाजूला तपकिरी ठिपके येईपर्यंत सुमारे दोन मिनिटे भाजा. पुन्हा उलटून कपड्याच्या घडीने कडा हलके दाबा म्हणजे भाकरी फुलेल. दुसरीही अशीच भाजा."]

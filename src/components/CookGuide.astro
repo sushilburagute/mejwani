@@ -1,0 +1,131 @@
+---
+import { CookingPot, X, ArrowLeft, ArrowRight, Check, ListChecks, RotateCcw } from 'lucide-react'
+import { local, type Lang } from '../lib/catalog'
+interface Props {lang:Lang, name:string, servings:number}
+const {lang,name,servings}=Astro.props
+const {t,num}=local(lang)
+---
+<div class="cook-tools" hidden data-pagefind-ignore>
+  <button type="button" class="primary" id="cook" aria-haspopup="dialog"><CookingPot size={21}/>{t('Cook along','कृती सुरू करा')}</button>
+</div>
+<dialog id="guide" aria-labelledby="dish-title" data-pagefind-ignore>
+  <div class="guide-top">
+    <h2 id="dish-title">{name}</h2>
+    <button class="guide-close" aria-label={t('Close cooking mode','बंद करा')}><X/></button>
+  </div>
+  <div class="guide-tabs">
+    <button aria-pressed="false" aria-controls="prep"><ListChecks size={20}/>{t('Ingredients','साहित्य')}</button>
+    <button aria-pressed="true" aria-controls="directions"><CookingPot size={20}/>{t('Method','कृती')}</button>
+  </div>
+  <div class="guide-body" tabindex="0">
+    <div id="prep" hidden>
+      <p>{t('Serves','वाढणी')} {num(servings)}</p>
+      <ul></ul>
+    </div>
+    <div id="directions" aria-live="polite" aria-atomic="true">
+      <p class="guide-count">{t('Step','टप्पा')} <span></span></p>
+      <div class="guide-track" aria-hidden="true"></div>
+      <p class="guide-text"></p>
+      <ul class="amounts" aria-label={t('Selected quantities for this step','या टप्प्यातील काही मापे')}></ul>
+    </div>
+    <div id="finished" role="status" hidden>
+      <img src="/mark.svg" width="56" height="56" alt=""/>
+      <h3>{t('Enjoy your meal!','पोटभर जेवा!')}</h3>
+      <button class="again"><RotateCcw size={18}/>{t('Start again','पुन्हा सुरू करा')}</button>
+    </div>
+  </div>
+  <div class="guide-nav">
+    <button class="prev"><ArrowLeft size={18}/><span data-return>{t('Back','मागे')}</span><span data-list>{t('Ingredients','साहित्य')}</span></button>
+    <button class="next primary">
+      <span data-advance>{t('Next','पुढे')} <ArrowRight size={18}/></span>
+      <span data-method hidden>{t('Method','कृती')} <ArrowRight size={18}/></span>
+      <span data-done hidden>{t('Done','झाले')} <Check size={18}/></span>
+      <span data-close hidden>{t('Close','बंद करा')} <X size={18}/></span>
+    </button>
+  </div>
+</dialog>
+<script>
+const guide=document.querySelector<HTMLDialogElement>('#guide')!
+const get=(selector:string)=>guide.querySelector<HTMLElement>(selector)!
+const steps=Array.from(document.querySelectorAll<HTMLElement>('#method .instruction'),li=>({
+  text:li.textContent!.trim(), measures:li.dataset.measures?.split(' ')??[]
+}))
+const numbers=new Intl.NumberFormat(document.documentElement.lang)
+const prep=get('#prep'), text=get('#directions'), done=get('#finished')
+const dots=steps.map(()=>get('.guide-track').appendChild(document.createElement('span')))
+const choices=guide.querySelectorAll<HTMLButtonElement>('button[aria-controls]')
+let step=0
+let checklist=false
+
+const quantities=new Map<string,string>()
+for(const item of document.querySelectorAll<HTMLAnchorElement>('#method [data-item]')){
+  quantities.set(item.dataset.item!,item.textContent!)
+  const label=get('#prep ul').appendChild(document.createElement('li')).appendChild(document.createElement('label'))
+  const check=label.appendChild(document.createElement('input'))
+  check.type='checkbox'
+  label.appendChild(document.createElement('span')).textContent=item.textContent
+}
+function render(){
+  const complete=step===steps.length
+  prep.hidden=!checklist
+  done.hidden=checklist||!complete
+  text.hidden=checklist||complete
+  choices[0].setAttribute('aria-pressed',String(checklist))
+  choices[1].setAttribute('aria-pressed',String(!checklist))
+  get('.guide-count span').textContent=numbers.format(step+1)+' / '+numbers.format(steps.length)
+  dots.forEach((dot,n)=>dot.classList.toggle('reached',n<=step))
+  get('.guide-text').textContent=steps[step]?.text??''
+  const amounts=get('.amounts')
+  amounts.replaceChildren()
+  for(const id of steps[step]?.measures??[]){
+    amounts.appendChild(document.createElement('li')).textContent=quantities.get(id)!
+  }
+  get('.guide-body').scrollTop=0
+  get('.prev').hidden=checklist
+  get('[data-list]').hidden=step!==0
+  get('[data-return]').hidden=step===0
+  get('[data-method]').hidden=!checklist
+  get('[data-advance]').hidden=checklist||step>=steps.length-1
+  get('[data-done]').hidden=checklist||step!==steps.length-1
+  get('[data-close]').hidden=checklist||!complete
+}
+function back(){
+  if(checklist)checklist=false
+  else if(step===0)checklist=true
+  else step--
+  render()
+  if(get('.prev').hidden)choices[0].focus()
+}
+function advance(){
+  if(checklist)checklist=false
+  else if(step===steps.length)return guide.close()
+  else step++
+  render()
+}
+choices[0].onclick=()=>{checklist=true;render()}
+choices[1].onclick=()=>{checklist=false;render()}
+get('.prev').onclick=back
+get('.next').onclick=advance
+function resetGuide(){
+  guide.querySelectorAll('input').forEach(input=>input.checked=false)
+  step=0
+  checklist=false
+}
+get('.again').onclick=()=>{
+  resetGuide()
+  render()
+  get('.next').focus()
+}
+get('.guide-close').onclick=()=>guide.close()
+guide.onkeydown=event=>{
+  if(event.key==='ArrowRight')advance()
+  if(event.key==='ArrowLeft')back()
+}
+document.getElementById('cook')!.onclick=()=>{
+  if(step===steps.length)resetGuide()
+  render()
+  guide.showModal()
+}
+document.getElementById('print')!.onclick=()=>window.print()
+document.querySelector<HTMLElement>('.cook-tools')!.hidden=false
+</script>

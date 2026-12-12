@@ -4,11 +4,15 @@ A Marathi and English reference for Maharashtrian cooking, built by [Sushil Bura
 
 ![Mejwani’s bilingual masthead, thali and featured Misal Pav story](docs/homepage.jpg)
 
-[Marathi on mobile](docs/marathi.jpg) · [Dish catalogue](docs/catalogue.jpg) · [Food map](docs/map.jpg) · [Photography credits and licences](src/data/credits.json)
+[Marathi on mobile](docs/marathi.jpg) · [Cook along](docs/cooking.jpg) · [Dish catalogue](docs/catalogue.jpg) · [Food map](docs/map.jpg) · [Photography credits and licences](src/data/credits.json)
 
 The first collection covers 25 dishes, seven culinary regions and 76 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
 
+Select **Cook along** on a recipe to follow one step at a time. Open Ingredients to check items off as you prepare them. The guide keeps your place when you close and reopen it on the same page. Use the arrow keys to move between steps or Escape to return to the recipe. A print button beside Ingredients prints the recipe without the navigation or photos.
+
 ## Run locally
+
+See the [SEO and deployment guide](docs/seo.md) for production URLs, preview indexing and sitemap checks.
 
 Use Node 24.6 or newer and npm.
 
@@ -50,10 +54,10 @@ The site pairs Newsreader with Tiro Devanagari Marathi for headings and DM Sans 
 
 ### Add a dish
 
-1. Copy [Misal Pav](src/content/dishes/misal-pav.md) to a stable kebab-case filename. Supply both languages for every field. Separate the English and Marathi histories with `<!-- mr -->`.
+1. Copy [Misal Pav](src/content/dishes/misal-pav.md) to a stable kebab-case filename. Supply both languages for every field. Separate the English and Marathi histories with `<!-- mr -->`. A step can include a third field listing up to three ingredient IDs. Cook along displays their measured amounts beside that step. Only reference ingredients used in full at that step. Write divided amounts directly in the instructions.
 2. Use existing region and ingredient IDs where possible. Add new ingredient names to the pantry. Record an association only when a source supports it. Keep competing histories visible.
 3. Link the original sources and write the recipe in your own words. Follow the [research plan](docs/research.md) for oral histories, attribution and testing. The initial recipes are editorial adaptations pending kitchen and local-language review.
-4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Without a photo the catalogue uses a Marathi title. Rebuild and run the tests.
+4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Without a photo the catalogue uses an illustration or the Mejwani mark. Rebuild and run the tests.
 
 ## Vercel
 

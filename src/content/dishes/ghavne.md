@@ -14,7 +14,7 @@ ingredients:
   - ["salt","½ tsp salt","अर्धा लहान चमचा मीठ"]
   - ["oil","2 tsp oil","२ लहान चमचे तेल"]
 steps:
-  - ["Whisk the rice flour and salt with 2 cups water. Add a little more if necessary. The batter should pour in a stream as thin as milk.","पिठी आणि मीठ २ कप पाण्यात गुठळ्या न ठेवता कालवा. गरज वाटल्यास आणखी पाणी घाला. पिठाची धार दुधासारखी पातळ हवी."]
+  - ["Whisk the rice flour and salt with 2 cups water. Add a little more if necessary. The batter should pour in a stream as thin as milk.","पिठी आणि मीठ २ कप पाण्यात गुठळ्या न ठेवता कालवा. गरज वाटल्यास आणखी पाणी घाला. पिठाची धार दुधासारखी पातळ हवी.",["rice-flour","salt"]]
   - ["Oil a hot griddle lightly. Stir the batter each time you scoop. Pour a ladleful in a ring and fill the centre, leaving the fine holes open.","गरम तव्यावर किंचित तेल पुसा. प्रत्येक वेळी पीठ ढवळून डावात घ्या. कडेने गोल ओतत मध्यभाग भरा. बारीक जाळी तशीच राहू द्या."]
   - ["Cover for a minute. Uncover and cook until the edges lift, another 2–3 minutes. Turn briefly to cook the other side, fold and repeat with the remaining batter.","एक मिनिट झाकण ठेवा. उघडून कडा सुटेपर्यंत आणखी २–३ मिनिटे भाजा. उलटून दुसरी बाजू थोडी भाजा व घडी घाला. उरलेल्या पिठाचे असेच घावने करा."]
 sources:

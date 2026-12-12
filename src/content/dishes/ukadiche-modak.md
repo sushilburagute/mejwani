@@ -17,8 +17,8 @@ ingredients:
   - ["ghee","2 tsp ghee","२ लहान चमचे तूप"]
   - ["salt","1 pinch salt","चिमूटभर मीठ"]
 steps:
-  - ["Stir the coconut and jaggery over low heat for 5–7 minutes until glossy and moist, with no loose syrup. Mix in the cardamom and cool.","मंद आचेवर नारळ व गूळ ५–७ मिनिटे परता. पाक आटला तरी सारण ओलसर राहू द्या. वेलची पूड मिसळून थंड करा."]
-  - ["Bring 1 cup water to a boil with the salt and half the ghee. Stir in all the flour, cover and take off the heat. Rest for 5 minutes. Knead as soon as it is cool enough to handle, wetting your palms if it cracks.","१ कप पाण्यात मीठ व निम्मे तूप घालून उकळी आणा. सगळी पिठी एकदम घालून ढवळा. झाकून गॅस बंद करा. ५ मिनिटे ठेवा. हाताला सोसवेल इतकी कोमट झाली की उकड मळा. भेगा पडत असतील तर हात ओले करा."]
+  - ["Stir the coconut and jaggery over low heat for 5–7 minutes until glossy and moist, with no loose syrup. Mix in the cardamom and cool.","मंद आचेवर नारळ व गूळ ५–७ मिनिटे परता. पाक आटला तरी सारण ओलसर राहू द्या. वेलची पूड मिसळून थंड करा.",["coconut","jaggery","cardamom"]]
+  - ["Bring 1 cup water to a boil with the salt and half the ghee. Stir in all the flour, cover and take off the heat. Rest for 5 minutes. Knead as soon as it is cool enough to handle, wetting your palms if it cracks.","१ कप पाण्यात मीठ व निम्मे तूप घालून उकळी आणा. सगळी पिठी एकदम घालून ढवळा. झाकून गॅस बंद करा. ५ मिनिटे ठेवा. हाताला सोसवेल इतकी कोमट झाली की उकड मळा. भेगा पडत असतील तर हात ओले करा.",["rice-flour","salt"]]
   - ["Divide into 12 balls and keep under a damp cloth. Thin each one into a cup between finger and thumb. Spoon in the filling, pinch pleats along the rim and draw them to a point.","१२ गोळे करून ओल्या फडक्याखाली ठेवा. अंगठा आणि बोटांनी प्रत्येक गोळ्याची पातळ पारी करा. सारण भरून कडेला कळ्या पाडा. सगळ्या कळ्या एकत्र आणून टोक बंद करा."]
   - ["Grease a steamer plate with the remaining ghee. Space out the modaks and steam over boiling water for 12–15 minutes until the skins turn glossy and lose their stickiness.","उरलेले तूप चाळणीला लावा. थोडे अंतर ठेवून मोदक मांडा. उकळत्या पाण्यावर १२–१५ मिनिटे वाफवा. पारी चकचकीत दिसू लागेल आणि हाताला चिकटणार नाही."]
 sources:
