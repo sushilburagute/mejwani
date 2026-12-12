@@ -1,5 +1,5 @@
 ---
-import { Bookmark, Menu, Search, X, Languages, Map } from 'lucide-react'
+import { Bookmark, Menu, Search, X, Languages, Map, Network } from 'lucide-react'
 import { local } from '../lib/catalog'
 import SearchBox from '../components/SearchBox'
 import Seo from '../components/Seo.astro'
@@ -10,7 +10,7 @@ type Props = Omit<ComponentProps<typeof Seo>, 'route'>
 const {lang}=Astro.props
 const {i,t,url}=local(lang)
 const route=Astro.url.pathname.replace(/^\/(mr\/)?/,'').replace(/\/$/,'')
-const links=[['dishes',t('Dishes','पदार्थ')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')]]
+const links=[['dishes',t('Dishes','पदार्थ')],['collections',t('Collections','विशेषांक')],['regions',t('Regions','प्रदेश')],['ingredients',t('Ingredients','जिन्नस')],['map',t('Food map','खाद्य नकाशा')],['graph',t('Food graph','चवींची नाती')]]
 const other = local(i?'en':'mr').url(route)
 ---
 <!doctype html>
@@ -31,7 +31,7 @@ const other = local(i?'en':'mr').url(route)
     <span lang={lang}>{t('Mejwani','मेजवानी')}</span>
     <b lang={i?'en':'mr'}>{t('मेजवानी','Mejwani')}</b>
   </a>
-  <nav id="nav">{links.map(([key,label])=><a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>{key==='map'&&<Map size={18}/>} {label}</a>)}</nav>
+  <nav id="nav">{links.map(([key,label])=><a href={url(key)} aria-current={route.split('/')[0]===key?'page':undefined}>{key==='map'&&<Map size={18}/>}{key==='graph'&&<Network size={18}/>} {label}</a>)}</nav>
   <div class="actions">
     <a href={other} id="locale" lang={i?'en':'mr'}><Languages size={19}/>{t('मराठी','English')}</a>
     <button data-search aria-label={t('Search','शोधा')}><Search size={22}/></button>

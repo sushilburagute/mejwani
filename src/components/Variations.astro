@@ -1,0 +1,62 @@
+---
+import { ArrowUpRight } from 'lucide-react'
+import { local, region, photo, type Lang } from '../lib/catalog'
+import { thumbnail } from '../lib/display'
+import { variations } from '../lib/variations'
+import Sources from './Sources.astro'
+interface Props {lang:Lang,id:string,name:string}
+const {lang,id,name}=Astro.props
+const {i,t,url}=local(lang)
+const entries=variations[id]
+---
+<section id="variations" aria-labelledby="versions-heading">
+  <div class="variation-intro">
+    <div><strong>{name}</strong><h2 id="versions-heading">{t('Regional variations','प्रादेशिक प्रकार')}</h2></div>
+    <a class="text-link" href={url('dishes')+'?variations=1'}>{t('More dishes with variations','असे आणखी पदार्थ')} <ArrowUpRight size={17}/></a>
+  </div>
+  <p class="context">{t('Each account describes a local kitchen or tradition. The recipe below is one way to make the dish.','इथे वेगवेगळ्या ठिकाणच्या घरगुती आणि स्थानिक पद्धती दिल्या आहेत. त्याखाली या पदार्थाची एक पाककृती आहे.')}</p>
+  <div class:list={['versions',{trio:entries.length===3}]}>
+    {entries.map(v=><section class="version" id={'variation-'+v.id}>
+      <a class="compare text-link" href="#variations" data-pagefind-ignore>{name} · {t('Compare all variations','सर्व प्रकार पाहा')} ↑</a>
+      <a class="location" href={url('regions/'+v.region)}>
+        <img src={thumbnail(photo(v.region)!,128)} alt="" loading="lazy" width="62" height="70"/>
+        <div>
+          <h3>{v.place[i]}</h3>
+          <span>{region(v.region).name[i]===v.place[i]?t('Explore region','प्रदेश पाहा'):region(v.region).name[i]} <ArrowUpRight size={15}/></span>
+        </div>
+      </a>
+      <p>{v.detail[i]}</p>
+      <Sources {lang} sources={v.sources}/>
+    </section>)}
+  </div>
+</section>
+<style>
+ #variations{margin:30px 0 58px;scroll-margin-top:30px}
+ .variation-intro,.location,.location span,.variation-intro a{display:flex;align-items:center;gap:6px}
+ .variation-intro{justify-content:space-between;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid var(--edge);padding-bottom:18px}
+ .variation-intro a{min-height:44px}
+ .variation-intro strong{display:block;color:var(--red);margin-bottom:8px;font-weight:600}
+ .context{margin-top:16px;line-height:1.55;color:var(--muted)}
+ .versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 5%}
+ .version{display:flex;flex-direction:column;scroll-margin-top:8px;padding-top:28px}
+ .version:target{box-shadow:inset 0 3px var(--red);padding-top:6px}
+ .compare{display:none}
+ .version:target .compare{display:flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--red)}
+ .location{gap:16px;align-self:flex-start}
+ .location img{object-fit:cover;width:62px;height:70px;border-radius:50% 50% 4px 4px/40% 40% 4px 4px}
+ .location span{color:var(--green);font-size:15px;font-weight:600;margin-top:4px}
+ .location span:lang(mr){font-size:17px}
+ .location:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+ .version p{margin:16px 0 20px;font-size:17px;line-height:1.65;text-wrap:pretty}
+ .version p:lang(mr){font-size:19px;line-height:1.72}
+ .version :global(details){margin: auto 0 0;border-top:0;padding-block:0 12px}
+ .version :global(summary){color:var(--red);font-size:15px}
+ .version :global(summary:lang(mr)){font-size:17px}
+ @media(min-width:1060px){.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}}
+ @media(max-width:740px){
+  .versions{display:block}
+  .variation-intro{gap:0;padding-bottom:6px}
+  #variations{margin-bottom:36px}
+ }
+ @media print{#variations{display:none}}
+</style>

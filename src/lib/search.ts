@@ -1,4 +1,4 @@
-export type Kind='dishes'|'regions'|'ingredients'|'communities'
+export type Kind='dishes'|'regions'|'ingredients'|'communities'|'collections'
 export interface Entry {
   path:string
   kind:Kind

@@ -41,6 +41,67 @@ test('published bilingual recipes and graph edges',()=>{
   }
   assert.equal(graph.ingredients.find(x=>x.id==='chilli-powder').derivedFrom,'red-chilli')
 })
+test('graph nodes and links match the public archive and search records',()=>{
+  const nodes=new Set(graph.nodes.map(n=>n.id))
+  assert.equal(nodes.size,graph.nodes.length)
+  assert.deepEqual(nodes,new Set(JSON.parse(read('dist/search-index.json')).map(row=>row.path)))
+  const edges=new Set()
+  for(const {from,to,kind} of graph.edges){
+    assert(nodes.has(from)&&nodes.has(to)&&from!==to,from+' → '+to)
+    edges.add([from,kind,to].join(' '))
+  }
+  assert.equal(edges.size,graph.edges.length)
+  const reachable=new Set(['ingredients/kokum'])
+  for(const id of reachable){
+    for(const {from,to} of graph.edges){
+      if(id===from)reachable.add(to)
+      if(id===to)reachable.add(from)
+    }
+  }
+  assert.deepEqual(reachable,nodes,'Every entry should be reachable from the graph start')
+  const expect=(...parts)=>assert(edges.has(parts.join(' ')),parts.join(' '))
+  for(const d of graph.dishes){
+    for(const id of d.ingredients)expect('dishes/'+d.id,'uses','ingredients/'+id)
+    for(const id of d.communityIds)expect('dishes/'+d.id,'community','communities/'+id)
+    for(const id of d.regions)expect('dishes/'+d.id,d.variations.some(v=>v.region===id)?'variation':'region','regions/'+id)
+  }
+  for(const r of graph.regions){
+    for(const id of r.crops)expect('regions/'+r.id,r.historical?'historical':'grows','ingredients/'+id)
+  }
+  for(const item of graph.ingredients){
+    if(item.derivedFrom)expect('ingredients/'+item.id,'derived','ingredients/'+item.derivedFrom)
+  }
+  for(const story of graph.collections){
+    for(const id of story.dishes)expect('collections/'+story.id,'collection','dishes/'+id)
+  }
+})
+test('collections, chapters and sourced regional accounts link both ways in each language',()=>{
+  assert(graph.collections.length&&graph.dishes.some(d=>d.variations.length))
+  for(const prefix of ['/','/mr/']){
+    const page=path=>read('dist'+prefix+path+'/index.html')
+    for(const node of graph.nodes){
+      assert(page(node.id).includes('href="'+prefix+'graph/?node='+node.id+'"'),node.id)
+    }
+    for(const story of graph.collections){
+      const slug='collections/'+story.id
+      const html=page(slug)
+      assert(page('collections').includes('href="'+prefix+slug+'/"'))
+      assert(story.sources.length&&html.includes('"ItemList"'))
+      for(const dish of story.dishes){
+        assert(html.includes('id="'+dish+'"')&&html.includes('href="'+prefix+'dishes/'+dish+'/"'),dish)
+        assert(page('dishes/'+dish).includes('href="'+prefix+slug+'/#'+dish+'"'),dish)
+      }
+    }
+    for(const dish of graph.dishes){
+      const html=page('dishes/'+dish.id)
+      for(const v of dish.variations){
+        assert(dish.regions.includes(v.region)&&v.sources.length)
+        assert(html.includes('id="variation-'+v.id+'"')&&html.includes(v.place[prefix==='/'?0:1]),dish.id)
+        for(const [,url] of v.sources)assert(html.includes(url.replaceAll('&','&amp;')),url)
+      }
+    }
+  }
+})
 test('ingredient forms, community links and search records match both languages',()=>{
   const index=JSON.parse(read('dist/search-index.json'))
   const targets=new Set(index.map(row=>row.path))

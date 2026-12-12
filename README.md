@@ -10,6 +10,12 @@ See [Misal Pav in Pune](docs/misal-pav.jpg) and [Batata Vada in Panvel](docs/bat
 
 The collection covers 50 dishes, seven culinary regions and 98 ingredients and crops. Open a dish to read its history, follow a measured recipe or explore the places and crops behind it. The map includes overlapping traditions. Mumbai’s crop list describes historical cultivation.
 
+## Three ways to explore
+
+- [Regional variations](docs/variations.jpg) bring together 20 accounts across seven dishes. Select **Regional variations** at `/dishes/?variations=1` and choose a region to jump to the local account. Each has its own source. The measured recipe is one preparation of the dish.
+- The [food graph](docs/graph.jpg) connects dishes, ingredients, regions, communities and collections. Start with `/graph/?node=ingredients/kokum`, follow a link to Solkadhi, then find the Konkan collection. Select **Regional variation** on Misal Pav to [compare local accounts](docs/graph-comparison.jpg). The URL preserves the centre, relationship filter and page in both languages.
+- [Editorial collections](docs/collections.jpg) at `/collections/` tell four stories through 16 dishes. Open a [Marathi chapter](docs/collection-marathi.jpg), save the recipe or jump straight to its variations. A link in the recipe history returns to that chapter.
+
 [New in the kitchen](docs/kitchen.jpg) and [नव्या पाककृती](docs/marathi-kitchen.jpg) feature Kanda Bhaji, Karanji, Saoji Chicken and Amrakhand. Open the [photo viewer](docs/photo-viewer.jpg) on a recipe to see the full frame, caption and photographer’s credit. The build makes smaller WebP copies for browsing and search.
 
 Select **Cook along** on a recipe to follow one step at a time. Open Ingredients to check items off as you prepare them. The guide keeps your place when you close and reopen it on the same page. Use the arrow keys to move between steps or Escape to return to the recipe. A print button beside Ingredients prints the recipe without the navigation or photos.
@@ -46,9 +52,14 @@ graph LR
   D[Dish] -->|associated with| R[Region]
   D -->|documented in| C[Community]
   D -->|uses| I[Ingredient]
+  F[Collection] -->|features| D
+  D -->|has local account| V[Variation]
+  V -->|documented in| R
+  V --> S[Sources]
+  F --> S
   I -->|made from| P[Crop]
   R -->|grows or grew| P
-  D --> S[Sources]
+  D --> S
   R --> S
 ```
 
@@ -62,6 +73,12 @@ The site pairs Newsreader with Tiro Devanagari Marathi for headings and DM Sans 
 2. Use existing region and ingredient IDs where possible. Add new ingredient names to the pantry. Record an association only when a source supports it. Keep competing histories visible.
 3. Link the original sources and write the recipe in your own words. Follow the [research plan](docs/research.md) for oral histories, attribution and testing. The initial recipes are editorial adaptations pending kitchen and local-language review.
 4. For a licensed photo, add `public/photos/<id>.webp` and record its author, file page, licence and licence URL in [credits](src/data/credits.json). Explain variations in the [bilingual captions](src/lib/photoCaptions.ts). Without a photo the catalogue uses an illustration or the Mejwani mark. Rebuild and run the tests.
+
+### Document a variation or publish a collection
+
+Add local accounts to [variations.json](src/data/variations.json) under an existing dish ID. Include at least two distinct places, stable local IDs, the linked region, bilingual text and a source per account. Credit the specific cook, shop or publication when the evidence is local. Include each region on the dish. The [graph builder](src/lib/graph.ts) marks those regional links as variations and retains each account in `graph.json`.
+
+Use [the Diwali feature](src/content/collections/diwali.md) as a template for a new Markdown file under [collections](src/content/collections). Pick a photographed dish from its chapters for the cover. Give each chapter a different dish ID, a bilingual heading and a short passage. Separate the English and Marathi introductions with `<!-- mr -->`. The build checks the references and generates chapter links, recipe backlinks, search records and graph connections.
 
 ## Vercel
 

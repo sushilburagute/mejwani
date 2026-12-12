@@ -34,7 +34,7 @@ if(!route){
   const [section,id]=route.split('/')
   if(id){
     const parent=section==='communities'?'regions':section
-    const name=parent==='regions'?t('Regions','प्रदेश'):parent==='dishes'?t('Dishes','पदार्थ'):t('Ingredients','जिन्नस')
+    const name=parent==='regions'?t('Regions','प्रदेश'):parent==='dishes'?t('Dishes','पदार्थ'):parent==='collections'?t('Collections','विशेषांक'):t('Ingredients','जिन्नस')
     trail.push({name,item:absolute(url(parent))})
   }
   trail.push({name:recipe?.data.name[i]??title,item:canonical})
@@ -59,7 +59,7 @@ if(collection?.length){
 <link rel="alternate" hreflang="en" href={alternate('en')}/>
 <link rel="alternate" hreflang="mr" href={alternate('mr')}/>
 <link rel="alternate" hreflang="x-default" href={alternate('en')}/>
-<meta property="og:type" content={recipe?'article':'website'}/>
+<meta property="og:type" content={recipe||route.startsWith('collections/')?'article':'website'}/>
 <meta property="og:site_name" content={brand}/>
 <meta property="og:title" content={pageTitle}/>
 <meta property="og:description" content={description}/>

@@ -29,13 +29,14 @@ steps:
   - ["Crush a ladleful of peas against the side of the pot and stir them back in. Add the remaining ½ tsp salt and simmer for 5 minutes. Loosen with hot water if needed. The ragda should flow off the ladle.","डावभर वाटाणे भांड्याच्या कडेला दाबून चुरा आणि पुन्हा मिसळा. उरलेले अर्धा लहान चमचा मीठ घालून ५ मिनिटे उकळा. गरज लागल्यास गरम पाणी घाला. रगडा डावातून सहज ओघळला पाहिजे."]
   - ["Place two patties on each plate and spoon over the hot ragda. Drizzle on both chutneys, then scatter onion, chaat masala, shev and coriander. Serve at once.","प्रत्येक बशीत दोन पॅटिस ठेवून त्यांवर गरम रगडा ओता. दोन्ही चटण्या घाला. वरून कांदा, चाट मसाला, शेव व कोथिंबीर भुरभुरून लगेच वाढा.",["green-chutney","tamarind-chutney","shev"]]
 sources:
+  - ["The Indian Express · Swati Snacks in Tardeo","https://indianexpress.com/article/cities/mumbai/around-town-asha-jhaveri-swati-snacks-tardeo-mumbai-chaat-gujarati-snacks-10107512/lite/"]
   - ["Swati Snacks · The Tardeo restaurant","https://www.swatisnacks.com/restaurants/mumbai/tardeo"]
   - ["The Indian Express · Minakshi Jhaveri’s early chaat menu","https://indianexpress.com/article/cities/mumbai/swati-snacks-asha-jhaveri-indian-chaat-passes-away-at-79-10071649/lite/"]
   - ["Dassana Amit · Mumbai-style ragda patties","https://www.vegrecipesofindia.com/ragda-patties-recipe-mumbai-ragda-patties-recipe/"]
 ---
 
-When Minakshi Jhaveri started Swati Snacks in Tardeo in 1963, ragda pattice shared its small menu with bhel puri, sev puri and pani puri. The name tells you what to expect from the counter. *Ragda* is the thick, pourable white-pea curry. In Mumbai, *pattice* means the shallow-fried potato cakes underneath.
+When Minakshi Jhaveri started Swati Snacks in Tardeo in the early 1960s, ragda pattice shared its small menu with bhel puri, sev puri and pani puri. The name tells you what to expect from the counter. *Ragda* is the thick, pourable white-pea curry. In Mumbai, *pattice* means the shallow-fried potato cakes underneath.
 
 <!-- mr -->
 
-१९६३ मध्ये मीनाक्षी झवेरी यांनी मुंबईच्या ताडदेवमध्ये स्वाती स्नॅक्स सुरू केलं. सुरुवातीच्या मोजक्या पदार्थांत भेळपुरी, शेवपुरी आणि पाणीपुरीच्या जोडीला रगडा पॅटिसही होतं. पांढरे वाटाणे शिजवून, त्यातले थोडे चुरून केलेली दाटसर उसळ म्हणजे रगडा. तव्यावर खरपूस भाजलेली बटाट्याची पॅटिस त्याखाली असतात.
+१९६० च्या दशकाच्या सुरुवातीला मीनाक्षी झवेरी यांनी मुंबईच्या ताडदेवमध्ये स्वाती स्नॅक्स सुरू केलं. सुरुवातीच्या मोजक्या पदार्थांत भेळपुरी, शेवपुरी आणि पाणीपुरीच्या जोडीला रगडा पॅटिसही होतं. पांढरे वाटाणे शिजवून, त्यातले थोडे चुरून केलेली दाटसर उसळ म्हणजे रगडा. तव्यावर खरपूस भाजलेली बटाट्याची पॅटिस त्याखाली असतात.

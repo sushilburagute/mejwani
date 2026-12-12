@@ -1,0 +1,67 @@
+---
+import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
+import Shell from '../../../layouts/Shell.astro'
+import GraphLink from '../../../components/GraphLink.astro'
+import Sources from '../../../components/Sources.astro'
+import Ornament from '../../../components/Ornament.astro'
+import { Save } from '../../../components/DishList'
+import { catalog, locales, local, photo } from '../../../lib/catalog'
+import { variations } from '../../../lib/variations'
+import { features } from '../../../lib/features'
+import { photoCaptions } from '../../../lib/photoCaptions'
+import { duration } from '../../../lib/display'
+import '../../../editions.css'
+export async function getStaticPaths(){
+  const dishes=await catalog()
+  const issues=await features(dishes)
+  return locales.flatMap(({params,props})=>issues.map((issue,n)=>({
+    params:{...params,id:issue.id},props:{...props,issue,next:issues[(n+1)%issues.length],
+      selected:issue.data.sections.map(s=>dishes.find(d=>d.id===s.dish)!)}
+  })))
+}
+const {lang,issue,next,selected}=Astro.props
+const {t,url,i,num}=local(lang)
+const {data:f,id}=issue
+const opening=issue.body!.split('<!-- mr -->')[i].trim().split(/\r?\n\r?\n/)
+---
+<Shell {lang} title={f.title[i]} description={f.intro[i]} cover={photo(f.cover)} coverAlt={f.title[i]} collection={selected}>
+  <article class="wrap page edition" data-pagefind-body>
+    <a class="read-link" href={url('collections')}><ArrowLeft size={18}/>{t('Collections','विशेषांक')}</a>
+    <div class="edition-title">
+      <div class="edition-theme"><Ornament/>{f.theme[i]}<Ornament/></div>
+      <h1>{f.title[i]}</h1>
+      <p>{f.intro[i]}</p>
+    </div>
+    <div class="contents" data-pagefind-ignore>
+      {selected.map((d,n)=><a href={'#'+d.id}><span>{num(n+1)}</span>{d.data.name[i]}</a>)}
+    </div>
+    <div class="opening">
+      {opening.map(p=><p>{p.split('*').map((part,n)=>n%2?<em>{part}</em>:part)}</p>)}
+    </div>
+    {selected.map(({id:slug,data:d},n)=><section class="chapter" id={slug}>
+      <figure>
+        <a class="still" data-photo={slug} href={url('dishes/'+slug)} aria-label={d.name[i]}>
+          {photo(slug)?<img src={photo(slug)!} width="820" height="665" alt={photoCaptions[slug]?.[i]??d.name[i]} loading={n?'lazy':'eager'}/>:<div class="illustration" data-art={slug}/>}
+        </a>
+        <Save {lang} id={slug} name={d.name[i]} client:visible/>
+        {photo(slug)&&<figcaption class="note" data-pagefind-ignore>{photoCaptions[slug]?.[i]} <a href={url('credits')+'#'+slug}>{t('Photo credit','छायाचित्राचे श्रेय')}</a></figcaption>}
+      </figure>
+      <div class="chapter-copy">
+        <div class="chapter-name"><span>{num(n+1)}</span>{d.name[i]} <small lang={i?'en':'mr'}>{d.name[1-i]}</small></div>
+        <h2>{f.sections[n].heading[i]}</h2>
+        <p>{f.sections[n].text[i].split('*').map((part,k)=>k%2?<em>{part}</em>:part)}</p>
+        <div class="chapter-action"><a class="read-link" href={url('dishes/'+slug)}>{t('View recipe','पाककृती पाहा')} <ArrowRight size={18}/></a>
+        <span><Clock3 size={17}/>{duration(d.minutes,lang)}</span>
+        {variations[slug]&&<a class="read-link" href={url('dishes/'+slug)+'#variations'}>{t('Compare variations','प्रकारांची तुलना करा')} <ArrowRight size={18}/></a>}
+        </div>
+      </div>
+    </section>)}
+    <div class="edition-end">
+      <Sources {lang} sources={f.sources}/>
+      <GraphLink {lang} node={'collections/'+id}/>
+      <a class="next-edition" href={url('collections/'+next.id)}>
+        <div><span>{t('Next collection','पुढचा विशेषांक')}</span><h2>{next.data.title[i]}</h2></div><ArrowRight size={30}/>
+      </a>
+    </div>
+  </article>
+</Shell>

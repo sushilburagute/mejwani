@@ -15,8 +15,8 @@ export default function SearchBox({lang}:{lang:Lang}){
   const input=useRef<HTMLInputElement>(null)
   const q=value.trim()
   const labels:Record<Kind,string>=i
-    ?{dishes:'पदार्थ',regions:'प्रदेश',ingredients:'जिन्नस',communities:'समुदाय'}
-    :{dishes:'Dishes',regions:'Regions',ingredients:'Ingredients',communities:'Communities'}
+    ?{dishes:'पदार्थ',regions:'प्रदेश',ingredients:'जिन्नस',communities:'समुदाय',collections:'विशेषांक'}
+    :{dishes:'Dishes',regions:'Regions',ingredients:'Ingredients',communities:'Communities',collections:'Collections'}
 
   async function load(){
     if(loading.current||entries.length)return

@@ -1,7 +1,7 @@
 ---
 name: ["Puran Poli","पुरणपोळी"]
 intro: ["A wheaten flatbread rolled so thin that the sweet chana dal filling shows through in golden patches.","गव्हाच्या पातळ पारीत हरभऱ्याच्या डाळीचं गोड पुरण अगदी कडेपर्यंत भरलेली पोळी."]
-regions: ["western-maharashtra","konkan"]
+regions: ["western-maharashtra","konkan","vidarbha","kolhapur","khandesh"]
 communities: []
 category: sweet
 minutes: 120

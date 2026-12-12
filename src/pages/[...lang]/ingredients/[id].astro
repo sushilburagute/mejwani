@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
+import GraphLink from '../../../components/GraphLink.astro'
 import DishList from '../../../components/DishList'
 import { locales, local, catalog, summary, crop } from '../../../lib/catalog'
 import { ingredient, ingredients } from '../../../lib/ingredients'
@@ -25,6 +26,7 @@ const description=recipes
   <div>
     <a class="text-link" href={url('ingredients')}>← {t('Ingredients & crops','जिन्नस आणि पिके')}</a>
     <h1>{item.name[i]} <small lang={i?'en':'mr'}>{item.name[1-i]}</small></h1>
+    <GraphLink {lang} node={'ingredients/'+item.id}/>
   </div>
   <dl>
     {parent!==item.id&&<div><dt>{t('Made from','मुख्य पीक')}</dt><dd><a href={url('ingredients/'+parent)}>{ingredient(parent)[i]}</a></dd></div>}

@@ -1,0 +1,23 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import FoodGraph from '../../components/FoodGraph'
+import { local, locales } from '../../lib/catalog'
+import { archive } from '../../lib/graph'
+export function getStaticPaths(){return locales}
+const {lang}=Astro.props
+const {t}=local(lang)
+const {graph}=await archive()
+const title=t('Food graph','चवींची नाती')
+---
+<Shell {lang} {title} description={t('Explore connections between Maharashtrian recipes, ingredients, crops, culinary regions, communities and editorial collections.','महाराष्ट्रातील पदार्थ, जिन्नस, पिके, प्रदेश, समुदाय आणि विशेषांक यांचं नातं शोधा.')}>
+  <section class="wrap page explorer">
+    <h1>{title}</h1>
+    <p>{t('Follow a connection or open the centre to read more.','नातं शोधण्यासाठी एखादा पर्याय निवडा. अधिक वाचण्यासाठी मध्यभागी असलेली नोंद उघडा.')}</p>
+    <FoodGraph client:load {lang} {graph}/>
+    <noscript><p>{t('Turn on JavaScript to explore the graph.','चवींची नाती पाहण्यासाठी जावास्क्रिप्ट सुरू करा.')}</p></noscript>
+  </section>
+</Shell>
+<style>
+.explorer h1{font-size:clamp(38px,4.3vw,62px);margin:0 0 10px}
+.explorer>p{color:var(--muted);margin-bottom:22px;text-wrap:pretty}
+</style>

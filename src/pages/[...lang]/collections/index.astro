@@ -1,0 +1,31 @@
+---
+import { ArrowRight } from 'lucide-react'
+import Shell from '../../../layouts/Shell.astro'
+import Editions from '../../../components/Editions.astro'
+import Ornament from '../../../components/Ornament.astro'
+import { catalog, locales, local, photo } from '../../../lib/catalog'
+import { features } from '../../../lib/features'
+import '../../../editions.css'
+export function getStaticPaths(){return locales}
+const {lang}=Astro.props
+const {i,t,url}=local(lang)
+const [lead,...rest]=await features(await catalog())
+const f=lead.data
+---
+<Shell {lang} title={t('Collections of Maharashtrian food stories','महाराष्ट्राच्या खाद्यसंस्कृतीचे विशेषांक')}
+  cover={photo(f.cover)} coverAlt={f.title[i]}
+  description={t('Read a collection of recipes together, from the Diwali faral tin to the snack counters of Mumbai.','दिवाळीच्या फराळापासून मुंबईच्या खाऊगल्ल्यांपर्यंत, एकमेकांशी जोडलेल्या पदार्थांच्या गोष्टी खास विशेषांकांत वाचा.')}>
+  <section class="wrap page">
+    <h1>{t('Collections','विशेषांक')}</h1>
+    <a class="edition-cover" href={url('collections/'+lead.id)}>
+      <div class="still" data-photo={f.cover}><img src={photo(f.cover)!} alt="" width="900" height="700" fetchpriority="high"/></div>
+      <div class="cover-copy">
+        <div class="edition-theme"><Ornament/>{f.theme[i]}</div>
+        <h2>{f.title[i]}</h2><p>{f.intro[i]}</p>
+        <span>{t('Read the collection','विशेषांक वाचा')} <ArrowRight size={19}/></span>
+      </div>
+    </a>
+    <h2 class="more-issues">{t('More collections','आणखी विशेषांक')}</h2>
+    <Editions {lang} issues={rest}/>
+  </section>
+</Shell>

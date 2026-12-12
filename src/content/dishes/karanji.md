@@ -35,12 +35,12 @@ sources:
   - ["Dassana Amit · Shaping and sealing a karanji","https://www.vegrecipesofindia.com/karanji-recipe-maharashtrian-karanji-recipe/"]
 ---
 
-The crescent gives little away about what’s inside. In a 2021 survey of Diwali cooking, Asha Patil described a dried coconut filling in Khandesh. Food historian Mohsina Mukadam pointed to a different filling found in the Konkan, made with besan.
+The crescent gives little away about what’s inside. Even the pastry can change. In her account of Diwali faral, food historian Mohsina Mukadam describes the delicate layers of a satyachi karanji and the care they take to fry.
 
 Karanjya turn up in accounts of Diwali cooking in Pune and Parbhani and on the counters of Nagpur’s Itwari market. This version pairs dried coconut with a little roasted rava inside a single layer of pastry.
 
 <!-- mr -->
 
-करंजीचा चंद्रकोरीसारखा आकार पाहून आतलं सारण ओळखता येईलच असं नाही. २०२१ मध्ये दिवाळीच्या फराळाविषयी बोलताना आशा पाटील यांनी खानदेशातल्या सुक्या खोबऱ्याच्या सारणाचा उल्लेख केला. खाद्यसंस्कृतीच्या अभ्यासक मोहसिना मुकादम यांनी कोकणातल्या बेसनाच्या सारणाची आठवण सांगितली.
+करंजीचा चंद्रकोरीसारखा आकार पाहून आतलं सारण ओळखता येईलच असं नाही. तिची पारीही वेगवेगळ्या पद्धतींनी करतात. दिवाळीच्या फराळाविषयी बोलताना खाद्यसंस्कृतीच्या अभ्यासक मोहसिना मुकादम यांनी साट्याच्या करंजीच्या नाजूक पदरांचं वर्णन केलं आहे. अशी करंजी तळताना विशेष काळजी घ्यावी लागते.
 
 पुण्यातल्या आणि परभणीतल्या घरच्या फराळात आणि नागपूरच्या इतवारी बाजारातही करंज्या दिसतात. इथली करंजी एकपदरी आहे. तिच्या सारणात सुक्या खोबऱ्याबरोबर थोडा भाजलेला रवा घातला आहे.

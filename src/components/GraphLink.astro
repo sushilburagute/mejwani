@@ -1,0 +1,14 @@
+---
+import { Network } from 'lucide-react'
+import { local, type Lang } from '../lib/catalog'
+interface Props { lang: Lang, node:string }
+const {lang,node}=Astro.props
+const {url,t}=local(lang)
+---
+<a class="graph-link text-link" href={url('graph')+'?node='+node} data-pagefind-ignore>
+  <Network size={18}/>{t('Explore connections','चवींची नाती पाहा')}
+</a>
+<style>
+.graph-link{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+@media print{.graph-link{display:none}}
+</style>

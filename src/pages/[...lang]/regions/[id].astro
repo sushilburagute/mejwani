@@ -1,5 +1,6 @@
 ---
 import Shell from '../../../layouts/Shell.astro'
+import GraphLink from '../../../components/GraphLink.astro'
 import DishList from '../../../components/DishList'
 import Sources from '../../../components/Sources.astro'
 import { locales, local, catalog, summary, photo } from '../../../lib/catalog'
@@ -22,6 +23,7 @@ const dishes=(await catalog()).filter(d=>d.data.regions.includes(r.id))
     <h3>{r.id==='mumbai'?t('Historically grown','पूर्वीची पिके'):t('Regional crops','भागातील पिके')}</h3>
     <div class="tags">{r.crops.map(c=><a class="chip" href={url('ingredients/'+c[0])}>{c[i+1]}</a>)}</div>
     <Sources sources={r.sources} lang={lang}/>
+    <GraphLink {lang} node={'regions/'+r.id}/>
   </div>
   <div class="still"><img src={photo(r.id)!} alt={r.name[i]}/></div>
 </div>

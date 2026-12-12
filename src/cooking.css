@@ -1,4 +1,6 @@
 .recipe .places{color:var(--green);gap:6px 16px}
+.recipe-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;margin-top:10px}
+@media print{.recipe-links{display:none}}
 .recipe .places svg{margin-right:-9px}
 .recipe .feature .still{border-radius:14px}
 .recipe .feature h1{margin-block:24px 16px}

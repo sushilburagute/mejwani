@@ -19,4 +19,13 @@ const dishes = defineCollection({
     return new Set(ids).size===ids.length&&ids.every(id=>dish.ingredients.some(row=>row[0]===id))
   },'Step quantities must refer to unique ingredients in this recipe.')
 })
-export const collections = { dishes }
+const features = defineCollection({
+  loader: glob({base:'./src/content/collections', pattern:'*.md'}),
+  schema: z.object({
+    title: pair, theme: pair, intro: pair, cover: slug,
+    sections: z.array(z.object({dish:slug,heading:pair,text:pair})).min(2),
+    sources: z.array(source).min(1)
+  }).refine(f=>f.sections.some(s=>s.dish===f.cover),'The cover must feature a dish in this collection.')
+    .refine(f=>new Set(f.sections.map(s=>s.dish)).size===f.sections.length,'Repeated collection dish.')
+})
+export const collections = { dishes, features }

@@ -1,0 +1,44 @@
+---
+import { ArrowRight } from 'lucide-react'
+import { local, photo, type Lang } from '../lib/catalog'
+import type { Feature } from '../lib/features'
+import { thumbnail } from '../lib/display'
+interface Props { lang:Lang, issues:Feature[] }
+const {lang,issues}=Astro.props
+const {url,i,t,num}=local(lang)
+---
+<div class="editions">
+  {issues.map(({id,data:f})=><a href={url('collections/'+id)}>
+    <div class="still" data-photo={f.cover}>
+      <img loading="lazy" width="640" height="470" src={thumbnail(photo(f.cover)!,640)} alt=""/>
+    </div>
+    <span>{f.theme[i]} <b>✦</b> {num(f.sections.length)} {t('recipes','पाककृती')}</span>
+    <h3>{f.title[i]} <ArrowRight size={21}/></h3>
+    <p>{f.intro[i]}</p>
+  </a>)}
+</div>
+<style>
+.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2.4%}
+.editions span{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--red);font-weight:600;margin:19px 0 9px}
+.editions span:lang(mr){font-size:17px}
+.editions b{color:#aa7639;font-size:12px}
+.editions h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-wrap:pretty}
+.editions p{margin-top:10px;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.editions a:hover h3{color:var(--red)}
+.editions a:hover img{transform:scale(1.035)}
+@media(max-width:780px){
+ .editions{grid-template-columns:1fr;gap:25px}
+ .editions a{display:grid;grid-template-columns:34% 1fr;gap:3px 5%;align-items:center}
+ .editions .still{grid-row:1/4;width:100%;height:100%;min-height:116px;max-height:188px;aspect-ratio:auto}
+ .editions span,.editions p{margin:0}
+ .editions h3{margin-block:6px}
+}
+@media(max-width:560px){
+ .editions a{grid-template-columns:31% 1fr}
+ .editions p,.editions h3 :global(svg){display:none}
+ .editions span{font-size:13px;gap:6px;align-self:end;flex-wrap:wrap}
+ .editions span:lang(mr){font-size:16px}
+ .editions h3{font-size:23px;align-self:start}
+ .editions h3:lang(mr){font-size:22px}
+}
+</style>

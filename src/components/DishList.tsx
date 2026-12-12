@@ -22,11 +22,11 @@ export function Save({id,name,lang,onToggle}:{id:string,name:string,lang:Lang,on
 }
 type Place={id:string,name:string[]}
 const noPlaces:Place[]=[]
-const defaults={category:'',region:'',sort:''}
+const defaults={category:'',region:'',sort:'',variations:''}
 export default function DishList({lang,items,filter=false,saved=false,places=noPlaces}:{lang:Lang,items:Summary[],filter?:boolean,saved?:boolean,places?:Place[]}){
   const i=lang==='mr'?1:0
   const [filters,setFilters]=useState(defaults)
-  const {category,region,sort}=filters
+  const {category,region,sort,variations}=filters
   const [love,setLove]=useState<Record<string,number>>({})
   const [ids,setIds]=useState<string[]>([])
   const [ready,setReady]=useState(false)
@@ -40,6 +40,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
         setFilters({
           category:items.find(d=>d.category===query.get('category'))?.category??'',
           region:places.find(p=>p.id===query.get('region'))?.id??'',
+          variations:query.get('variations')==='1'?'1':'',
           sort:['time','ease','spice','love'].includes(selected)?selected:''
         })
       }
@@ -64,7 +65,8 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
     history.replaceState(history.state,'',url)
     window.dispatchEvent(new Event('filterschange'))
   }
-  const list=items.filter(d=>(!saved||ids.includes(d.id))&&(!category||d.category===category)&&(!region||d.regions.includes(region)))
+  const list=items.filter(d=>(!saved||ids.includes(d.id))&&(!category||d.category===category)
+    &&(variations?d.variants.some(v=>!region||v.region===region):!region||d.regions.includes(region)))
   if(filter||saved)list.sort((a,b)=>a.name[i].localeCompare(b.name[i],lang))
   if(sort==='time')list.sort((a,b)=>a.minutes-b.minutes)
   if(sort==='ease')list.sort((a,b)=>b.ease-a.ease)
@@ -92,8 +94,10 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
         <option value="spice">{i?'जास्त तिखट':'Spiciest'}</option>
         <option value="love">{i?'माझी आवड':'My ratings'}</option>
       </select><ChevronDown size={16}/></label>
+      <label className="variant-filter"><input type="checkbox" checked={!!variations}
+        onChange={e=>apply({...filters,variations:e.target.checked?'1':''})}/>{i?'प्रादेशिक प्रकार':'Regional variations'}</label>
       <div className="match-count">
-        {(category||region||sort)&&<button className="text-link" onClick={()=>apply(defaults)}>{i?'सर्व दाखवा':'Reset'}</button>}
+        {(category||region||sort||variations)&&<button className="text-link" onClick={()=>apply(defaults)}>{i?'सर्व दाखवा':'Reset'}</button>}
         <span aria-live="polite">{num(list.length)} {i?'पदार्थ':list.length===1?'dish':'dishes'}</span>
       </div>
     </div>}
@@ -102,10 +106,12 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
       :(i?'या यादीतील पदार्थांना तुम्ही अजून गुण दिलेले नाहीत. पदार्थ उघडून ‘तुमचे मत’ या भागात गुण द्या.':'You haven’t rated any dishes in this list yet. Open a recipe and choose “Rate this dish” to rank it here.')}</p>}
     {ready&&!list.length&&<p className="empty">{saved?(i?'अजून कोणताही पदार्थ जपलेला नाही.':'No dishes saved on this device yet.'):(i?'या निवडीत सध्या पदार्थ नाहीत.':'No dishes match these filters.')} <a href={root}>{i?'सर्व पदार्थ पाहा':'Browse all dishes'}</a></p>}
     <div className="dish-grid">{list.map(d=>{
-      const names=d.regions.map(id=>places.find(p=>p.id===id)?.name[i])
+      const variant=variations&&d.variants.find(v=>v.region===region)
+      const regions=variations?[...new Set(d.variants.map(v=>v.region))]:d.regions
+      const names=regions.map(id=>places.find(p=>p.id===id)?.name[i])
       const selected=region?places.find(p=>p.id===region)?.name[i]:names[0]
       return <article key={d.id}>
-      <a href={root+d.id+'/'}>
+      <a href={root+d.id+'/'+(variant?'#variation-'+variant.id:variations?'#variations':'')}>
         <div className="still" data-photo={d.id}>{d.image?<img src={thumbnail(d.image,320)}
           srcSet={thumbnail(d.image,320)+' 320w, '+thumbnail(d.image,640)+' 640w'}
           sizes="(max-width: 580px) 260px, (max-width: 870px) 60vw, 480px"
@@ -114,7 +120,7 @@ export default function DishList({lang,items,filter=false,saved=false,places=noP
         </div>
         <div className="dish-info">
           <h3>{d.name[i]}</h3><p className="second-name" lang={i?'en':'mr'}>{d.name[1-i]}</p>
-          <div className="meta"><span>{cats[d.category][i]}</span>
+          <div className="meta"><span>{variations?num(d.variants.length)+(i?' प्रकार':' variations'):cats[d.category][i]}</span>
             {filter&&<span className="origin" title={names.join(', ')}>
               <span aria-hidden="true">{selected}{names.length>1?' +'+num(names.length-1):''}</span>
               <span className="sr-only">{names.join(', ')}</span>

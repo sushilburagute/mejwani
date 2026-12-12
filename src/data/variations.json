@@ -1,0 +1,376 @@
+{
+  "karanji": [
+    {
+      "id": "khandesh",
+      "region": "khandesh",
+      "place": [
+        "Khandesh",
+        "खानदेश"
+      ],
+      "detail": [
+        "In the Khandeshi karanji described by Asha Patil, dried coconut gives the filling its texture. The first bite scatters a few flakes into your hand.",
+        "आशा पाटील यांनी सांगितलेल्या खानदेशी करंजीत सुक्या खोबऱ्याचं सारण असतं. पहिला घास घेताच खोबऱ्याचा थोडा चुरा हातावर पडतो."
+      ],
+      "sources": [
+        [
+          "Ardhra Nair, The Times of India · Regional faral",
+          "https://timesofindia.indiatimes.com/city/pune/traditional-new-trends-in-festival-of-faral/articleshow/87516473.cms"
+        ]
+      ]
+    },
+    {
+      "id": "konkan",
+      "region": "konkan",
+      "place": [
+        "Konkan",
+        "कोकण"
+      ],
+      "detail": [
+        "Food historian Mohsina Mukadam describes a coastal karanji filled with besan. In this version, chickpea flour takes the place of coconut and rava.",
+        "खाद्यसंस्कृतीच्या अभ्यासक मोहसिना मुकादम यांनी कोकणातल्या बेसनाच्या करंजीचं वर्णन केलं आहे. या प्रकारात खोबरं आणि रवा यांऐवजी बेसनाचं सारण भरतात."
+      ],
+      "sources": [
+        [
+          "Ardhra Nair, The Times of India · Regional faral",
+          "https://timesofindia.indiatimes.com/city/pune/traditional-new-trends-in-festival-of-faral/articleshow/87516473.cms"
+        ]
+      ]
+    }
+  ],
+  "misal-pav": [
+    {
+      "id": "pune",
+      "region": "western-maharashtra",
+      "place": [
+        "Pune",
+        "पुणे"
+      ],
+      "detail": [
+        "At Bedekar in Narayan Peth, bottle gourd and tomato go into the rassa. Jaggery rounds off the tang, and the kitchen makes its own shev and chivda for the topping.",
+        "नारायण पेठेतल्या बेडेकरांच्या मिसळीच्या रस्स्यात दुधी भोपळा आणि टोमॅटो घालतात. आंबटपणाला गुळाची गोडी मिळते. वरची शेव आणि चिवडाही तिथेच बनवतात."
+      ],
+      "sources": [
+        [
+          "The Indian Express · Pune on My Plate",
+          "https://indianexpress.com/article/cities/pune/pune-on-my-plate-must-try-misal-spots-after-tasteatlas-global-recognition-10065031/lite/"
+        ]
+      ]
+    },
+    {
+      "id": "kolhapur",
+      "region": "kolhapur",
+      "place": [
+        "Kolhapur",
+        "कोल्हापूर"
+      ],
+      "detail": [
+        "At Phadtare Misal Centre, sprouted pulses share the plate with batata bhaji. A scattering of finely chopped onion and shev goes on top, with a spoonful of curd alongside.",
+        "फडतरे मिसळ सेंटरमध्ये मोड आलेल्या कडधान्यांत बटाट्याची भाजी मिसळतात. वर बारीक चिरलेला कांदा आणि शेव पसरतात. सोबतीला चमचाभर दही असतं."
+      ],
+      "sources": [
+        [
+          "The Times of India · Regional misals",
+          "https://timesofindia.indiatimes.com/life-style/spotlight/vegan-or-not-you-must-try-these-misal-variants/amp_articleshow/100039214.cms"
+        ]
+      ]
+    },
+    {
+      "id": "mumbai",
+      "region": "mumbai",
+      "place": [
+        "Mumbai",
+        "मुंबई"
+      ],
+      "detail": [
+        "Dadar’s Aaswad chooses matki for the way it takes up the spices. The cooks grind the wet masala every day and the dry blend every other day.",
+        "दादरच्या आस्वादमध्ये मिसळीसाठी मटकी निवडतात, कारण तिच्यात मसाला छान मुरतो. ओलं वाटण रोज ताजं करतात आणि सुका मसाला दोन दिवसांनी पुन्हा दळतात."
+      ],
+      "sources": [
+        [
+          "The Indian Express · A plate of sunshine",
+          "https://indianexpress.com/article/express-sunday-eye/families-in-food-a-plate-of-sunshine-5249921/lite/"
+        ]
+      ]
+    },
+    {
+      "id": "nagpur",
+      "region": "vidarbha",
+      "place": [
+        "Nagpur",
+        "नागपूर"
+      ],
+      "detail": [
+        "At Nagpur’s Courtyard Food Court, the tarri carries the heat of Saoji masala. It goes straight over the farsan, with pav on the side to soak up the gravy.",
+        "नागपूरच्या कोर्टयार्ड फूड कोर्टमध्ये तर्रीला सावजी मसाल्याचा झणका असतो. फरसाणावर गरम तर्री ओततात आणि त्यात बुडवून खायला सोबत पाव देतात."
+      ],
+      "sources": [
+        [
+          "The Times of India · Regional misals",
+          "https://timesofindia.indiatimes.com/life-style/spotlight/vegan-or-not-you-must-try-these-misal-variants/amp_articleshow/100039214.cms"
+        ]
+      ]
+    }
+  ],
+  "vada-pav": [
+    {
+      "id": "mumbai",
+      "region": "mumbai",
+      "place": [
+        "Dadar, Mumbai",
+        "दादर, मुंबई"
+      ],
+      "detail": [
+        "At Ashok Vada Pav, the cooks drizzle besan batter through a slotted spoon into hot oil. They tuck the crisp chura into the pav with the vada and three chutneys.",
+        "अशोक वडापावमध्ये झाऱ्यातून बेसनाचं पीठ गरम तेलात सोडून कुरकुरीत चुरा तयार करतात. पावात वड्याबरोबर हा चुरा आणि तीन चटण्या घालतात."
+      ],
+      "sources": [
+        [
+          "The Indian Express · Ashok Vada Pav",
+          "https://indianexpress.com/article/cities/mumbai/ashok-vada-pav-dadar-kirti-college-tasteatlas-ranking-history-10759907/"
+        ]
+      ]
+    },
+    {
+      "id": "pune",
+      "region": "western-maharashtra",
+      "place": [
+        "Camp, Pune",
+        "कॅम्प, पुणे"
+      ],
+      "detail": [
+        "Garden Vada Pav makes a long, flat vada and has its bread baked to fit. Chopped raw onion and pickled chillies come alongside.",
+        "गार्डन वडापावचा वडा लांबट आणि चपटा असतो. त्याच्या मापाचा पाव खास भाजून घेतात. सोबत चिरलेला कच्चा कांदा आणि मिरचीचं लोणचं देतात."
+      ],
+      "sources": [
+        [
+          "Condé Nast Traveller India · Garden Vada Pav",
+          "https://www.cntraveller.in/story/best-street-food-in-pune-eat-garden-vada-pav-camp-address-time-price/"
+        ]
+      ]
+    }
+  ],
+  "bhel-puri": [
+    {
+      "id": "mumbai",
+      "region": "mumbai",
+      "place": [
+        "Mumbai",
+        "मुंबई"
+      ],
+      "detail": [
+        "In Dassana Amit’s Mumbai-style wet bhel, sweet tamarind chutney meets green chutney and a hot garlic one. She crumbles baked papdi into the mix and finishes with sev.",
+        "दसाना अमित यांच्या मुंबईच्या ओल्या भेळीत चिंचेची गोड चटणी, हिरवी चटणी आणि लसणाची झणझणीत चटणी एकत्र येतात. त्यात भाजलेली पापडी चुरून वर शेव घालतात."
+      ],
+      "sources": [
+        [
+          "Dassana’s Veg Recipes · Mumbai bhel puri",
+          "https://www.vegrecipesofindia.com/bhel-puri-mumbai-bhel-puri/"
+        ]
+      ]
+    },
+    {
+      "id": "pune",
+      "region": "western-maharashtra",
+      "place": [
+        "Pune",
+        "पुणे"
+      ],
+      "detail": [
+        "Rajesh Bhel Kendra offers matki bhel alongside the dry and wet versions. Regulars single out the balance of ginger and chilli in the chutney.",
+        "राजेश भेळ केंद्रात सुक्या आणि ओल्या भेळीसोबत मटकी भेळही मिळते. इथल्या चटणीतलं आलं आणि मिरचीचं नेमकं प्रमाण नेहमीच्या खवय्यांना खास आवडतं."
+      ],
+      "sources": [
+        [
+          "The Indian Express · Rajesh Bhel Kendra",
+          "https://indianexpress.com/article/cities/pune/pune-sadashiv-peth-old-world-eateries-raja-ices-8668670/lite/"
+        ]
+      ]
+    }
+  ],
+  "ukadiche-modak": [
+    {
+      "id": "konkan",
+      "region": "konkan",
+      "place": [
+        "Konkan",
+        "कोकण"
+      ],
+      "detail": [
+        "Marathimati’s Konkani recipe starts with rice washed and dried in the shade before milling. The cook measures two parts fresh coconut to one part jaggery and steams the modak on a banana leaf.",
+        "मराठीमातीच्या कोकणी कृतीत तांदूळ धुऊन सावलीत वाळवतात आणि मग दळतात. सारणात दोन वाट्या ओल्या खोबऱ्याला एक वाटी गूळ असं प्रमाण ठेवतात. केळीच्या पानावर मोदक उकडतात."
+      ],
+      "sources": [
+        [
+          "मराठीमाती · कोकणी पद्धतीचे उकडीचे मोदक",
+          "https://www.marathimati.com/2018/09/ukadiche-modak-konkani-method-recipe.html"
+        ]
+      ]
+    },
+    {
+      "id": "pune",
+      "region": "western-maharashtra",
+      "place": [
+        "Tathawade, Pune",
+        "ताथवडे, पुणे"
+      ],
+      "detail": [
+        "Mishtees by Madhuri blends three kinds of rice for the pleated casing. Ambemohor, Indrayani and basmati enclose a coconut filling scented with saffron, cardamom and nutmeg.",
+        "मिश्टीज बाय माधुरीमध्ये मोदकाच्या पारीसाठी आंबेमोहोर, इंद्रायणी आणि बासमती हे तीन तांदूळ एकत्र दळतात. खोबऱ्याच्या सारणाला केशर, वेलची आणि जायफळाचा सुगंध असतो."
+      ],
+      "sources": [
+        [
+          "Condé Nast Traveller India · Ukadiche modak in Mumbai and Pune",
+          "https://www.cntraveller.in/story/where-to-get-your-fix-of-ukadiche-modak-in-mumbai-and-pune-this-festive-season/"
+        ]
+      ]
+    },
+    {
+      "id": "mumbai",
+      "region": "mumbai",
+      "place": [
+        "Prabhadevi, Mumbai",
+        "प्रभादेवी, मुंबई"
+      ],
+      "detail": [
+        "Modakam, near Siddhivinayak temple, makes a generously sized modak. Both sugar and jaggery sweeten the coconut inside, and a pour of ghee follows the steaming.",
+        "सिद्धिविनायक मंदिराजवळच्या मोदकममध्ये उकडीचा मोदक चांगला मोठा असतो. खोबऱ्याच्या सारणात गूळ आणि साखर दोन्ही घालतात. वाफवून झाला की वरून तुपाची धार सोडतात."
+      ],
+      "sources": [
+        [
+          "Condé Nast Traveller India · Ukadiche modak in Mumbai and Pune",
+          "https://www.cntraveller.in/story/where-to-get-your-fix-of-ukadiche-modak-in-mumbai-and-pune-this-festive-season/"
+        ]
+      ]
+    }
+  ],
+  "puran-poli": [
+    {
+      "id": "nagpur",
+      "region": "vidarbha",
+      "place": [
+        "Nagpur",
+        "नागपूर"
+      ],
+      "detail": [
+        "A 2018 survey of puran poli records sugar as a common sweetener in Nagpur. Across Vidarbha, the authors also found a particularly generous layer of puran inside the poli.",
+        "पुरणपोळीवरच्या २०१८ च्या अभ्यासात नागपूरला पुरणात बरेचदा साखर घालतात अशी नोंद आहे. विदर्भातल्या पोळीत पुरणही सढळ हाताने भरतात."
+      ],
+      "sources": [
+        [
+          "Ware et al. · Puran Poli, A Signature Dish of Maharashtra (2018)",
+          "https://www.researchgate.net/publication/330926417_Puran_Poli_A_Signature_Dish_of_Maharashtra"
+        ]
+      ]
+    },
+    {
+      "id": "kolhapur",
+      "region": "kolhapur",
+      "place": [
+        "Kolhapur",
+        "कोल्हापूर"
+      ],
+      "detail": [
+        "In the Kolhapur version recorded by Ware and colleagues, cooks sweeten the puran by stirring jaggery into the cooked chana dal.",
+        "वारे आणि सहकाऱ्यांनी नोंदवलेल्या कोल्हापुरी पद्धतीत शिजलेल्या हरभऱ्याच्या डाळीत गूळ मिसळून पुरण तयार करतात."
+      ],
+      "sources": [
+        [
+          "Ware et al. · Puran Poli, A Signature Dish of Maharashtra (2018)",
+          "https://www.researchgate.net/publication/330926417_Puran_Poli_A_Signature_Dish_of_Maharashtra"
+        ]
+      ]
+    },
+    {
+      "id": "konkan",
+      "region": "konkan",
+      "place": [
+        "Konkan",
+        "कोकण"
+      ],
+      "detail": [
+        "In one coastal variation, coconut finds its way into the poli twice. Grated coconut goes into the filling, and jaggery made from coconut palm sap sometimes sweetens it.",
+        "कोकणातल्या एका प्रकारात नारळ दोन रूपांत भेटतो. पुरणात किसलेलं खोबरं असतं आणि कधी त्याला गोडी येते ती माडाच्या रसापासून केलेल्या गुळाची."
+      ],
+      "sources": [
+        [
+          "Ware et al. · Puran Poli, A Signature Dish of Maharashtra (2018)",
+          "https://www.researchgate.net/publication/330926417_Puran_Poli_A_Signature_Dish_of_Maharashtra"
+        ]
+      ]
+    },
+    {
+      "id": "jalgaon",
+      "region": "khandesh",
+      "place": [
+        "Jalgaon",
+        "जळगाव"
+      ],
+      "detail": [
+        "A writer in Loksatta recalls a surprise at her in-laws’ table in Jalgaon. The family dipped each bite of sweet puran poli into a bowl of intensely sweet aamras.",
+        "लोकसत्तेतल्या एका लेखात लेखिका जळगावच्या सासरची एक गमतीदार आठवण सांगतात. आधीच गोड असलेली पुरणपोळी घासागणिक मिट्ट गोड आमरसात बुडवून खायची!"
+      ],
+      "sources": [
+        [
+          "लोकसत्ता · लग्नानंतर बदललेली खाद्यसंस्कृती",
+          "https://www.loksatta.com/chaturang/maharashtrian-woman-after-marriage-food-culture-of-different-parts-of-maharashtra-css-98-4922146/"
+        ]
+      ]
+    }
+  ],
+  "bhakri": [
+    {
+      "id": "khandesh",
+      "region": "khandesh",
+      "place": [
+        "Khandesh",
+        "खानदेश"
+      ],
+      "detail": [
+        "For her Khandeshi kalnyachi bhakri, Preeti Chaudhari-Patil mixes two cups of jowar flour with one of whole black gram flour. She serves it with groundnut chutney and kadhi.",
+        "प्रीती चौधरी-पाटील यांच्या खानदेशी कळण्याच्या भाकरीसाठी दोन वाट्या ज्वारीच्या पिठात एक वाटी सालासकट दळलेल्या काळ्या उडदाचं पीठ मिसळतात. सोबत शेंगदाण्याची चटणी आणि कढी असते."
+      ],
+      "sources": [
+        [
+          "Preeti Chaudhari-Patil · Khandeshi kalnyachi bhakri",
+          "https://cookpad.com/eng/recipes/7181069"
+        ]
+      ]
+    },
+    {
+      "id": "solapur",
+      "region": "western-maharashtra",
+      "place": [
+        "Solapur",
+        "सोलापूर"
+      ],
+      "detail": [
+        "On the highways around Solapur, dhabas offer a choice between freshly made jowar bhakri and the crisp kadak kind. The latter turns up on the shelves of local grocery shops, too.",
+        "सोलापूर जिल्ह्यातल्या हमरस्त्यांवरच्या ढाब्यांत ज्वारीची भाकरी ताजी हवी की कडक, हे सांगता येतं. कडक भाकरी इथल्या किराणा दुकानांतही मिळते."
+      ],
+      "sources": [
+        [
+          "ॲग्रोवन · मंगळवेढ्याची ज्वारी एवढी प्रसिद्ध का?",
+          "https://agrowon.esakal.com/agro-special/why-mangalvedhas-jowar-is-famous"
+        ]
+      ]
+    },
+    {
+      "id": "parbhani",
+      "region": "marathwada",
+      "place": [
+        "Parbhani",
+        "परभणी"
+      ],
+      "detail": [
+        "In Parbhani, Janakiram Kakade remembers a meal in which the same grain did double duty. When the family grew no pulses, jowar flour went into the bhakri and the pithla alongside it.",
+        "परभणीचे जानकीराम काकडे सांगतात की पूर्वी डाळीचं पीक घेत नसत तेव्हा ताटात ज्वारीच्याच दोन रूपांची जोडी असायची. भाकरी ज्वारीची आणि सोबतचं पिठलंही ज्वारीच्याच पिठाचं."
+      ],
+      "sources": [
+        [
+          "ॲग्रोवन · महाराष्ट्राच्या खाद्यसंस्कृतीत ज्वारी",
+          "https://agrowon.esakal.com/agro-special/sorghum-influence-on-the-food-culture-of-maharashtra-article-on-agrowon"
+        ]
+      ]
+    }
+  ]
+}

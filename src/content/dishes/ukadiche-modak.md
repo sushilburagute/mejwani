@@ -1,7 +1,7 @@
 ---
 name: ["Ukadiche Modak","उकडीचे मोदक"]
 intro: ["Pinch the warm rice dough into pleats, then gather them over a spoonful of coconut and jaggery.","तांदळाच्या कोमट उकडीची पारी, सुबक कळ्या आणि आत ओल्या नारळाचं गुळात शिजवलेलं सारण."]
-regions: ["konkan","kolhapur","western-maharashtra"]
+regions: ["konkan","kolhapur","western-maharashtra","mumbai"]
 communities: [["Koli","कोळी"]]
 category: sweet
 minutes: 65

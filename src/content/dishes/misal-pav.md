@@ -1,7 +1,7 @@
 ---
 name: ["Misal Pav","मिसळ पाव"]
 intro: ["Ladle a fiery red broth over sprouted moth beans. Save the farsan for the last second so it crackles between bites.","मोड आलेल्या मटकीवर झणझणीत लाल कट. फरसाणाचा कुरकुरीतपणा टिकावा म्हणून तो अगदी ऐनवेळी घालायचा."]
-regions: ["western-maharashtra","mumbai","kolhapur"]
+regions: ["western-maharashtra","mumbai","kolhapur","vidarbha"]
 communities: []
 category: breakfast
 minutes: 50

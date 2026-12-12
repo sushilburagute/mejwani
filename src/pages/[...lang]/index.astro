@@ -3,6 +3,8 @@ import { ArrowRight, Search, Clock3 } from 'lucide-react'
 import Shell from '../../layouts/Shell.astro'
 import Arch from '../../components/Arch.astro'
 import Regions from '../../components/Regions.astro'
+import Editions from '../../components/Editions.astro'
+import { features } from '../../lib/features'
 import Ornament from '../../components/Ornament.astro'
 import { locales, local, catalog, summary } from '../../lib/catalog'
 import { Save } from '../../components/DishList'
@@ -13,6 +15,7 @@ export function getStaticPaths(){return locales}
 const {lang}=Astro.props
 const {t,url,i}=local(lang)
 const dishes=await catalog()
+const issues=await features(dishes)
 const cover=summary(dishes.find(d=>d.id==='misal-pav')!)
 const coverAlt=t('Misal pav with farsan, red kat and lassi in Pune','पुण्यातली मिसळ पाव, फरसाण, लाल कट आणि लस्सी')
 const [lead,...picks]=['kanda-bhaji','karanji','saoji-chicken','amrakhand'].map(id=>summary(dishes.find(d=>d.id===id)!))
@@ -72,6 +75,13 @@ const suggestions=['vada-pav','thalipeeth','narali-bhat'].map(id=>summary(dishes
       </a>)}
     </div>
   </div>
+</section>
+<section class="wrap collection">
+  <div class="section-heading">
+    <h2>{t('Collections','विशेषांक')}</h2>
+    <a href={url('collections')}>{t('View all','सर्व पाहा')} <ArrowRight size={19}/></a>
+  </div>
+  <Editions {lang} issues={issues.filter(f=>f.data.cover!==lead.id).slice(0,3)}/>
 </section>
 <Regions lang={lang}/>
 </Shell>
